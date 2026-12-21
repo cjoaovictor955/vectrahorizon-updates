@@ -1,0 +1,1104 @@
+{
+  "controle": [
+    {
+      "game": "stk",
+      "run": 1,
+      "fps": 442.91615848840604,
+      "quadros": 7091,
+      "segundos": 16.009802,
+      "p95_ms": 3.002,
+      "p99_ms": 4.001
+    },
+    {
+      "game": "stk",
+      "run": 2,
+      "fps": 415.24584359085713,
+      "quadros": 6648,
+      "segundos": 16.009793000000002,
+      "p95_ms": 4.0,
+      "p99_ms": 5.001
+    },
+    {
+      "game": "stk",
+      "run": 3,
+      "fps": 420.2944760012354,
+      "quadros": 6728,
+      "segundos": 16.007824,
+      "p95_ms": 4.0,
+      "p99_ms": 5.001
+    },
+    {
+      "game": "stk",
+      "run": 4,
+      "fps": 338.66467483977414,
+      "quadros": 5425,
+      "segundos": 16.018795,
+      "p95_ms": 5.007000000000001,
+      "p99_ms": 9.996
+    }
+  ],
+  "preliminar": [
+    {
+      "version": "1.6.1",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": false,
+      "run": 1,
+      "fps": 386.2375013938095,
+      "quadros": 6183,
+      "segundos": 16.008285,
+      "p95_ms": 4.001,
+      "p99_ms": 5.002000000000001,
+      "player": {
+        "ram": 576.65,
+        "commit": 2284.63,
+        "gpu_nonlocal": 138.57,
+        "vram": 1601.25,
+        "cpu": 11.901,
+        "samples": 32,
+        "elapsed": 16.0
+      },
+      "browser": {
+        "ram": 109.31,
+        "commit": 300.82,
+        "gpu_nonlocal": 6.2,
+        "vram": 462.25,
+        "cpu": 0.033,
+        "samples": 32,
+        "elapsed": 16.0
+      },
+      "parked": 6,
+      "suspended": 3
+    },
+    {
+      "version": "1.6.1",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": true,
+      "run": 1,
+      "fps": 382.9503985526599,
+      "quadros": 6130,
+      "segundos": 16.007295,
+      "p95_ms": 4.001,
+      "p99_ms": 5.006,
+      "player": {
+        "ram": 465.29,
+        "commit": 2106.06,
+        "gpu_nonlocal": 138.69,
+        "vram": 1622.5,
+        "cpu": 11.836,
+        "samples": 32,
+        "elapsed": 16.01
+      },
+      "browser": {
+        "ram": 143.55,
+        "commit": 296.52,
+        "gpu_nonlocal": 6.2,
+        "vram": 462.25,
+        "cpu": 0.016,
+        "samples": 32,
+        "elapsed": 16.01
+      },
+      "parked": 6,
+      "suspended": 4
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": false,
+      "run": 1,
+      "fps": 424.5694605194439,
+      "quadros": 6797,
+      "segundos": 16.009159,
+      "p95_ms": 3.003,
+      "p99_ms": 4.001,
+      "player": {
+        "ram": 451.76,
+        "commit": 2142.5,
+        "gpu_nonlocal": 134.69,
+        "vram": 1664.5,
+        "cpu": 11.939,
+        "samples": 32,
+        "elapsed": 16.01
+      },
+      "browser": {
+        "ram": 132.18,
+        "commit": 251.48,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.024,
+        "samples": 32,
+        "elapsed": 16.01
+      },
+      "parked": 6,
+      "suspended": 3
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": true,
+      "run": 1,
+      "fps": 420.39428236291076,
+      "quadros": 6730,
+      "segundos": 16.008781,
+      "p95_ms": 3.999,
+      "p99_ms": 4.513,
+      "player": {
+        "ram": 459.36,
+        "commit": 2105.05,
+        "gpu_nonlocal": 138.69,
+        "vram": 1623.5,
+        "cpu": 11.969,
+        "samples": 32,
+        "elapsed": 15.97
+      },
+      "browser": {
+        "ram": 132.41,
+        "commit": 252.7,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.024,
+        "samples": 32,
+        "elapsed": 15.97
+      },
+      "parked": 6,
+      "suspended": 4
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": true,
+      "run": 2,
+      "fps": 425.1817814541904,
+      "quadros": 6806,
+      "segundos": 16.007271,
+      "p95_ms": 3.004,
+      "p99_ms": 4.002000000000001,
+      "player": {
+        "ram": 456.41,
+        "commit": 2106.97,
+        "gpu_nonlocal": 134.69,
+        "vram": 1627.5,
+        "cpu": 11.609,
+        "samples": 32,
+        "elapsed": 16.03
+      },
+      "browser": {
+        "ram": 135.37,
+        "commit": 258.48,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.008,
+        "samples": 32,
+        "elapsed": 16.03
+      },
+      "parked": 6,
+      "suspended": 4
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": false,
+      "run": 2,
+      "fps": 394.4028279569765,
+      "quadros": 6314,
+      "segundos": 16.009013,
+      "p95_ms": 4.0,
+      "p99_ms": 4.999,
+      "player": {
+        "ram": 449.05,
+        "commit": 2080.6,
+        "gpu_nonlocal": 130.69,
+        "vram": 1606.5,
+        "cpu": 11.223,
+        "samples": 32,
+        "elapsed": 16.05
+      },
+      "browser": {
+        "ram": 135.29,
+        "commit": 254.64,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.016,
+        "samples": 32,
+        "elapsed": 16.05
+      },
+      "parked": 6,
+      "suspended": 3
+    },
+    {
+      "version": "1.6.1",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": true,
+      "run": 2,
+      "fps": 371.7011832341901,
+      "quadros": 5950,
+      "segundos": 16.007482,
+      "p95_ms": 4.013,
+      "p99_ms": 5.513,
+      "player": {
+        "ram": 453.0,
+        "commit": 2194.61,
+        "gpu_nonlocal": 130.69,
+        "vram": 1719.5,
+        "cpu": 11.796,
+        "samples": 32,
+        "elapsed": 16.05
+      },
+      "browser": {
+        "ram": 142.84,
+        "commit": 297.41,
+        "gpu_nonlocal": 4.2,
+        "vram": 462.25,
+        "cpu": 0.016,
+        "samples": 32,
+        "elapsed": 16.05
+      },
+      "parked": 6,
+      "suspended": 4
+    },
+    {
+      "version": "1.6.1",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": false,
+      "run": 2,
+      "fps": 387.9902796909546,
+      "quadros": 6211,
+      "segundos": 16.008133,
+      "p95_ms": 4.002000000000001,
+      "p99_ms": 5.515,
+      "player": {
+        "ram": 462.69,
+        "commit": 2109.17,
+        "gpu_nonlocal": 134.69,
+        "vram": 1629.5,
+        "cpu": 11.355,
+        "samples": 32,
+        "elapsed": 16.05
+      },
+      "browser": {
+        "ram": 140.91,
+        "commit": 302.89,
+        "gpu_nonlocal": 6.2,
+        "vram": 462.25,
+        "cpu": 0.024,
+        "samples": 32,
+        "elapsed": 16.06
+      },
+      "parked": 6,
+      "suspended": 3
+    }
+  ],
+  "final": [
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": false,
+      "run": 1,
+      "fps": 414.7851931181139,
+      "quadros": 6640,
+      "segundos": 16.008286000000002,
+      "p95_ms": 4.0,
+      "p99_ms": 4.999,
+      "player": {
+        "ram": 455.32,
+        "commit": 2132.88,
+        "gpu_nonlocal": 138.69,
+        "vram": 1651.5,
+        "cpu": 11.478,
+        "samples": 32,
+        "elapsed": 16.0
+      },
+      "browser": {
+        "ram": 132.84,
+        "commit": 252.55,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.016,
+        "samples": 32,
+        "elapsed": 16.0
+      },
+      "parked": 6,
+      "suspended": 3
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": true,
+      "run": 1,
+      "fps": 370.1598214687824,
+      "quadros": 5926,
+      "segundos": 16.009301,
+      "p95_ms": 4.002000000000001,
+      "p99_ms": 6.0,
+      "player": {
+        "ram": 460.6,
+        "commit": 2137.95,
+        "gpu_nonlocal": 138.69,
+        "vram": 1655.5,
+        "cpu": 11.803,
+        "samples": 32,
+        "elapsed": 16.02
+      },
+      "browser": {
+        "ram": 135.12,
+        "commit": 255.38,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.016,
+        "samples": 32,
+        "elapsed": 16.02
+      },
+      "parked": 6,
+      "suspended": 4
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": true,
+      "run": 2,
+      "fps": 404.327711951766,
+      "quadros": 6473,
+      "segundos": 16.009291,
+      "p95_ms": 4.0,
+      "p99_ms": 5.002000000000001,
+      "player": {
+        "ram": 467.49,
+        "commit": 2123.89,
+        "gpu_nonlocal": 138.69,
+        "vram": 1643.5,
+        "cpu": 11.896,
+        "samples": 32,
+        "elapsed": 16.0
+      },
+      "browser": {
+        "ram": 134.88,
+        "commit": 256.17,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.008,
+        "samples": 32,
+        "elapsed": 16.01
+      },
+      "parked": 6,
+      "suspended": 4
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": false,
+      "run": 2,
+      "fps": 427.653502214197,
+      "quadros": 6846,
+      "segundos": 16.008287,
+      "p95_ms": 3.002,
+      "p99_ms": 4.001,
+      "player": {
+        "ram": 465.66,
+        "commit": 2125.63,
+        "gpu_nonlocal": 138.69,
+        "vram": 1642.5,
+        "cpu": 11.863,
+        "samples": 32,
+        "elapsed": 16.04
+      },
+      "browser": {
+        "ram": 132.43,
+        "commit": 254.69,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.024,
+        "samples": 32,
+        "elapsed": 16.04
+      },
+      "parked": 6,
+      "suspended": 3
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": false,
+      "run": 3,
+      "fps": 421.09089523662,
+      "quadros": 6742,
+      "segundos": 16.010795,
+      "p95_ms": 3.004,
+      "p99_ms": 4.006,
+      "player": {
+        "ram": 449.49,
+        "commit": 2142.02,
+        "gpu_nonlocal": 134.69,
+        "vram": 1663.5,
+        "cpu": 12.135,
+        "samples": 32,
+        "elapsed": 15.98
+      },
+      "browser": {
+        "ram": 134.97,
+        "commit": 258.02,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.024,
+        "samples": 32,
+        "elapsed": 15.98
+      },
+      "parked": 6,
+      "suspended": 3
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": true,
+      "run": 3,
+      "fps": 399.6673478335912,
+      "quadros": 6398,
+      "segundos": 16.008313,
+      "p95_ms": 4.0,
+      "p99_ms": 5.0,
+      "player": {
+        "ram": 451.45,
+        "commit": 2130.82,
+        "gpu_nonlocal": 138.69,
+        "vram": 1650.5,
+        "cpu": 12.106,
+        "samples": 32,
+        "elapsed": 15.99
+      },
+      "browser": {
+        "ram": 132.4,
+        "commit": 254.53,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.016,
+        "samples": 32,
+        "elapsed": 15.99
+      },
+      "parked": 6,
+      "suspended": 4
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": true,
+      "run": 4,
+      "fps": 416.22148105133437,
+      "quadros": 6663,
+      "segundos": 16.008304,
+      "p95_ms": 3.513,
+      "p99_ms": 4.999,
+      "player": {
+        "ram": 464.83,
+        "commit": 2074.06,
+        "gpu_nonlocal": 146.69,
+        "vram": 1583.5,
+        "cpu": 11.952,
+        "samples": 32,
+        "elapsed": 15.97
+      },
+      "browser": {
+        "ram": 135.34,
+        "commit": 254.74,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.024,
+        "samples": 32,
+        "elapsed": 15.97
+      },
+      "parked": 6,
+      "suspended": 4
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": false,
+      "run": 4,
+      "fps": 430.2685926855838,
+      "quadros": 6887,
+      "segundos": 16.006281,
+      "p95_ms": 3.003,
+      "p99_ms": 4.002000000000001,
+      "player": {
+        "ram": 455.15,
+        "commit": 2105.65,
+        "gpu_nonlocal": 134.69,
+        "vram": 1626.5,
+        "cpu": 11.641,
+        "samples": 32,
+        "elapsed": 16.01
+      },
+      "browser": {
+        "ram": 135.31,
+        "commit": 254.93,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.016,
+        "samples": 32,
+        "elapsed": 16.01
+      },
+      "parked": 6,
+      "suspended": 3
+    }
+  ],
+  "repeticao": [
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": false,
+      "run": 1,
+      "fps": 378.2645385397527,
+      "quadros": 6055,
+      "segundos": 16.007316,
+      "p95_ms": 4.001,
+      "p99_ms": 5.002999999999999,
+      "player": {
+        "ram": 581.38,
+        "commit": 2348.46,
+        "gpu_nonlocal": 130.57,
+        "vram": 1668.25,
+        "cpu": 11.275,
+        "samples": 32,
+        "elapsed": 15.99
+      },
+      "browser": {
+        "ram": 102.73,
+        "commit": 262.12,
+        "gpu_nonlocal": 4.2,
+        "vram": 210.75,
+        "cpu": 0.081,
+        "samples": 32,
+        "elapsed": 16.0
+      },
+      "parked": 6,
+      "suspended": 3
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": true,
+      "run": 1,
+      "fps": 416.84678179042345,
+      "quadros": 6673,
+      "segundos": 16.00828,
+      "p95_ms": 3.006,
+      "p99_ms": 4.005,
+      "player": {
+        "ram": 456.36,
+        "commit": 2137.86,
+        "gpu_nonlocal": 134.69,
+        "vram": 1658.5,
+        "cpu": 11.948,
+        "samples": 32,
+        "elapsed": 15.99
+      },
+      "browser": {
+        "ram": 130.15,
+        "commit": 248.7,
+        "gpu_nonlocal": 4.2,
+        "vram": 210.75,
+        "cpu": 0.008,
+        "samples": 32,
+        "elapsed": 15.99
+      },
+      "parked": 6,
+      "suspended": 4
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": true,
+      "run": 2,
+      "fps": 428.2782856849795,
+      "quadros": 6856,
+      "segundos": 16.008283,
+      "p95_ms": 3.999,
+      "p99_ms": 5.0,
+      "player": {
+        "ram": 457.51,
+        "commit": 2106.7,
+        "gpu_nonlocal": 134.69,
+        "vram": 1627.5,
+        "cpu": 11.939,
+        "samples": 32,
+        "elapsed": 16.0
+      },
+      "browser": {
+        "ram": 135.62,
+        "commit": 256.88,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.0,
+        "samples": 32,
+        "elapsed": 16.0
+      },
+      "parked": 6,
+      "suspended": 4
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": false,
+      "run": 2,
+      "fps": 425.165022366291,
+      "quadros": 6807,
+      "segundos": 16.010254,
+      "p95_ms": 3.003,
+      "p99_ms": 4.002999999999999,
+      "player": {
+        "ram": 460.6,
+        "commit": 2152.89,
+        "gpu_nonlocal": 138.69,
+        "vram": 1670.5,
+        "cpu": 12.276,
+        "samples": 32,
+        "elapsed": 15.99
+      },
+      "browser": {
+        "ram": 135.64,
+        "commit": 254.19,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.008,
+        "samples": 32,
+        "elapsed": 15.99
+      },
+      "parked": 6,
+      "suspended": 3
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": false,
+      "run": 3,
+      "fps": 430.68753971913554,
+      "quadros": 6895,
+      "segundos": 16.009286,
+      "p95_ms": 3.003,
+      "p99_ms": 4.002000000000001,
+      "player": {
+        "ram": 456.6,
+        "commit": 2073.74,
+        "gpu_nonlocal": 130.69,
+        "vram": 1599.5,
+        "cpu": 12.084,
+        "samples": 32,
+        "elapsed": 15.99
+      },
+      "browser": {
+        "ram": 135.04,
+        "commit": 256.36,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.016,
+        "samples": 32,
+        "elapsed": 15.99
+      },
+      "parked": 6,
+      "suspended": 3
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": true,
+      "run": 3,
+      "fps": 428.10419733867093,
+      "quadros": 6854,
+      "segundos": 16.010121,
+      "p95_ms": 3.003,
+      "p99_ms": 4.002000000000001,
+      "player": {
+        "ram": 468.52,
+        "commit": 2143.09,
+        "gpu_nonlocal": 146.69,
+        "vram": 1652.5,
+        "cpu": 11.621,
+        "samples": 32,
+        "elapsed": 15.97
+      },
+      "browser": {
+        "ram": 132.77,
+        "commit": 253.17,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.008,
+        "samples": 32,
+        "elapsed": 15.97
+      },
+      "parked": 6,
+      "suspended": 4
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": true,
+      "run": 4,
+      "fps": 430.29017975109883,
+      "quadros": 6888,
+      "segundos": 16.007802,
+      "p95_ms": 3.002,
+      "p99_ms": 4.002000000000001,
+      "player": {
+        "ram": 456.2,
+        "commit": 2090.55,
+        "gpu_nonlocal": 138.69,
+        "vram": 1606.5,
+        "cpu": 12.358,
+        "samples": 32,
+        "elapsed": 15.96
+      },
+      "browser": {
+        "ram": 135.09,
+        "commit": 254.33,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.0,
+        "samples": 32,
+        "elapsed": 15.97
+      },
+      "parked": 6,
+      "suspended": 4
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": false,
+      "run": 4,
+      "fps": 386.8491435693418,
+      "quadros": 6222,
+      "segundos": 16.083789,
+      "p95_ms": 4.0,
+      "p99_ms": 5.0,
+      "player": {
+        "ram": 451.5,
+        "commit": 2117.59,
+        "gpu_nonlocal": 134.69,
+        "vram": 1638.5,
+        "cpu": 11.489,
+        "samples": 32,
+        "elapsed": 15.97
+      },
+      "browser": {
+        "ram": 135.66,
+        "commit": 257.95,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.016,
+        "samples": 32,
+        "elapsed": 15.97
+      },
+      "parked": 6,
+      "suspended": 3
+    }
+  ],
+  "estavel": [
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": false,
+      "run": 1,
+      "settle_s": 10,
+      "transition": [
+        {
+          "ram": 209.78,
+          "commit": 501.38,
+          "gpu_nonlocal": 4.2,
+          "vram": 500.12,
+          "cpu": 0.0,
+          "samples": 6,
+          "elapsed": 1.81,
+          "until_s": 2.508,
+          "parked": 0,
+          "asleep": 9
+        },
+        {
+          "ram": 201.76,
+          "commit": 459.64,
+          "gpu_nonlocal": 4.2,
+          "vram": 457.75,
+          "cpu": 0.365,
+          "samples": 6,
+          "elapsed": 2.5,
+          "until_s": 5.507,
+          "parked": 2,
+          "asleep": 7
+        },
+        {
+          "ram": 134.83,
+          "commit": 296.48,
+          "gpu_nonlocal": 4.2,
+          "vram": 210.75,
+          "cpu": 0.223,
+          "samples": 8,
+          "elapsed": 3.5,
+          "until_s": 9.507,
+          "parked": 6,
+          "asleep": 3
+        }
+      ],
+      "start_after_s": 19.146,
+      "fps": 406.3520096589966,
+      "quadros": 6505,
+      "segundos": 16.008288,
+      "p95_ms": 4.0,
+      "p99_ms": 5.001,
+      "player": {
+        "ram": 456.4,
+        "commit": 2103.75,
+        "gpu_nonlocal": 138.69,
+        "vram": 1619.5,
+        "cpu": 11.629,
+        "samples": 32,
+        "elapsed": 16.0
+      },
+      "browser": {
+        "ram": 105.23,
+        "commit": 254.65,
+        "gpu_nonlocal": 4.2,
+        "vram": 210.75,
+        "cpu": 0.049,
+        "samples": 32,
+        "elapsed": 16.0
+      },
+      "parked": 6,
+      "suspended": 3
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": true,
+      "run": 1,
+      "settle_s": 10,
+      "transition": [
+        {
+          "ram": 191.81,
+          "commit": 499.91,
+          "gpu_nonlocal": 4.2,
+          "vram": 500.12,
+          "cpu": 0.0,
+          "samples": 6,
+          "elapsed": 1.85,
+          "until_s": 2.507,
+          "parked": 0,
+          "asleep": 10
+        },
+        {
+          "ram": 165.91,
+          "commit": 399.35,
+          "gpu_nonlocal": 4.2,
+          "vram": 342.75,
+          "cpu": 0.467,
+          "samples": 6,
+          "elapsed": 2.51,
+          "until_s": 5.517,
+          "parked": 6,
+          "asleep": 4
+        },
+        {
+          "ram": 133.68,
+          "commit": 286.96,
+          "gpu_nonlocal": 4.2,
+          "vram": 210.75,
+          "cpu": 0.0,
+          "samples": 8,
+          "elapsed": 3.5,
+          "until_s": 9.506,
+          "parked": 6,
+          "asleep": 4
+        }
+      ],
+      "start_after_s": 19.021,
+      "fps": 408.41316143222537,
+      "quadros": 6548,
+      "segundos": 16.032784,
+      "p95_ms": 3.999,
+      "p99_ms": 4.999,
+      "player": {
+        "ram": 459.92,
+        "commit": 2086.76,
+        "gpu_nonlocal": 138.69,
+        "vram": 1603.5,
+        "cpu": 11.659,
+        "samples": 32,
+        "elapsed": 15.98
+      },
+      "browser": {
+        "ram": 98.59,
+        "commit": 253.57,
+        "gpu_nonlocal": 4.2,
+        "vram": 210.75,
+        "cpu": 0.049,
+        "samples": 32,
+        "elapsed": 15.98
+      },
+      "parked": 6,
+      "suspended": 4
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": true,
+      "run": 2,
+      "settle_s": 10,
+      "transition": [
+        {
+          "ram": 188.2,
+          "commit": 496.08,
+          "gpu_nonlocal": 6.2,
+          "vram": 500.12,
+          "cpu": 0.141,
+          "samples": 6,
+          "elapsed": 1.84,
+          "until_s": 2.507,
+          "parked": 0,
+          "asleep": 8
+        },
+        {
+          "ram": 176.22,
+          "commit": 421.44,
+          "gpu_nonlocal": 6.2,
+          "vram": 388.75,
+          "cpu": 0.729,
+          "samples": 6,
+          "elapsed": 2.5,
+          "until_s": 5.506,
+          "parked": 4,
+          "asleep": 6
+        },
+        {
+          "ram": 132.96,
+          "commit": 289.07,
+          "gpu_nonlocal": 6.2,
+          "vram": 210.75,
+          "cpu": 0.0,
+          "samples": 8,
+          "elapsed": 3.34,
+          "until_s": 9.506,
+          "parked": 6,
+          "asleep": 4
+        }
+      ],
+      "start_after_s": 19.37,
+      "fps": 406.75071265698034,
+      "quadros": 6512,
+      "segundos": 16.009806,
+      "p95_ms": 3.999,
+      "p99_ms": 4.999,
+      "player": {
+        "ram": 451.14,
+        "commit": 2101.18,
+        "gpu_nonlocal": 130.69,
+        "vram": 1626.5,
+        "cpu": 12.052,
+        "samples": 32,
+        "elapsed": 15.98
+      },
+      "browser": {
+        "ram": 99.92,
+        "commit": 255.69,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.13,
+        "samples": 32,
+        "elapsed": 15.98
+      },
+      "parked": 6,
+      "suspended": 4
+    },
+    {
+      "version": "1.6.2",
+      "game": "stk",
+      "tabs": 10,
+      "enabled": false,
+      "run": 2,
+      "settle_s": 10,
+      "transition": [
+        {
+          "ram": 213.3,
+          "commit": 503.6,
+          "gpu_nonlocal": 6.2,
+          "vram": 500.12,
+          "cpu": 0.21,
+          "samples": 6,
+          "elapsed": 1.86,
+          "until_s": 2.506,
+          "parked": 0,
+          "asleep": 9
+        },
+        {
+          "ram": 203.41,
+          "commit": 503.2,
+          "gpu_nonlocal": 6.2,
+          "vram": 457.75,
+          "cpu": 0.417,
+          "samples": 6,
+          "elapsed": 2.5,
+          "until_s": 5.506,
+          "parked": 2,
+          "asleep": 7
+        },
+        {
+          "ram": 134.32,
+          "commit": 295.01,
+          "gpu_nonlocal": 6.2,
+          "vram": 210.75,
+          "cpu": 0.116,
+          "samples": 8,
+          "elapsed": 3.37,
+          "until_s": 9.506,
+          "parked": 6,
+          "asleep": 3
+        }
+      ],
+      "start_after_s": 19.231,
+      "fps": 356.623134063786,
+      "quadros": 5784,
+      "segundos": 16.218802,
+      "p95_ms": 5.001,
+      "p99_ms": 8.001,
+      "player": {
+        "ram": 461.25,
+        "commit": 2117.81,
+        "gpu_nonlocal": 134.75,
+        "vram": 1638.5,
+        "cpu": 10.997,
+        "samples": 32,
+        "elapsed": 15.97
+      },
+      "browser": {
+        "ram": 106.66,
+        "commit": 257.15,
+        "gpu_nonlocal": 6.2,
+        "vram": 210.75,
+        "cpu": 0.073,
+        "samples": 32,
+        "elapsed": 15.97
+      },
+      "parked": 6,
+      "suspended": 3
+    }
+  ]
+}

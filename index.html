@@ -9,8 +9,8 @@
 <title>VectraHorizon — Navegador para Windows</title>
 <link rel="icon" href="vectra.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="horizon.css">
-<script src="horizon.js" defer></script>
+<link rel="stylesheet" href="horizon.css?v=unidades1">
+<script src="horizon.js?v=unidades1" defer></script>
 </head>
 <body id="topo">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -38,7 +38,7 @@
 <h1>Mais abas. <em>Menos peso.</em></h1>
 <p>Um navegador para Windows que dá prioridade à aba que você usa e poupa memória nas que ficam em espera.</p>
 <div class="buttons"><a class="cta" download href="VectraHorizon-1.6.2-visual-x64.msi"><svg><use href="#win"/></svg>Baixar para Windows</a><a class="secondary" href="#comparativo"><svg><use href="#chart"/></svg>Ver comparativo</a></div>
-<a class="spec" href="#instalar">Gratuito <b>·</b> Windows 11 x64 <b>·</b> MSI de 4,85 MiB</a>
+<a class="spec" href="#instalar">Gratuito <b>·</b> Windows 11 x64 <b>·</b> MSI de <span id="file-size">5,08 MB</span></a>
 </div>
 <a class="scroll" href="#recursos" aria-label="Explorar recursos"><svg><path d="m6 9 6 6 6-6"/></svg></a>
 </div>
@@ -80,28 +80,48 @@
 <p class="eyebrow">Laboratório &nbsp; / &nbsp; 21 dez 2026</p>
 <h2>Quanto cada navegador <em>consome?</em></h2>
 <p class="lead">Sete navegadores, seis cenários e uma rodada por combinação no mesmo PC, com a janela sem foco. As colunas mostram o uso com uma e dez abas. Selecione uma medição para comparar os navegadores e os três modos do VectraHorizon.</p>
-<div class="insight"><div><strong>690,44 MiB</strong><span>10 vitrines da Apple · Economia</span></div><div><strong>900,25 MiB</strong><span>As mesmas páginas · Brave</span></div><p>O Vectra em Economia usou <b>23,3% menos RAM privada</b> que o Brave nessa rodada. O resultado depende do conteúdo e do tempo em segundo plano.</p></div>
+<p class="note">A janela ficou em segundo plano. As medições de RAM representam a memória privada de todos os processos incluídos no teste de cada navegador.</p>
 <div id="controles" hidden>
-<label>Medida<select id="metrica"><option value="ram_mib">RAM privada (MiB)</option><option value="comprometida_mib">Memória comprometida (MiB)</option><option value="cpu_pct">CPU (%)</option><option value="processos">Processos</option></select></label>
-<label>Exibir<select id="cenario"><option value="todos">Todos os cenários</option><option value="simples">Sites leves</option><option value="pesada">Sites pesados</option><option value="wikipedia">Wikipédia</option></select></label>
+<label>Medida<select id="metrica"><option value="ram_mib">RAM privada</option><option value="comprometida_mib">Memória comprometida</option><option value="cpu_pct">CPU (%)</option><option value="processos">Processos</option></select></label>
+<label>Páginas abertas<select id="cenario"><option value="todos">Todas</option><option value="simples">Exemplos e IANA</option><option value="pesada">Produtos da Apple</option><option value="wikipedia">Wikipédia</option></select></label>
+<label class="units" hidden>Unidade de memória<select class="unit"><option>MB</option><option>MiB</option><option>GB</option><option>GiB</option></select></label>
 <button id="csv">Baixar CSV <svg><use href="#baixar"/></svg></button>
 </div>
+<p class="note">1 MB equivale a 1.000.000 de bytes e 1 MiB a 1.048.576 bytes. O CSV usa a unidade escolhida. Os arquivos originais mantêm as unidades de cada teste.</p>
+<p class="scenario" id="carga">Cada navegador abriu os mesmos endereços. O teste com mais fotos e vídeos usou dez páginas do site da Apple Brasil no Windows, começando pela <a href="https://www.apple.com/br/iphone/" rel="noreferrer">página do iPhone</a>.</p>
 <p id="estado" role="status">Os dados completos também estão disponíveis no arquivo JSON.</p>
 <div id="dados"></div>
-<p class="note">Na Wikipédia em Economia, dez artigos usaram 23,39 MiB em Leitura Rust e 798,68 MiB na página completa. A Leitura Rust mostra texto e links. Compare-a separadamente do site completo. O VectraFlux opera nos três modos, inclusive Desempenho. Não existe opção para desligá-lo por completo.</p>
+<p class="note">O VectraFlux funciona nos três modos. O modo Adaptativo busca equilibrar o consumo e a rapidez ao voltar a uma aba. O modo Desempenho mantém mais páginas prontas.</p>
 <div class="hardware"><b>PC do teste</b> Ryzen 5 5600 <b>·</b> 16 GB DDR4 dual channel <b>·</b> Radeon RX 7600 <b>·</b> SSD NVMe PCIe 3.0 <b>·</b> Windows 11 Pro</div>
 <div class="folds">
-<details><summary>Quais sites foram abertos?</summary><p>Com uma aba, usamos o primeiro endereço de cada lista. Escolhemos as vitrines da Apple Brasil para o cenário pesado pela quantidade de mídia, começando no iPhone. Nesta rodada, a Wikipédia chegou a usar mais RAM. A Wikipédia começa no artigo sobre Portugal.</p><div id="urls"></div></details>
+<details><summary>Quais sites foram abertos?</summary><p>Com uma aba, usamos o primeiro endereço de cada lista. O grupo de exemplos começa em example.com e o da Wikipédia, em Portugal. Para o terceiro grupo, escolhemos dez páginas com fotos e vídeos do mesmo domínio, apple.com. Elas podem compartilhar recursos. Não representam dez sites independentes nem os sites mais pesados da internet. Nesta rodada, dez artigos completos da Wikipédia usaram mais RAM que as dez páginas da Apple em todos os navegadores.</p><div id="urls"></div></details>
 <details><summary>Como medimos e o que pode afetar o resultado?</summary><p id="metodo"></p><p>O Chromium usado foi uma compilação de desenvolvimento. O teste não soma memória compartilhada nem VRAM à RAM privada. O processador, a memória total, a placa de vídeo e o sistema foram consultados na máquina. A configuração dos canais da RAM e o tipo de SSD foram informados pelo proprietário. O Vectra foi medido na compilação de teste 1.6.2 anterior à revisão visual. Extensões, rede, anúncios, vídeo e uso em primeiro plano podem mudar os resultados. Essas medições não avaliam velocidade de carregamento.</p><div id="versoes"></div><div id="falhas"></div></details>
 </div>
-<div class="links"><a href="resultados.json" download>Dados e amostras em JSON <svg><use href="#baixar"/></svg></a><a href="testes.html">Histórico de testes <svg><use href="#next"/></svg></a></div>
-<article id="jogos"><p class="eyebrow">SuperTuxKart &nbsp; / &nbsp; 10 abas</p><h3>O Modo Jogo ajudou?</h3>
-<p>Na 1.6.2, minimizar normalmente rendeu mais FPS do que ativar o modo externo neste teste. A queda na memória de vídeo apareceu nas duas condições.</p>
-<div class="overflow" tabindex="0" role="region" aria-label="Resultados com SuperTuxKart">
-<table><caption>Medianas do navegador e FPS do jogo</caption>
-<thead><tr><th scope="col">Modo externo</th><th scope="col">Corridas</th><th scope="col">RAM (MiB)</th><th scope="col">VRAM (MiB)</th><th scope="col">FPS</th></tr></thead>
-<tbody><tr><th scope="row">1.6.1 · Ligado</th><td>2</td><td>143,20</td><td>462,25</td><td>377,33</td></tr><tr><th scope="row">1.6.2 · Desligado</th><td>4</td><td>133,91</td><td>210,75</td><td>424,37</td></tr><tr><th scope="row">1.6.2 · Ligado</th><td>4</td><td>135,00</td><td>210,75</td><td>402,00</td></tr></tbody></table></div>
-<p class="note">Seis páginas estáticas e quatro rascunhos. A VRAM é a do processo gráfico. A referência da 1.6.1 vem da primeira série. <a href="testes.html#v1_6_2">Ver relatório e ressalvas</a></p></article>
+<div class="links"><a href="resultados.json" download>Dados originais em JSON (MiB) <svg><use href="#baixar"/></svg></a><a href="testes.html">Histórico nas unidades originais <svg><use href="#next"/></svg></a></div>
+<article id="jogos">
+<p class="eyebrow">SuperTuxKart 1.5 &nbsp; / &nbsp; 10 abas</p>
+<div class="race-title"><h3>O Modo Jogo aumentou o FPS?</h3><label class="units" hidden>Unidade de memória<select class="unit"><option>MB</option><option>MiB</option><option>GB</option><option>GiB</option></select></label></div>
+<p><strong>Não houve ganho nem perda consistente.</strong> Com o mesmo VectraHorizon 1.6.2, o jogo foi mais lento na primeira série e mais rápido na repetição. O modo externo liberou abas mais cedo, mas isso não garantiu mais quadros por segundo.</p>
+<div id="corridas"></div>
+<p class="note">Nos dois casos, o navegador ficou minimizado. A diferença compara a mediana de FPS com o modo ligado à mediana com ele desligado. Foram quatro pares por série e dois no teste com espera. Cada par reúne uma corrida de cada tipo.</p>
+<div class="folds">
+<details><summary>Por que o FPS caiu na primeira série?</summary>
+<p>A queda ocorreu nos quatro pares originais. Na repetição, o modo ligado ficou à frente em três dos quatro pares. Mesmo com o modo desligado, o jogo variou de 378 a 431 FPS nessas duas séries. Com poucas corridas e outros programas em execução, não conseguimos isolar a causa da queda.</p>
+<p>O modo externo reduz a atividade das abas. Ele não altera a prioridade do jogo no Windows. Durante as corridas, a CPU do navegador já estava quase ociosa e a mediana da memória de vídeo era igual nas duas condições.</p>
+<div id="controle"></div>
+<div id="pares"></div></details>
+<details><summary>O que muda nos primeiros dez segundos?</summary>
+<p>Em outro teste, esperamos dez segundos após minimizar antes de abrir o jogo. Aos 5,5 segundos, o modo externo já tinha liberado quatro ou seis abas, contra duas na minimização comum. Aos 9,5 segundos, ambos tinham liberado seis. O modo externo suspendeu os quatro rascunhos, enquanto a minimização comum manteve um deles ativo.</p>
+<p>A corrida começou cerca de 19 segundos após minimizar, já com o jogo carregado. Foram só dois pares. Uma das corridas com o modo desligado caiu para 356,62 FPS e teve grande peso no resultado.</p>
+<div id="estavel"></div></details>
+<details><summary>De onde veio a redução na memória de vídeo?</summary>
+<p>A queda apareceu entre as versões 1.6.1 e 1.6.2, tanto com o modo ligado quanto desligado. A 1.6.2 passou a usar uma opção experimental de composição gráfica do WebView2. Esta comparação inicial teve duas corridas por condição.</p>
+<div id="anteriores"></div></details>
+<details><summary>Como medimos o desempenho?</summary><p>O SuperTuxKart 1.5 rodou no segundo monitor, sem foco, na pista Black Forest, com oito karts, OpenGL, 1280 × 720, sem som e sem sincronização vertical. Usamos a mesma sequência inicial e cerca de 16 segundos por corrida. Alternamos a ordem entre os pares. O navegador de teste começou com seis documentos estáticos e quatro páginas com rascunhos.</p>
+<p>O FPS conta ciclos internos do jogo por segundo e pode superar a frequência do monitor. O p95 indica o tempo máximo em que 95% desses ciclos terminaram. Quanto menor, melhor. A RAM privada e a CPU são do navegador e seus processos. A VRAM é do processo gráfico do navegador. Os valores resumem as corridas pela mediana.</p></details>
+</div>
+<div class="links"><a href="corridas.json" download>Corridas em JSON (MiB) <svg><use href="#baixar"/></svg></a><a href="testes.html#v1_6_2">Relatório original <svg><use href="#next"/></svg></a></div>
+</article>
 </section>
 <div class="tint"><section class="wrap section faq" id="duvidas">
 <div><p class="eyebrow">Guia rápido</p><h2>Dúvidas <em>frequentes.</em></h2></div>

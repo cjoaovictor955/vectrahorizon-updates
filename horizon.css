@@ -101,8 +101,8 @@ select,#csv{display:flex;border:1px solid #38496b;padding:10px 14px;min-height:4
 table{border-collapse:separate;border-spacing:0;width:100%;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 caption{text-align:left;padding:0 18px 13px;color:#e2ebff;font-weight:690}
 th,td{padding:14px 18px;border-top:1px solid #24314d;font-weight:570}
-th:first-child{text-align:left;position:sticky;left:0;background:#0b1327;box-shadow:1px 0 #283652}
-thead th,thead th:first-child{color:#c3d6fc;font-size:.87rem;background:#13203b}
+tbody th:first-child,thead tr:first-child th:first-child{text-align:left;position:sticky;left:0;background:#0b1327;box-shadow:1px 0 #283652}
+thead th,thead tr:first-child th:first-child{color:#c3d6fc;font-size:.87rem;background:#13203b}
 thead tr:first-child th[colspan]{text-align:center;border-left:1px solid #283b60}
 tbody th{font-size:.93rem}
 tbody tr:hover :is(th,td){background:#142344}
@@ -196,21 +196,53 @@ a,button{transition:background-color .18s,color .18s,transform .18s}
 .archive td,.archive th{max-width:400px;white-space:normal;min-width:100px;overflow-wrap:anywhere}
 .archive th:first-child{max-width:210px}
 .archive details:target summary{color:var(--glow)}
-.insight{margin:32px 0;display:grid;grid-template-columns:1fr 1fr 1.65fr;align-items:center;gap:24px;padding:24px 0;border-block:1px solid var(--line)}
-.insight strong{display:block;color:#9ddafa;font-size:clamp(1.5rem,2.5vw,2rem);letter-spacing:-.04em}
-.insight div+div strong{color:#d3bcff}
-.insight span,.insight p{font-size:.92rem;color:var(--soft)}
-.insight b{color:white}
 .min{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:850px){
 header{position:relative;z-index:3;gap:7px}
 #menu{display:grid;place-items:center;width:42px;height:44px;margin-left:auto}
 .topcta{margin-left:0}
 nav.open{display:grid;position:absolute;top:95%;right:0;min-width:215px;background:#101f40;padding:10px 24px;gap:0;box-shadow:0 10px 30px #03091270;border-radius:14px;border:1px solid #3b5180}
-.insight{grid-template-columns:1fr 1fr;gap:12px}
-.insight p{grid-column:1/-1}
 }
-@media(max-width:680px){.vista{object-position:84% bottom}.sky{padding-bottom:225px}.insight strong{font-size:1.26rem}.insight span{font-size:.81rem}}
+@media(max-width:680px){.vista{object-position:84% bottom}.sky{padding-bottom:225px}}
 @media(max-width:380px){.topcta{font-size:.8rem;padding:0 10px}.topcta svg{display:none}.brand{font-size:1rem}}
 @media(min-width:681px) and (max-width:850px){.choices button[aria-pressed=true] span{display:block}.choices span{font-size:.87rem}}
 @media(prefers-reduced-motion:no-preference){.archive details[open] p{animation:none}}
+
+.race-title{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:6px 0 18px}
+.race-title h3{margin:0}
+.units{min-width:10rem}
+.scenario,.reader p,#jogos>p:not(.eyebrow){max-width:80ch}
+.scenario{border-left:2px solid #93aefa;padding:0 0 0 16px;color:#d3dff8;margin-bottom:18px}
+.reader{margin:46px 0 18px}
+.reader tbody td:nth-child(odd){background:#162945;color:#badeff;font-weight:730}
+.reader tr td:nth-child(4){border-left:1px solid #2c3c5d}
+.reader h3{font-size:clamp(1.4rem,2vw,1.85rem)}
+#jogos .overflow{margin-bottom:22px}
+#jogos .folds{margin-top:24px}
+#jogos .overflow thead th{white-space:nowrap}
+#jogos tbody tr:first-child th{color:#bfd5ff}
+#corridas td:nth-child(3),#corridas td:nth-child(4){font-weight:750;color:#d4e6ff}
+#jogos .scenario{margin-top:20px}
+#jogos caption,#dados caption{white-space:normal}
+@media(max-width:600px){
+ #corridas table{font-size:.82rem;white-space:normal}
+ #corridas th,#corridas td{padding:12px 5px}
+ #corridas tr th:first-child{min-width:0;white-space:normal}
+ #corridas .overflow thead th{font-size:.74rem}
+ #corridas tr>*:nth-child(2){display:none}
+}
+#jogos .note{margin:14px 0}
+#jogos caption,#dados caption{font-size:1rem;color:#d3e5ff}
+@media(max-width:680px){
+ .reader tbody small{display:block;font-size:.74rem;color:#adc0da}
+ .reader th,.reader td{padding:8px 5px;font-size:.8rem}
+ .reader tbody tr:nth-child(odd):not(:first-child)>*{border-top:2px solid #435580}
+ .race-title{display:block}
+ .race-title .units:not([hidden]){display:block;width:100%;margin-top:20px}
+ #controles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ #controles label:first-child,#controles label:nth-child(2){grid-column:span 2}
+ #controles .units{min-width:0}
+ #csv{font-size:.9rem;gap:5px;padding-inline:8px}
+ #jogos th:first-child,.reader th:first-child{min-width:95px;font-size:.8rem}
+ .overflow caption{padding-inline:10px}
+}
