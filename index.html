@@ -3,102 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="description" content="Baixe o VectraHorizon para Windows x64. Organize projetos, leia artigos e reduza o uso de memória das abas em espera.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>VectraHorizon · Baixar para Windows</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#090f20;color:#f1f5ff;font:1rem/1.55 system-ui,"Segoe UI",sans-serif}
-header,main,footer{width:min(1120px,90%);margin:auto}
-header,footer,.brand,.links,.button{display:flex;align-items:center;gap:.65rem}
-header,footer{justify-content:space-between;flex-wrap:wrap;padding:1.1rem 0}
-.brand{font-weight:650;letter-spacing:-.03em;font-size:1.15rem}
-a{color:#acccff;text-underline-offset:4px}
-a:hover{color:white}
-a:focus-visible,summary:focus-visible{outline:3px solid #ffe39f;outline-offset:5px;border-radius:6px}
-header a,summary{display:inline-flex;align-items:center;min-height:44px}
-.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:1.55rem;background:#101e42;box-shadow:inset 0 0 0 1px #33436a}
-.art{position:absolute;z-index:-2;right:0;bottom:0;width:100%;height:100%}
-.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0e1a38 2%,#0e1a38ef 33%,#0e1a387a 52%,transparent 76%)}
-.intro{padding:clamp(2rem,6vw,5.5rem) clamp(1.25rem,5vw,4.5rem)}
-h1,h2,p{margin:0}
-h1{font-weight:680;font-size:clamp(2rem,6.3vw,4.75rem);letter-spacing:-.065em;line-height:1.15;margin:.65rem 0 1rem;overflow-wrap:anywhere}
-h1 span{font-weight:340;color:#d5e4ff}
-.kicker{font-size:.88rem;color:#b5ceff;font-weight:600}
-.description{max-width:25rem;font-size:1.15rem;color:#e3edff}
-.button{display:inline-flex;justify-content:center;font-weight:700;text-decoration:none;padding:.97rem 1.38rem;background:#abdaff;color:#081834;border-radius:1rem;margin:2rem 0 .65rem;text-align:center}
-.button:hover{color:#06152b;background:#c6e8ff}
-.meta,footer{font-size:.9rem;color:#b9c9e4}
-section{display:grid;grid-template-columns:2fr 1fr;gap:2rem;padding:2rem 1rem}
-h2{font-size:1.3rem;letter-spacing:-.025em;margin-bottom:.6rem}
-section p,details{color:#c0cce3}
-summary{cursor:pointer;color:#b8d9ff;font-weight:600;display:list-item;line-height:1.6;padding:.6rem 0}
-code{overflow-wrap:anywhere;user-select:all;color:#e0ecff}
-footer{border-top:1px solid #293450}
-.links{gap:1.5rem;flex-wrap:wrap}
-@media(max-width:760px){
-section{grid-template-columns:1fr;gap:1.4rem;padding:1.6rem .4rem}
-.intro{padding-bottom:11rem}
-.hero:before{background:linear-gradient(#0e1a38 0%,#0e1a38 56%,transparent 80%)}
-.art{height:17rem}
-.button{margin-top:1.35rem}
-header a{font-size:.92rem}
-}
-@media(forced-colors:active){.art{display:none}.button{border:2px solid}}
-</style>
+<meta name="theme-color" content="#080f23">
+<meta name="description" content="Conheça o VectraHorizon para Windows. Organize projetos, leia em Rust e compare o consumo de memória em seis cenários reais.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>VectraHorizon — Navegador para Windows</title>
+<link rel="icon" href="vectra.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="horizon.css">
+<script src="horizon.js" defer></script>
 </head>
-<body>
-<header>
-<div class="brand">
-<svg width="35" height="31" viewBox="0 0 66 54" aria-hidden="true">
-<defs><linearGradient id="v" x2="1" y2=".6"><stop stop-color="#8af4ff"/><stop offset=".58" stop-color="#508bff"/><stop offset="1" stop-color="#c499ff"/></linearGradient></defs>
-<path fill="url(#v)" d="M1 4H15L34 39 41 21 64 1 35 51H29Z"/><path stroke="#acceff" stroke-width="3" stroke-linecap="round" d="M26 15l17-8"/></svg>
-VectraHorizon</div>
-<a href="https://github.com/cjoaovictor955/vectrahorizon-updates">GitHub ↗</a>
-</header>
-<main>
-<div class="hero">
-<svg class="art" viewBox="0 0 1120 510" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-<defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101a3e"/><stop offset=".45" stop-color="#374498"/><stop offset=".72" stop-color="#b693ee"/><stop offset="1" stop-color="#ffd2cc"/></linearGradient>
-<linearGradient id="water" x2=".13" y2="1"><stop stop-color="#9183da"/><stop offset=".48" stop-color="#4250a0"/><stop offset="1" stop-color="#1d285a"/></linearGradient>
-<radialGradient id="halo"><stop stop-color="#d8eaff" stop-opacity=".5"/><stop offset="1" stop-color="#bbd9ff" stop-opacity="0"/></radialGradient>
-<g id="stars" fill="#e0f6ff"><circle cx="10" cy="87" r="1"/><circle cx="150" cy="46" r="1.6"/><circle cx="83" cy="104" r=".8"/><circle cx="31" cy="134" r="1.6"/><circle cx="124" cy="147" r=".85"/><circle cx="68" cy="65" r=".9"/><circle cx="174" cy="113" r="1.2"/><circle cx="98" cy="19" r="1"/></g>
-</defs>
-<path fill="url(#sky)" d="M0 0H1120V351H0Z"/>
-<use href="#stars" x="524"/><use href="#stars" x="731" y="-13"/><use href="#stars" x="928" y="16"/><use href="#stars" x="588" y="95" opacity=".55"/>
-<circle fill="url(#halo)" cx="865" cy="166" r="160"/><circle fill="#ebf2ff" cx="865" cy="166" r="46"/>
-<path fill="#7462b7" d="M400 344L605 213 641 225 729 167 811 246 832 242 881 279 1009 190 1120 258V355H400Z"/>
-<path fill="#c5b6f0" d="M658 214L729 167 784 220 735 193 729 203 715 193Z"/>
-<path fill="#414795" d="M333 314L578 184 691 263 733 247 815 306 877 292 951 235 981 241 1063 166 1120 214V360H333Z"/>
-<path fill="#263573" d="M380 312L573 235 777 319 822 311 877 324 961 295 1084 209 1120 224V363H380Z"/>
-<path fill="url(#water)" d="M0 342H1120V510H0Z"/>
-<path fill="#182752" d="M0 186L540 253 632 309 818 345H0ZM1120 187L1052 237 979 315 896 348H1120Z"/>
-<path fill="#cbd5ff" opacity=".7" d="M826 347h75l-45 4 24 3-55 1 31-4ZM837 367h68l-31 2ZM813 381h73l-30 3ZM849 395h52l-35 2ZM795 415h82l-48 3ZM818 443h63l-13 2Z"/>
-<path fill="#0e1936" d="M1120 314L1104 336 1064 355 992 369 1106 375 1040 394 977 411 1013 417 922 437 858 448 932 456 766 489 669 510H1120Z"/>
+<body id="topo">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="baixar" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 4v16h17M9 15v-4m5 4V5m5 10V8"/></symbol>
+<symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="tabs" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="3"/><path d="M2 10h20M9 5v5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/></symbol>
+<symbol id="palette" viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></symbol>
+<symbol id="game" viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5c.3 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.3 1-4-2l1-5q1-6 5-6zM6 11h4M8 9v4m7-1h.1m2-2h.1"/></symbol>
 </svg>
-<div class="intro">
-<p class="kicker">Versão 1.6.2 &nbsp; · &nbsp; Windows 11 x64</p>
-<h1>Vectra<span>Horizon</span></h1>
-<p class="description">Organize suas abas em projetos, compare páginas lado a lado e deixe sites em espera enquanto joga.</p>
-<a class="button" href="VectraHorizon-1.6.2-x64.msi" download>
-<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 3v12m-6-6 6 6 6-6M3 15v5h18v-5"/></svg>Baixar para Windows</a>
-<p class="meta">Instalador MSI · Gratuito · Por usuário</p>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="sky">
+<img fetchpriority="high" class="vista" src="horizonte.webp" alt="" width="1942" height="809">
+<header class="wrap">
+<a class="brand" href="#topo"><img alt="" src="vectra.ico" width="40" height="40">Vectra<span>Horizon</span></a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav id="nav" aria-label="Principal"><a href="#recursos">Recursos</a><a href="#tecnologia">Tecnologia</a><a href="#comparativo">Desempenho</a><a href="#duvidas">Dúvidas</a></nav>
+<a class="topcta" href="#instalar"><svg><use href="#baixar"/></svg> Baixar</a>
+</header>
+<div class="hero wrap" id="conteudo">
+<a class="edition" href="#instalar"><i></i> VectraHorizon 1.6.2 <span>·</span> Revisão visual <svg><use href="#next"/></svg></a>
+<h1>Mais abas. <em>Menos peso.</em></h1>
+<p>Um navegador para Windows que dá prioridade à aba que você usa e poupa memória nas que ficam em espera.</p>
+<div class="buttons"><a class="cta" download href="VectraHorizon-1.6.2-visual-x64.msi"><svg><use href="#win"/></svg>Baixar para Windows</a><a class="secondary" href="#comparativo"><svg><use href="#chart"/></svg>Ver comparativo</a></div>
+<a class="spec" href="#instalar">Gratuito <b>·</b> Windows 11 x64 <b>·</b> MSI de 4,85 MiB</a>
 </div>
+<a class="scroll" href="#recursos" aria-label="Explorar recursos"><svg><path d="m6 9 6 6 6-6"/></svg></a>
 </div>
-<section aria-label="Antes de instalar">
-<div>
-<h2>Instalação e atualização</h2>
-<p>Salve seu trabalho, feche o VectraHorizon e abra o instalador. O mesmo arquivo atualiza as versões instaladas pelo MSI. Para abrir sites completos, o navegador usa o Microsoft Edge WebView2.</p>
-<details><summary>Como conferir o arquivo</summary>
-<p>O certificado é autoassinado e o Windows pode exibir um aviso. Compare o SHA-256 do arquivo com o da <a href="https://github.com/cjoaovictor955/vectrahorizon-updates/releases/tag/v1.6.2">versão publicada no GitHub</a>. Se o valor divergir, não abra o instalador.</p>
-<code>E21D17F16FA988F01B45B31559FC13321433D860AFB8D342C5EF432CB31666D7</code>
-</details></div>
-<div><h2>O que mudou na 1.6.2</h2><p>O VectraFlux ajusta a memória das abas ao jogar fora do navegador e mantém os rascunhos em abas suspensas.</p>
-<a href="https://github.com/cjoaovictor955/vectrahorizon-updates/releases/tag/v1.6.2">Ver notas da versão</a></div>
+<main>
+<section class="wrap section" id="recursos">
+<p class="eyebrow">Por dentro do navegador</p>
+<h2>Do seu jeito, <em>aba por aba.</em></h2>
+<div class="tour">
+<div class="choices">
+<button aria-pressed="true" data-screen="inicio"><svg><use href="#tabs"/></svg>Abas em espera<span>Guarde um endereço com Ctrl + Enter. A aba só carrega quando você a seleciona.</span></button>
+<button aria-pressed="false" data-screen="trabalho"><svg><use href="#book"/></svg>Projetos e tela dividida<span>Salve uma pesquisa inteira. Retome só os links que faltam e compare dois sites lado a lado.</span></button>
+<button aria-pressed="false" data-screen="cores"><svg><use href="#palette"/></svg>Personalização<span>Experimente temas, atalhos, fundos e tamanhos de aba. Veja a prévia antes de aplicar.</span></button>
+<a class="textlink" href="#jogos"><svg><use href="#game"/></svg>Veja os testes do Modo Jogo <svg><use href="#next"/></svg></a>
+</div>
+<figure><button id="ampliar" aria-label="Ampliar imagem do navegador"><img id="tela" src="inicio.png" alt="Nova aba com busca, atalhos e a paisagem do lago" width="1100" height="650" loading="lazy"></button><figcaption id="legenda" aria-live="polite">Nova aba · Prévia da 1.6.0</figcaption></figure>
+</div>
+<dialog aria-label="Prévia do navegador"><form method="dialog"><button>Fechar ×</button></form><img alt=""></dialog>
 </section>
+<div class="tint">
+<section class="wrap section" id="tecnologia">
+<p class="eyebrow">VectraFlux 2.0</p>
+<h2>O que acontece <em>em segundo plano?</em></h2>
+<p class="lead">O VectraFlux considera quanto tempo você passa em cada aba e com que frequência volta a ela. Esse cálculo fica na memória, perde metade do peso a cada 15 minutos e exclui as abas privadas.</p>
+<div class="modes">
+<article><small>01 &nbsp; / &nbsp; Padrão</small><h3>Economia</h3><p>Suspende páginas ociosas mais cedo. Pode liberar uma página inteira quando é seguro recarregá-la. A volta pode demorar mais.</p></article>
+<article><small>02 &nbsp; / &nbsp; Equilíbrio</small><h3>Adaptativo</h3><p>Mantém uma reserva para as páginas mais usadas. A partir de seis sites no grupo, prioriza até três abas de fundo com a janela em foco.</p></article>
+<article><small>03 &nbsp; / &nbsp; Trocas frequentes</small><h3>Desempenho</h3><p>Amplia a reserva e espera mais antes de suspender. Útil para alternar entre ferramentas, com possível custo maior de memória.</p></article>
+</div>
+<p>Troque de modo pelo indicador de recursos. A escolha vale até fechar a janela. Use <strong>Manter acordada</strong> se uma página precisar continuar em execução.</p>
+<div class="folds">
+<details><summary>Suspender, liberar ou guardar em espera?</summary><p>Uma aba em espera tem endereço, mas ainda não abriu o site. Uma aba suspensa mantém o documento e pausa o trabalho. Uma aba liberada guarda o endereço e precisa baixar a página novamente. A liberação pode perder estado, então salve seu trabalho antes de forçá-la.</p><p>O navegador protege a aba ativa em uso, páginas com som detectado, downloads e abas marcadas. O WebView2 decide se consegue suspender e quando devolve memória. O modo externo pode suspender também a selecionada ao minimizar.</p></details>
+<details><summary>VectraPulso, VectraRitmo, VectraMargem e VectraCadência</summary><p><strong>Pulso</strong> abrevia o tempo de espera de visitas breves a partir de seis sites. <strong>Ritmo</strong> antecipa a liberação de páginas elegíveis em sessões com dez ou mais sites. <strong>Margem</strong> reconhece páginas rápidas sem scripts detectados quando já há várias abas suspensas.</p><p><strong>Cadência</strong> divide a liberação comum em lotes de até duas páginas e reavalia no segundo seguinte. Assim, você ainda pode trocar de aba entre os lotes.</p></details>
+<details><summary>Rust, C++ e Microsoft Edge WebView2</summary><p>Rust coordena abas, perfis, rede e filtros. Tao gerencia as janelas e Wry integra o WebView2. A interface nativa em C++ desenha a nova aba e os painéis no Windows. Nas trocas de abas, o navegador redesenha só as áreas que mudaram quando possível.</p><p>Sites completos usam o Chromium do WebView2. Vídeo, JavaScript e gráficos continuam dependendo desse motor. WebGPU, threads de WebAssembly, pré-busca com Speculation Rules e dicionários de compressão dependem do site, do runtime e do dispositivo.</p></details>
+<details><summary>Leitura Rust e o atalho F9</summary><p>Artigos públicos compatíveis da Wikipédia podem abrir direto como texto e links. Essa rota dispensa a página interativa, imagens e scripts. Em outros artigos HTTPS, experimente o ícone de livro. Pressione <kbd>F9</kbd> para voltar ao site completo na mesma aba.</p><p>O leitor não oferece a verificação do SmartScreen. Se a página completa já estava aberta, ela pode continuar na memória.</p></details>
+<details><summary>Bloqueio de anúncios, rastreadores e WebAssembly</summary><p>O AdBlock usa o motor adblock-rust e compartilha regras entre abas. O navegador verifica as listas e pode reutilizar uma cópia temporária das regras compiladas. Em páginas com muitas classes CSS repetidas, um pequeno módulo Wasm ajuda a identificar seletores. Se o site bloquear Wasm, o trabalho continua em JavaScript.</p><p>As listas mudam, anúncios podem passar e alguns sites podem falhar. Use o escudo para conferir a proteção e as exceções.</p></details>
+<details><summary>Modo Jogo, memória de vídeo e áudio</summary><p><strong>Jogar nesta aba</strong> mantém o jogo ativo e acelera a suspensão das outras páginas elegíveis. O contador mede callbacks de animação da página. O menu de som permite ouvir só uma aba, silenciá-la ou ajustar o volume.</p><p><strong>Jogar fora do navegador</strong> minimiza a janela. Em Economia, o VectraFlux pede uma meta menor de memória nos primeiros segundos e a restaura antes de solicitar a suspensão.</p><p>A opção experimental <strong>Economizar memória de vídeo</strong> usa BufferQueue no WebView2 159.0.4402.x. Vale também fora do jogo no perfil comum. Para desfazer, desmarque e reinicie o navegador e os aplicativos de site.</p></details>
+</div></section></div>
+<section class="wrap section" id="comparativo">
+<p class="eyebrow">Laboratório &nbsp; / &nbsp; 21 dez 2026</p>
+<h2>Quanto cada navegador <em>consome?</em></h2>
+<p class="lead">Sete navegadores, seis cenários e uma rodada por combinação no mesmo PC, com a janela sem foco. As colunas mostram o uso com uma e dez abas. Selecione uma medição para comparar os navegadores e os três modos do VectraHorizon.</p>
+<div class="insight"><div><strong>690,44 MiB</strong><span>10 vitrines da Apple · Economia</span></div><div><strong>900,25 MiB</strong><span>As mesmas páginas · Brave</span></div><p>O Vectra em Economia usou <b>23,3% menos RAM privada</b> que o Brave nessa rodada. O resultado depende do conteúdo e do tempo em segundo plano.</p></div>
+<div id="controles" hidden>
+<label>Medida<select id="metrica"><option value="ram_mib">RAM privada (MiB)</option><option value="comprometida_mib">Memória comprometida (MiB)</option><option value="cpu_pct">CPU (%)</option><option value="processos">Processos</option></select></label>
+<label>Exibir<select id="cenario"><option value="todos">Todos os cenários</option><option value="simples">Sites leves</option><option value="pesada">Sites pesados</option><option value="wikipedia">Wikipédia</option></select></label>
+<button id="csv">Baixar CSV <svg><use href="#baixar"/></svg></button>
+</div>
+<p id="estado" role="status">Os dados completos também estão disponíveis no arquivo JSON.</p>
+<div id="dados"></div>
+<p class="note">Na Wikipédia em Economia, dez artigos usaram 23,39 MiB em Leitura Rust e 798,68 MiB na página completa. A Leitura Rust mostra texto e links. Compare-a separadamente do site completo. O VectraFlux opera nos três modos, inclusive Desempenho. Não existe opção para desligá-lo por completo.</p>
+<div class="hardware"><b>PC do teste</b> Ryzen 5 5600 <b>·</b> 16 GB DDR4 dual channel <b>·</b> Radeon RX 7600 <b>·</b> SSD NVMe PCIe 3.0 <b>·</b> Windows 11 Pro</div>
+<div class="folds">
+<details><summary>Quais sites foram abertos?</summary><p>Com uma aba, usamos o primeiro endereço de cada lista. Escolhemos as vitrines da Apple Brasil para o cenário pesado pela quantidade de mídia, começando no iPhone. Nesta rodada, a Wikipédia chegou a usar mais RAM. A Wikipédia começa no artigo sobre Portugal.</p><div id="urls"></div></details>
+<details><summary>Como medimos e o que pode afetar o resultado?</summary><p id="metodo"></p><p>O Chromium usado foi uma compilação de desenvolvimento. O teste não soma memória compartilhada nem VRAM à RAM privada. O processador, a memória total, a placa de vídeo e o sistema foram consultados na máquina. A configuração dos canais da RAM e o tipo de SSD foram informados pelo proprietário. O Vectra foi medido na compilação de teste 1.6.2 anterior à revisão visual. Extensões, rede, anúncios, vídeo e uso em primeiro plano podem mudar os resultados. Essas medições não avaliam velocidade de carregamento.</p><div id="versoes"></div><div id="falhas"></div></details>
+</div>
+<div class="links"><a href="resultados.json" download>Dados e amostras em JSON <svg><use href="#baixar"/></svg></a><a href="testes.html">Histórico de testes <svg><use href="#next"/></svg></a></div>
+<article id="jogos"><p class="eyebrow">SuperTuxKart &nbsp; / &nbsp; 10 abas</p><h3>O Modo Jogo ajudou?</h3>
+<p>Na 1.6.2, minimizar normalmente rendeu mais FPS do que ativar o modo externo neste teste. A queda na memória de vídeo apareceu nas duas condições.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Resultados com SuperTuxKart">
+<table><caption>Medianas do navegador e FPS do jogo</caption>
+<thead><tr><th scope="col">Modo externo</th><th scope="col">Corridas</th><th scope="col">RAM (MiB)</th><th scope="col">VRAM (MiB)</th><th scope="col">FPS</th></tr></thead>
+<tbody><tr><th scope="row">1.6.1 · Ligado</th><td>2</td><td>143,20</td><td>462,25</td><td>377,33</td></tr><tr><th scope="row">1.6.2 · Desligado</th><td>4</td><td>133,91</td><td>210,75</td><td>424,37</td></tr><tr><th scope="row">1.6.2 · Ligado</th><td>4</td><td>135,00</td><td>210,75</td><td>402,00</td></tr></tbody></table></div>
+<p class="note">Seis páginas estáticas e quatro rascunhos. A VRAM é a do processo gráfico. A referência da 1.6.1 vem da primeira série. <a href="testes.html#v1_6_2">Ver relatório e ressalvas</a></p></article>
+</section>
+<div class="tint"><section class="wrap section faq" id="duvidas">
+<div><p class="eyebrow">Guia rápido</p><h2>Dúvidas <em>frequentes.</em></h2></div>
+<div class="folds">
+<details><summary>Como organizar, salvar e recuperar abas?</summary><p>Arraste para mudar a ordem ou segure sobre outra aba para agrupar. O botão direito oferece fixar, duplicar, dividir tela e salvar nos favoritos. Ative Restaurar abas para recuperar a sessão comum. Arraste um endereço de outro navegador para a faixa de abas para trazer o link.</p><p>Em Trabalho, guarde até 24 projetos com 128 links cada. O Windows protege os endereços com DPAPI. Formulários e logins não entram no projeto.</p></details>
+<details><summary>Como mudar o tema ou a página inicial?</summary><p>Abra Configurações → Personalizar. Ajuste as cores, a forma das abas, as animações e a escala. Escolha um fundo local, mova os atalhos e clique em Aplicar. Esc cancela a prévia.</p></details>
+<details><summary>O que a navegação privada protege?</summary><p>Cada aba privada usa um perfil InPrivate separado, com custo extra de memória. A limpeza local não impede que sites, contas, provedores ou o sistema registrem atividade. Downloads salvos ficam no disco. O painel do site permite consultar cookies, dados e permissões.</p><p>Pesquisas no Google chegam ao Google. Sites completos usam SmartScreen e o WebView2 envia diagnósticos obrigatórios à Microsoft. <a href="https://learn.microsoft.com/pt-br/microsoft-edge/webview2/concepts/data-privacy">Privacidade do WebView2</a></p></details>
+<details><summary>Qual a diferença entre DNS e VectraVPN?</summary><p>DNS traduz o nome do site em um endereço. Escolha o padrão do Windows, Google, Cloudflare ou Cloudflare Security. O ajuste do Vectra vale na sessão. O DNS personalizado usa DNS sobre HTTPS e uma ponte local experimental para sites completos. Pode falhar em intranets ou com proxy e não abrange todas as conexões do sistema. Alterar o DNS do Windows afeta outros aplicativos.</p><p>VectraVPN é um proxy por aba. Tor usa o cliente Arti integrado para HTTPS na porta 443. WARP exige o cliente da Cloudflare configurado como proxy local. As outras abas continuam na conexão comum. Pode haver lentidão ou CAPTCHA. Entrar em contas revela sua identidade. <a href="https://support.torproject.org/tor-browser/security/using-tor-with-other-browsers/">Limites do Tor em outros navegadores</a></p></details>
+<details><summary>Posso usar extensões ou instalar um site como app?</summary><p>Em Extensões → Adicionar da pasta, escolha uma extensão Manifest V3 descompactada e de confiança. A compatibilidade é parcial e extensões ficam fora das abas privadas. Para abrir um site em janela própria, escolha Instalar como aplicativo. O atalho aparece no menu Iniciar.</p></details>
+<details><summary>Como capturar, imprimir e salvar páginas?</summary><p><kbd>Ctrl + Shift + S</kbd> congela a parte visível de um site comum. Arraste para recortar, copie com Ctrl + C ou pressione Enter para escolher onde salvar o PNG. Use Ctrl + P para imprimir, Ctrl + D para favoritar e Ctrl + J para ver downloads.</p></details>
+<details><summary>O navegador tem assistente de IA?</summary><p>O instalador comum não inclui assistente de IA. O Modo IA e o servidor MCP são ferramentas da edição de desenvolvimento para testar projetos locais. WebNN experimental também fica restrito à edição de desenvolvimento.</p></details>
+</div></section></div>
+<section class="wrap section" id="instalar">
+<p class="eyebrow">Windows 11 x64 &nbsp; / &nbsp; Gratuito</p>
+<h2>Baixe o <em>VectraHorizon.</em></h2>
+<p class="lead">Versão 1.6.2 com novo visual do instalador e do aviso de atualização. Salve seu trabalho, feche o navegador e os aplicativos de site e execute o MSI. Depois, procure VectraHorizon no menu Iniciar.</p>
+<a class="cta" download href="VectraHorizon-1.6.2-visual-x64.msi"><svg><use href="#win"/></svg>Baixar para Windows</a>
+<p class="note">Instalação por usuário. Requer WebView2 para sites completos. O certificado é autoassinado e o Windows pode exibir um aviso.</p>
+<div class="folds">
+<details><summary>Quem já tem a 1.6.2 precisa baixar de novo?</summary><p>A revisão visual é opcional e manual. Como o número de versão é igual, ela não chega pelo atualizador automático. O <a href="https://github.com/cjoaovictor955/vectrahorizon-updates/releases/tag/v1.6.2">pacote original</a> continua disponível.</p><p>A instalação comum consulta o canal na abertura, no máximo uma vez por dia em condições normais. Quando uma versão superior é verificada, o menu mostra a opção de aplicar ao fechar ou adiar. Não há serviço permanente de atualização.</p></details>
+<details><summary>Como verificar o instalador?</summary><p>Confira a origem e compare o SHA-256 da revisão visual. Se houver divergência ou você não reconhecer o editor, não execute. Em máquinas gerenciadas, consulte o responsável de TI.</p><code>B42AFE9FDFCA63AD353924C89E3F599F4DE31219B0EA2CC1239133F3ED49242D</code></details>
+</div></section>
 </main>
-<footer><span>VectraHorizon · 2026</span><div class="links"><a href="https://github.com/cjoaovictor955/vectrahorizon-updates/blob/main/LICENSE">Licença MIT</a><a href="THIRD-PARTY-NOTICES.txt">Avisos de terceiros</a></div></footer>
-</body>
-</html>
+<footer class="wrap"><a class="brand" href="#topo"><img src="vectra.ico" alt="" width="34" height="34">Vectra<span>Horizon</span></a><div class="links"><a href="https://github.com/cjoaovictor955/vectrahorizon-updates">GitHub ↗</a><a href="https://github.com/cjoaovictor955/vectrahorizon-updates/blob/main/LICENSE">Licença MIT</a><a href="THIRD-PARTY-NOTICES.txt">Terceiros</a><a href="manrope-LICENSE.txt">Manrope</a></div></footer>
+</body></html>

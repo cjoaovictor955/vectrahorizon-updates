@@ -6,12 +6,12 @@ O VectraHorizon é um navegador para organizar pesquisas e retomar trabalhos. Vo
 
 ## Instalação
 
-[**Baixar o VectraHorizon 1.6.2 para Windows x64**](https://cjoaovictor955.github.io/vectrahorizon-updates/VectraHorizon-1.6.2-x64.msi)
+[**Baixar o VectraHorizon 1.6.2 para Windows x64**](https://cjoaovictor955.github.io/vectrahorizon-updates/VectraHorizon-1.6.2-visual-x64.msi)
 
-Você também pode baixar o instalador na [página da versão 1.6.2 no GitHub](https://github.com/cjoaovictor955/vectrahorizon-updates/releases/tag/v1.6.2).
+Esta revisão visual da 1.6.2 muda o instalador e o aviso de atualização no menu. O número de versão foi mantido. Para quem já usa a 1.6.2, o download da revisão é manual e opcional. O canal automático continua apontando para o [pacote 1.6.2 original](https://github.com/cjoaovictor955/vectrahorizon-updates/releases/tag/v1.6.2).
 
 1. Salve seu trabalho e feche todas as janelas do VectraHorizon, inclusive os sites abertos como aplicativos.
-2. Abra `VectraHorizon-1.6.2-x64.msi` e siga as instruções. Se você já usa uma versão anterior instalada pelo MSI, o mesmo pacote atualiza a instalação da sua conta.
+2. Abra `VectraHorizon-1.6.2-visual-x64.msi` e siga as instruções. Se você já usa uma versão anterior instalada pelo MSI, o mesmo pacote atualiza a instalação da sua conta.
 3. Abra **VectraHorizon** pelo menu **Iniciar**. A nova aba mostra a versão em uso.
 
 > O instalador usa um certificado autoassinado. O Windows pode exibir um aviso ou bloquear a instalação. Em um computador da escola, peça à equipe de TI que valide o pacote antes de instalar.
@@ -22,12 +22,16 @@ Você também pode baixar o instalador na [página da versão 1.6.2 no GitHub](h
 Se salvou na pasta Downloads, abra o PowerShell e execute
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath "$HOME\Downloads\VectraHorizon-1.6.2-x64.msi"
+Get-FileHash -Algorithm SHA256 -LiteralPath "$HOME\Downloads\VectraHorizon-1.6.2-visual-x64.msi"
 ```
 
-O SHA-256 da versão 1.6.2 é `E21D17F16FA988F01B45B31559FC13321433D860AFB8D342C5EF432CB31666D7`. Se os valores não coincidirem, descarte o arquivo. Esse teste confere a cópia baixada. Para validar a identidade do editor, confirme o certificado por um canal independente.
+O SHA-256 da revisão visual 1.6.2 é `B42AFE9FDFCA63AD353924C89E3F599F4DE31219B0EA2CC1239133F3ED49242D`. Se os valores não coincidirem, descarte o arquivo. Esse teste confere a cópia baixada. Para validar a identidade do editor, confirme o certificado por um canal independente.
 
 </details>
+
+## Desempenho e tecnologia
+
+[Compare sete navegadores](https://cjoaovictor955.github.io/vectrahorizon-updates/#comparativo) com uma e dez abas em sites leves, vitrines da Apple Brasil e artigos da Wikipédia. A tabela distingue a Leitura Rust dos sites completos e inclui os três modos do VectraFlux. Consulte os [dados da rodada](resultados.json) e o [histórico de testes](https://cjoaovictor955.github.io/vectrahorizon-updates/testes.html).
 
 ## Experimente com duas fontes de pesquisa
 
@@ -62,4 +66,4 @@ Este é o canal de distribuição do VectraHorizon. Ele reúne os instaladores e
 
 ## Licença
 
-O trabalho original do VectraHorizon está disponível sob a [licença MIT](LICENSE). As dependências e os componentes de terceiros mantêm [suas próprias licenças](THIRD-PARTY-NOTICES.txt).
+O trabalho original do VectraHorizon está disponível sob a [licença MIT](LICENSE). As dependências e os componentes de terceiros mantêm [suas próprias licenças](THIRD-PARTY-NOTICES.txt). O site usa [Manrope sob a SIL OFL](manrope-LICENSE.txt).
