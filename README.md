@@ -1,17 +1,17 @@
 # VectraHorizon
 
-**Versão 1.6.2 · Windows 11 x64** &nbsp; [Página de download](https://cjoaovictor955.github.io/vectrahorizon-updates/) · [Notas da versão](https://github.com/cjoaovictor955/vectrahorizon-updates/releases/tag/v1.6.2) · [Licença MIT](LICENSE)
+**Versão 1.7.0 · Windows 11 x64** &nbsp; [Página de download](https://cjoaovictor955.github.io/vectrahorizon-updates/) · [Notas da versão](#novidades) · [Licença MIT](LICENSE)
 
 O VectraHorizon é um navegador para organizar pesquisas e retomar trabalhos. Você pode guardar as fontes de uma aula em um projeto, comparar duas páginas lado a lado e deixar os demais links em espera até precisar deles.
 
 ## Instalação
 
-[**Baixar o VectraHorizon 1.6.2 para Windows x64**](https://cjoaovictor955.github.io/vectrahorizon-updates/VectraHorizon-1.6.2-visual-x64.msi)
+[**Baixar o VectraHorizon 1.7.0 para Windows x64**](https://cjoaovictor955.github.io/vectrahorizon-updates/VectraHorizon-1.7.0-x64.msi)
 
-Esta revisão visual da 1.6.2 muda o instalador e o aviso de atualização no menu. O número de versão foi mantido. Para quem já usa a 1.6.2, o download da revisão é manual e opcional. O canal automático continua apontando para o [pacote 1.6.2 original](https://github.com/cjoaovictor955/vectrahorizon-updates/releases/tag/v1.6.2).
+O instalador tem 3,49 MB. A versão 1.7.0 também chega pelo canal automático para instalações compatíveis.
 
 1. Salve seu trabalho e feche todas as janelas do VectraHorizon, inclusive os sites abertos como aplicativos.
-2. Abra `VectraHorizon-1.6.2-visual-x64.msi` e siga as instruções. Se você já usa uma versão anterior instalada pelo MSI, o mesmo pacote atualiza a instalação da sua conta.
+2. Abra `VectraHorizon-1.7.0-x64.msi` e siga as instruções. Se você já usa uma versão anterior instalada pelo MSI, o mesmo pacote atualiza a instalação da sua conta.
 3. Abra **VectraHorizon** pelo menu **Iniciar**. A nova aba mostra a versão em uso.
 
 > O instalador usa um certificado autoassinado. O Windows pode exibir um aviso ou bloquear a instalação. Em um computador da escola, peça à equipe de TI que valide o pacote antes de instalar.
@@ -22,16 +22,23 @@ Esta revisão visual da 1.6.2 muda o instalador e o aviso de atualização no me
 Se salvou na pasta Downloads, abra o PowerShell e execute
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath "$HOME\Downloads\VectraHorizon-1.6.2-visual-x64.msi"
+Get-FileHash -Algorithm SHA256 -LiteralPath "$HOME\Downloads\VectraHorizon-1.7.0-x64.msi"
 ```
 
-O SHA-256 da revisão visual 1.6.2 é `B42AFE9FDFCA63AD353924C89E3F599F4DE31219B0EA2CC1239133F3ED49242D`. Se os valores não coincidirem, descarte o arquivo. Esse teste confere a cópia baixada. Para validar a identidade do editor, confirme o certificado por um canal independente.
+O SHA-256 da versão 1.7.0 é `591E5CC4A530450C51404631481EC32BE04A89C4E6BD0BDCBB4A40DA7CA8DE52`. Se os valores não coincidirem, descarte o arquivo. Esse teste confere a cópia baixada. Para validar a identidade do editor, confirme o certificado por um canal independente.
 
 </details>
 
+## Novidades
+
+- O MSI caiu de 5,08 MB na revisão visual da 1.6.2 para 3,49 MB na 1.7.0. Essas medidas representam o tamanho do download.
+- Uma aba bloqueada já não impede a recuperação das demais. O navegador preserva o arquivo caso a sessão inteira esteja ilegível.
+- Abrir um favorito na aba em leitura mostra o site escolhido. A pesquisa aceita operadores isolados como `site:example.org`.
+- Para consultar o canal manualmente, abra **Configurações → Procurar atualização**.
+
 ## Desempenho e tecnologia
 
-[Compare sete navegadores](https://cjoaovictor955.github.io/vectrahorizon-updates/#comparativo) com uma e dez abas em sites leves, vitrines da Apple Brasil e artigos da Wikipédia. A tabela distingue a Leitura Rust dos sites completos e inclui os três modos do VectraFlux. Consulte os [dados da rodada](resultados.json) e o [histórico de testes](https://cjoaovictor955.github.io/vectrahorizon-updates/testes.html).
+[Compare sete navegadores](https://cjoaovictor955.github.io/vectrahorizon-updates/#comparativo) com uma e dez abas em sites leves, vitrines da Apple Brasil e artigos da Wikipédia. A rodada usou a 1.6.2. A tabela distingue a Leitura Rust dos sites completos e inclui os três modos do VectraFlux. Consulte os [dados da rodada](resultados.json) e o [histórico de testes](https://cjoaovictor955.github.io/vectrahorizon-updates/testes.html).
 
 ## Experimente com duas fontes de pesquisa
 

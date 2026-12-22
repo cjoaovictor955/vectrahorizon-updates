@@ -10,7 +10,7 @@
 <link rel="icon" href="vectra.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="horizon.css?v=unidades1">
-<script src="horizon.js?v=unidades1" defer></script>
+<script src="horizon.js?v=170" defer></script>
 </head>
 <body id="topo">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -34,11 +34,11 @@
 <a class="topcta" href="#instalar"><svg><use href="#baixar"/></svg> Baixar</a>
 </header>
 <div class="hero wrap" id="conteudo">
-<a class="edition" href="#instalar"><i></i> VectraHorizon 1.6.2 <span>·</span> Revisão visual <svg><use href="#next"/></svg></a>
+<a class="edition" href="#instalar"><i></i> VectraHorizon 1.7.0 <span>·</span> Versão compacta <svg><use href="#next"/></svg></a>
 <h1>Mais abas. <em>Menos peso.</em></h1>
 <p>Um navegador para Windows que dá prioridade à aba que você usa e poupa memória nas que ficam em espera.</p>
-<div class="buttons"><a class="cta" download href="VectraHorizon-1.6.2-visual-x64.msi"><svg><use href="#win"/></svg>Baixar para Windows</a><a class="secondary" href="#comparativo"><svg><use href="#chart"/></svg>Ver comparativo</a></div>
-<a class="spec" href="#instalar">Gratuito <b>·</b> Windows 11 x64 <b>·</b> MSI de <span id="file-size">5,08 MB</span></a>
+<div class="buttons"><a class="cta" download href="VectraHorizon-1.7.0-x64.msi"><svg><use href="#win"/></svg>Baixar para Windows</a><a class="secondary" href="#comparativo"><svg><use href="#chart"/></svg>Ver comparativo</a></div>
+<a class="spec" href="#instalar">Gratuito <b>·</b> Windows 11 x64 <b>·</b> MSI de <span id="file-size" data-bytes="3489792">3,49 MB</span></a>
 </div>
 <a class="scroll" href="#recursos" aria-label="Explorar recursos"><svg><path d="m6 9 6 6 6-6"/></svg></a>
 </div>
@@ -77,7 +77,7 @@
 <details><summary>Modo Jogo, memória de vídeo e áudio</summary><p><strong>Jogar nesta aba</strong> mantém o jogo ativo e acelera a suspensão das outras páginas elegíveis. O contador mede callbacks de animação da página. O menu de som permite ouvir só uma aba, silenciá-la ou ajustar o volume.</p><p><strong>Jogar fora do navegador</strong> minimiza a janela. Em Economia, o VectraFlux pede uma meta menor de memória nos primeiros segundos e a restaura antes de solicitar a suspensão.</p><p>A opção experimental <strong>Economizar memória de vídeo</strong> usa BufferQueue no WebView2 159.0.4402.x. Vale também fora do jogo no perfil comum. Para desfazer, desmarque e reinicie o navegador e os aplicativos de site.</p></details>
 </div></section></div>
 <section class="wrap section" id="comparativo">
-<p class="eyebrow">Laboratório &nbsp; / &nbsp; 21 dez 2026</p>
+<p class="eyebrow">Laboratório &nbsp; / &nbsp; VectraHorizon 1.6.2 · 21 dez 2026</p>
 <h2>Quanto cada navegador <em>consome?</em></h2>
 <p class="lead">Sete navegadores, seis cenários e uma rodada por combinação no mesmo PC, com a janela sem foco. As colunas mostram o uso com uma e dez abas. Selecione uma medição para comparar os navegadores e os três modos do VectraHorizon.</p>
 <p class="note">A janela ficou em segundo plano. As medições de RAM representam a memória privada de todos os processos incluídos no teste de cada navegador.</p>
@@ -137,12 +137,12 @@
 <section class="wrap section" id="instalar">
 <p class="eyebrow">Windows 11 x64 &nbsp; / &nbsp; Gratuito</p>
 <h2>Baixe o <em>VectraHorizon.</em></h2>
-<p class="lead">Versão 1.6.2 com novo visual do instalador e do aviso de atualização. Salve seu trabalho, feche o navegador e os aplicativos de site e execute o MSI. Depois, procure VectraHorizon no menu Iniciar.</p>
-<a class="cta" download href="VectraHorizon-1.6.2-visual-x64.msi"><svg><use href="#win"/></svg>Baixar para Windows</a>
+<p class="lead">A versão 1.7.0 reduz o download e recupera as outras abas mesmo se um endereço for bloqueado. Salve seu trabalho, feche o navegador e os aplicativos de site e execute o MSI. Depois, procure VectraHorizon no menu Iniciar.</p>
+<a class="cta" download href="VectraHorizon-1.7.0-x64.msi"><svg><use href="#win"/></svg>Baixar para Windows</a>
 <p class="note">Instalação por usuário. Requer WebView2 para sites completos. O certificado é autoassinado e o Windows pode exibir um aviso.</p>
 <div class="folds">
-<details><summary>Quem já tem a 1.6.2 precisa baixar de novo?</summary><p>A revisão visual é opcional e manual. Como o número de versão é igual, ela não chega pelo atualizador automático. O <a href="https://github.com/cjoaovictor955/vectrahorizon-updates/releases/tag/v1.6.2">pacote original</a> continua disponível.</p><p>A instalação comum consulta o canal na abertura, no máximo uma vez por dia em condições normais. Quando uma versão superior é verificada, o menu mostra a opção de aplicar ao fechar ou adiar. Não há serviço permanente de atualização.</p></details>
-<details><summary>Como verificar o instalador?</summary><p>Confira a origem e compare o SHA-256 da revisão visual. Se houver divergência ou você não reconhecer o editor, não execute. Em máquinas gerenciadas, consulte o responsável de TI.</p><code>B42AFE9FDFCA63AD353924C89E3F599F4DE31219B0EA2CC1239133F3ED49242D</code></details>
+<details><summary>Quem já usa a 1.6.2 precisa baixar de novo?</summary><p>A instalação comum consulta o canal ao abrir o navegador, em geral uma vez por dia. Quando o ponto verde aparecer no menu, salve o trabalho e feche o navegador com <strong>Atualizar ao fechar</strong> marcado. Se preferir, use o MSI acima.</p><p>Na 1.7.0, você também pode abrir <strong>Configurações → Procurar atualização</strong>.</p></details>
+<details><summary>Como verificar o instalador?</summary><p>Confira a origem e compare o SHA-256 da versão 1.7.0. Se houver divergência ou você não reconhecer o editor, não execute. Em máquinas gerenciadas, consulte o responsável de TI.</p><code>591E5CC4A530450C51404631481EC32BE04A89C4E6BD0BDCBB4A40DA7CA8DE52</code></details>
 </div></section>
 </main>
 <footer class="wrap"><a class="brand" href="#topo"><img src="vectra.ico" alt="" width="34" height="34">Vectra<span>Horizon</span></a><div class="links"><a href="https://github.com/cjoaovictor955/vectrahorizon-updates">GitHub ↗</a><a href="https://github.com/cjoaovictor955/vectrahorizon-updates/blob/main/LICENSE">Licença MIT</a><a href="THIRD-PARTY-NOTICES.txt">Terceiros</a><a href="manrope-LICENSE.txt">Manrope</a></div></footer>

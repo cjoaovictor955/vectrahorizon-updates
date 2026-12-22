@@ -217,7 +217,7 @@ function setUnit(next) {
   if (!Object.hasOwn(sizes,next)) return;
   unit=next;
   for(const input of units) input.value=unit;
-  byId('file-size').textContent=fmt(5083136 / sizes[unit],precision())+' '+unit;
+  byId('file-size').textContent=fmt(Number(byId('file-size').dataset.bytes) / sizes[unit],precision())+' '+unit;
   if(study) render(study);
   if(races) renderGames(races);
 }
