@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1018">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Teste local e ajustável de memória, processamento e fluidez do navegador.">
+  <title>Pulso · Vectra Labs</title>
+  <link rel="icon" href="marca.svg">
+  <link rel="stylesheet" href="pulso.css">
+  <script src="pulso.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Navegação">
+      <span class="brand"><img src="marca.svg" alt="" width="32" height="32">Vectra <span>Labs</span></span>
+      <a href="#metodo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.1"/></svg>Como funciona</a>
+      <a href="../seguranca/">Segurança<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h1>Pulso<span>.</span></h1>
+      <p>Teste de desempenho do navegador</p>
+      <span id="status" role="status">Pronto para iniciar</span>
+    </div>
+    <noscript>Ative o JavaScript para executar o teste local.</noscript>
+    <div class="desk">
+      <section class="monitor" aria-label="Monitor do teste">
+        <div class="stage">
+          <canvas id="scene" role="img" aria-label="Anel de partículas de luz. O movimento começa com o teste."></canvas>
+          <div class="overlay">
+            <span><svg viewBox="0 0 24 24"><path d="M1 12h5l4-9 4 18 4-9h5"/></svg>Campo de partículas</span>
+            <span id="preview">Prévia</span>
+          </div>
+          <div id="spectrum" aria-hidden="true"></div>
+          <div class="clock">
+            <span id="count"></span>
+            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 14V9M10 2h4M18 8l2-2"/></svg><b id="elapsed">00:00</b> / <span id="limit"></span></span>
+          </div>
+          <progress id="progress" max="30" value="0" aria-label="Tempo decorrido"></progress>
+        </div>
+        <dl>
+          <div><dt>Fluidez média</dt><dd><b id="fps">—</b> FPS</dd></div>
+          <div><dt>Quadro P95</dt><dd><b id="p95">—</b> ms</dd></div>
+          <div><dt id="memoryLabel">Alocado</dt><dd><b id="allocated">0</b> MiB</dd></div>
+          <div><dt>Cálculo médio</dt><dd><b id="rate">—</b> Mit/s</dd></div>
+        </dl>
+      </section>
+      <section class="settings panel" aria-labelledby="settings-title">
+        <h2 id="settings-title"><svg viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>Perfil de carga</h2>
+        <fieldset id="controls" disabled>
+          <legend class="sr">Configuração</legend>
+          <div class="presets">
+            <button data-profile="leve"><svg viewBox="0 0 16 16"><path d="M3 13v-3"/></svg>Leve</button>
+            <button data-profile="medio"><svg viewBox="0 0 16 16"><path d="M3 13v-3m5 3V6"/></svg>Médio</button>
+            <button data-profile="intenso"><svg viewBox="0 0 16 16"><path d="M3 13v-3m5 3V6m5 7V2"/></svg>Intenso</button>
+          </div>
+          <label for="memory">Memória dos buffers <span id="memoryValue"></span></label>
+          <input type="range" id="memory" min="32" max="512" step="32" value="128">
+          <label for="workers">CPU <span id="workersValue"></span></label>
+          <input type="range" id="workers" min="1" max="4" value="2">
+          <label for="particles">Partículas <span id="particlesValue"></span></label>
+          <input type="range" id="particles" min="4000" max="48000" step="4000" value="20000">
+          <label for="nodes">Segmentos DOM <span id="nodesValue"></span></label>
+          <input type="range" id="nodes" min="200" max="2400" step="200" value="1000">
+          <label for="duration">Duração
+            <select id="duration">
+              <option value="10">10 s</option>
+              <option value="30" selected>30 s</option>
+              <option value="60">60 s</option>
+            </select>
+          </label>
+        </fieldset>
+        <p class="notice" id="warning">A carga pode deixar o aparelho lento. Trocar de aba encerra o teste.</p>
+        <div class="action">
+          <button id="start" aria-describedby="warning" disabled><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></svg>Iniciar teste</button>
+          <button id="stop" hidden><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/></svg>Parar e liberar</button>
+        </div>
+      </section>
+    </div>
+    <section class="panel result" aria-labelledby="result-title">
+      <div class="actions">
+        <h2 id="result-title"><svg viewBox="0 0 24 24"><path d="M3 3v17h18M7 14l5-6 4 3 5-7"/></svg>Resultado</h2>
+        <button id="clear" disabled>Limpar</button>
+        <button id="export" disabled><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg>Exportar JSON</button>
+      </div>
+      <p id="message">Após o teste, confira a evolução dos FPS e baixe os dados desta execução.</p>
+      <figure hidden id="chart">
+        <figcaption><span>FPS por intervalo</span> <span id="peak"></span></figcaption>
+        <svg viewBox="0 0 1000 120" preserveAspectRatio="none" role="img" aria-label="Evolução dos FPS ao longo do teste"><polyline id="curve"/></svg>
+        <figcaption><span>0 s</span><span id="end"></span></figcaption>
+      </figure>
+    </section>
+    <details id="metodo" class="panel">
+      <summary>Como funciona o teste?</summary>
+      <p><strong>Carga local.</strong> A cada quadro, o navegador desenha partículas no Canvas e atualiza as barras do DOM. Em paralelo, Web Workers executam cálculos em pequenos lotes com pausas. Mit/s indica milhões de iterações concluídas e comunicadas por segundo de teste. O número de workers é limitado a quatro e, se possível, reserva um processador lógico.</p>
+      <p><strong>Memória.</strong> O teste escreve em blocos de 4 MiB até a meta e volta a percorrer os blocos. O painel contabiliza só esses buffers. Por exemplo, 128 MiB equivalem a 134,22 MB. A página, o motor gráfico e os outros componentes consomem memória adicional. Observe o Gerenciador de Tarefas antes, durante e depois para medir o navegador inteiro. Encerrar os workers libera os buffers para descarte. O navegador decide quando devolver a memória ao sistema.</p>
+      <p><strong>Fluidez.</strong> FPS é a frequência média das chamadas de animação. P95 é o intervalo que 95% dos quadros não ultrapassaram. Menor é melhor. A tela, a economia de energia e outras abas influenciam os valores.</p>
+      <p><strong>Para comparar.</strong> Use a mesma tela, tamanho de janela, duração e parâmetros. Comece pelo perfil leve em aparelhos com pouca memória. A pressão de memória pode fechar a aba. Pare com Esc ou pelo botão. Se a aba ficar oculta ou ocorrer uma falha, a carga é encerrada. O resultado fica nesta página até limpar, recarregar ou iniciar outro teste.</p>
+    </details>
+  </main>
+</body>
+</html>

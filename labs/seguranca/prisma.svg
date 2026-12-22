@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 360" fill="none">
+ <defs>
+  <radialGradient id="glow"><stop stop-color="#7551ff"/><stop offset="1" stop-color="#6648ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="aqua"><stop stop-color="#43dafa" stop-opacity=".7"/><stop offset="1" stop-color="#43dafa" stop-opacity="0"/></radialGradient>
+  <linearGradient id="back" x2=".95" y2=".45"><stop stop-color="#4950be"/><stop offset=".5" stop-color="#623ed2"/><stop offset="1" stop-color="#1d1d63"/></linearGradient>
+  <linearGradient id="edge" x1=".1" y1="1" x2=".8" y2=".05"><stop stop-color="#40d4ff"/><stop offset=".25" stop-color="#aca9ff"/><stop offset=".46" stop-color="#5133f5"/><stop offset=".72" stop-color="#c9b4ff"/><stop offset="1" stop-color="#fcfaff"/></linearGradient>
+  <linearGradient id="face" x2="1" y2="1"><stop stop-color="#e9e3ff"/><stop offset=".27" stop-color="#ac96ff"/><stop offset=".6" stop-color="#633aec"/><stop offset="1" stop-color="#2f30d1"/></linearGradient>
+  <linearGradient id="cut" x1=".95" x2=".05" y2=".96"><stop stop-color="#6944fa"/><stop offset=".6" stop-color="#301daf"/><stop offset="1" stop-color="#129de5"/></linearGradient>
+  <linearGradient id="tick" x1="0" y1="1" x2=".45" y2="0"><stop stop-color="#a5f5ff"/><stop offset=".5" stop-color="#edfaff"/><stop offset="1" stop-color="white"/></linearGradient>
+  <radialGradient id="dot" cx=".25" cy=".25" r=".8"><stop stop-color="white"/><stop offset=".42" stop-color="#9997ff"/><stop offset="1" stop-color="#5133e9"/></radialGradient>
+  <path id="crest" d="M0-123Q36-98 101-91L101-19Q101 71 0 129Q-101 71-101-19L-101-91Q-36-98 0-123Z"/>
+  <path id="check" d="M-41-1 -11 29 48-35" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="spark" d="M-10 0Q0 0 0-13Q0 0 10 0Q0 0 0 13Q0 0-10 0" fill="#eef3ff"/>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#acbeff" opacity=".45"/></pattern>
+  <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".27" stop-color="white"/></linearGradient>
+  <mask id="mask"><rect width="660" height="360" fill="url(#fade)"/></mask>
+ </defs>
+ <g mask="url(#mask)">
+ <rect width="660" height="360" fill="url(#dots)"/>
+ <g transform="translate(370 178)">
+   <ellipse rx="337" ry="275" fill="url(#glow)"/>
+   <ellipse cx="-25" cy="100" rx="175" ry="100" fill="url(#aqua)"/>
+   <g stroke="#9ca6ff" stroke-width=".85"><ellipse rx="163" ry="104" transform="rotate(-28)" opacity="0.400"/>
+<ellipse rx="169" ry="108" transform="rotate(-27.6)" opacity="0.387"/>
+<ellipse rx="175" ry="112" transform="rotate(-27.2)" opacity="0.374"/>
+<ellipse rx="181" ry="116" transform="rotate(-26.8)" opacity="0.361"/>
+<ellipse rx="187" ry="120" transform="rotate(-26.4)" opacity="0.348"/>
+<ellipse rx="193" ry="124" transform="rotate(-26)" opacity="0.335"/>
+<ellipse rx="199" ry="128" transform="rotate(-25.6)" opacity="0.322"/>
+<ellipse rx="205" ry="132" transform="rotate(-25.2)" opacity="0.309"/>
+<ellipse rx="211" ry="136" transform="rotate(-24.8)" opacity="0.296"/>
+<ellipse rx="217" ry="140" transform="rotate(-24.4)" opacity="0.283"/>
+<ellipse rx="223" ry="144" transform="rotate(-24)" opacity="0.270"/>
+<ellipse rx="229" ry="148" transform="rotate(-23.6)" opacity="0.257"/>
+<ellipse rx="235" ry="152" transform="rotate(-23.2)" opacity="0.244"/>
+<ellipse rx="241" ry="156" transform="rotate(-22.8)" opacity="0.231"/>
+<ellipse rx="247" ry="160" transform="rotate(-22.4)" opacity="0.218"/>
+<ellipse rx="253" ry="164" transform="rotate(-22)" opacity="0.205"/>
+<ellipse rx="259" ry="168" transform="rotate(-21.6)" opacity="0.192"/>
+<ellipse rx="265" ry="172" transform="rotate(-21.2)" opacity="0.179"/>
+<ellipse rx="271" ry="176" transform="rotate(-20.8)" opacity="0.166"/>
+<ellipse rx="277" ry="180" transform="rotate(-20.4)" opacity="0.153"/>
+<ellipse rx="283" ry="184" transform="rotate(-20)" opacity="0.140"/>
+<ellipse rx="289" ry="188" transform="rotate(-19.6)" opacity="0.127"/>
+<ellipse rx="295" ry="192" transform="rotate(-19.2)" opacity="0.114"/>
+<ellipse rx="301" ry="196" transform="rotate(-18.799999999999997)" opacity="0.101"/>
+<ellipse rx="307" ry="200" transform="rotate(-18.4)" opacity="0.088"/></g>
+   <ellipse rx="292" ry="101" transform="rotate(-22)" stroke="#d4cdff" opacity=".65"/>
+   <ellipse rx="224" ry="169" transform="rotate(34)" stroke-dasharray="2 9" stroke="#e7e2ff" opacity=".8"/>
+   <g transform="rotate(7) skewY(-9) scale(.94 1)">
+    <use href="#crest" transform="translate(26 -9)" fill="url(#back)" stroke="#ac97ff" opacity=".72"/>
+    <use href="#crest" transform="translate(14 -5)" fill="url(#cut)" stroke="#c1b5ff" stroke-width="2"/>
+    <use href="#crest" transform="translate(8 -2)" fill="url(#edge)" stroke="#8db7ff" stroke-width="2"/>
+    <use href="#crest" stroke="url(#edge)" stroke-width="6" fill="url(#face)"/>
+    <path d="M0-119Q35-95 97-88V-19Q97 67 0 125Z" fill="url(#cut)" opacity=".78"/>
+    <path d="M-97-88Q-38-94 0-118L0-44Q-42 1-94 7Z" fill="#e7edff" opacity=".22"/>
+    <use href="#crest" transform="scale(.88)" stroke="white" stroke-opacity=".45" stroke-width="1.3"/>
+    <use href="#check" transform="translate(2 8)" stroke="#3723be"/><use href="#check" transform="translate(0 4)" stroke="#a0beff"/><use href="#check" stroke="url(#tick)"/>
+   </g>
+   <circle cx="-249" cy="45" r="9" fill="url(#dot)"/><circle cx="209" cy="-136" r="13" fill="url(#dot)"/>
+   <circle cx="-145" cy="-116" r="5" fill="#b5ffff"/><circle cx="170" cy="93" r="6" fill="#91faff"/>
+   <use href="#spark" x="-184" y="-64"/><use href="#spark" x="151" y="-9"/><use href="#spark" x="53" y="143"/>
+ </g></g>
+</svg>

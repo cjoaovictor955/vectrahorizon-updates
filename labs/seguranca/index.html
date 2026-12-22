@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fc">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.ipify.org https://api6.ipify.org; frame-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Prisma · Segurança do navegador | Vectra Labs</title>
+  <meta name="description" content="Confira as proteções do seu navegador, compare resultados e verifique se o endereço público muda com uma VPN.">
+  <link rel="icon" href="marca.svg">
+  <link rel="stylesheet" href="prisma.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.8 5.4v6.2c0 5.1 4.4 8.5 8.2 10.4 3.8-1.9 8.2-5.3 8.2-10.4V5.4Z"/><path d="m8.5 11.8 2.4 2.4 4.9-5"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.6 2.5C12.5 12.2 12 13 12 14m0 3v.15"/></symbol>
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="m3 6 1.5 1.5L7.5 4M11 6h10M3 13l1.5 1.5 3-3.5M11 13h10M3 20l1.5 1.5 3-3.5M11 20h10"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="3" width="4" height="18" rx="1"/><rect x="17" y="8" width="4" height="13" rx="1"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4m0 8v4h-5m-8 0H3v-4M2 12h20"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+  <a href="#principal" class="skip">Ir ao teste</a>
+  <header><nav class="wrap">
+    <a class="brand" href="./"><img alt="" width="33" height="33" src="marca.svg">Vectra <span>Labs</span></a>
+    <a class="current" href="./" aria-current="page"><svg><use href="#shield"/></svg>Segurança</a>
+    <a href="../desempenho/"><svg><use href="#pulse"/></svg>Desempenho<svg class="tiny"><use href="#out"/></svg></a>
+    <button id="helpBtn"><svg><use href="#help"/></svg>Como funciona</button>
+  </nav></header>
+  <main id="principal" class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><svg><use href="#shield"/></svg> Prisma <span></span> Teste de segurança</div>
+        <h1>Seu navegador é seguro?</h1>
+        <p id="intro">Confira como seu navegador isola páginas, bloqueia conteúdo indevido e protege sua privacidade.</p>
+        <div class="buttons"><button class="primary" id="start" disabled><svg><use href="#scan"/></svg><span>Iniciar teste</span></button>
+        <small><svg><use href="#lock"/></svg>Verificações locais</small></div>
+      </div>
+    </section>
+    <noscript>Ative o JavaScript para executar as verificações.</noscript>
+    <nav class="views" aria-label="Ferramentas do Prisma">
+      <a href="#testes" aria-current="location"><svg><use href="#list"/></svg>Verificações</a>
+      <a href="#comparar"><svg><use href="#bars"/></svg>Comparativo</a>
+      <a href="#vpn"><svg><use href="#globe"/></svg>VPN e rede</a>
+    </nav>
+    <div class="notice" role="status" id="notice">Preparando os testes… Se a mensagem persistir, recarregue a página.</div>
+    <section id="testes">
+      <div class="grid">
+        <div class="card suite">
+          <div class="row"><h2>Testes de segurança</h2><button id="expand" class="link">Expandir tudo</button></div>
+          <div id="groups"></div>
+        </div>
+        <aside>
+          <section class="card summary">
+            <h2>Resumo do teste</h2>
+            <div class="metrics">
+              <div class="gauge">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle id="progress" pathLength="100" stroke-dasharray="0 100" cx="60" cy="60" r="52"/></svg>
+                <strong id="done">0</strong><small id="total">concluídos</small>
+              </div>
+              <dl>
+                <dt class="pass">Confirmados</dt><dd id="pass">0</dd>
+                <dt class="warn">Atenção</dt><dd id="warn">0</dd>
+                <dt class="info">Informativos</dt><dd id="info">0</dd>
+                <dt class="skip">Inconclusivos</dt><dd id="skip">0</dd>
+              </dl>
+            </div>
+            <button id="save" disabled class="border"><svg><use href="#down"/></svg>Baixar relatório JSON</button>
+          </section>
+          <a class="vpn-card card" href="#vpn"><svg><use href="#globe"/></svg><b>Verificar minha VPN</b><svg><use href="#arrow"/></svg></a>
+        </aside>
+      </div>
+    </section>
+    <section id="comparar" class="card panel" hidden>
+      <div class="row"><h2>Comparativo de navegadores</h2><button class="link" id="import">Importar relatório</button></div>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+      <p id="method"></p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Resultados por navegador"><table id="matrix"></table></div>
+      <p class="sub">Cada coluna mostra o comportamento observado naquela execução. Um controle confirmado indica que a regra testada funcionou. Recursos informativos ficam fora da contagem. As mesmas regras podem funcionar em navegadores com proteções diferentes contra phishing e malware.</p>
+      <button id="remove" hidden class="link">Remover relatórios importados</button>
+    </section>
+    <section id="vpn" class="card panel" hidden>
+      <h2>O endereço de saída mudou?</h2>
+      <p>Faça uma leitura antes de ligar a VPN e outra depois, na mesma aba. Se sua VPN abrir uma aba separada, compare os valores das duas janelas.</p>
+      <div class="network">
+        <div><h3>1. Conexão inicial</h3><output id="first">Sem leitura</output><button class="action" id="read1">Verificar antes</button></div>
+        <div><h3>2. Com a VPN</h3><output id="last">Sem leitura</output><button class="action" id="read2">Verificar depois</button></div>
+      </div>
+      <div class="row"><button class="link" id="reveal" aria-pressed="false">Mostrar endereços</button><button class="link" id="clear">Limpar leituras</button></div>
+      <strong id="verdict" role="status"></strong>
+      <p class="sub">Cada leitura consulta o <a href="https://www.ipify.org/" target="_blank" rel="noopener noreferrer">ipify</a> por HTTPS para IPv4 e IPv6. O serviço recebe seu IP e os dados normais da requisição. Os endereços ficam apenas na memória desta página e fora do relatório. Um IP diferente não comprova que todo o tráfego usa a VPN. Este teste não verifica DNS, WebRTC ou anonimato.</p>
+    </section>
+    <footer>Prisma · Vectra Labs <a href="../desempenho/">Testar desempenho <svg class="tiny"><use href="#out"/></svg></a></footer>
+  </main>
+  <dialog aria-labelledby="how"><form method="dialog"><button aria-label="Fechar">×</button></form>
+    <h2 id="how">Como funciona</h2>
+    <p>O Prisma abre documentos de teste do próprio site em quadros temporários. Eles verificam se o navegador aplica restrições de scripts, origem, integridade e rede. Alguns erros de bloqueio no console são esperados.</p>
+    <p>O círculo mostra o progresso da execução. Abra cada grupo para ler a evidência. “Atenção” indica um comportamento que merece revisão. “Inconclusivo” significa que faltou evidência. Nenhum resultado certifica a segurança do navegador.</p>
+    <p>O site não solicita acesso à câmera ou ao microfone. As verificações usam arquivos do próprio site e não enviam o relatório. O servidor do GitHub Pages recebe os acessos à página. Só a ferramenta de VPN consulta outra empresa, após o clique.</p>
+    <p>Referências técnicas <a href="https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/CSP">CSP</a> · <a href="https://www.w3.org/TR/SRI/">SRI</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#sandbox">Sandbox</a></p>
+  </dialog>
+</body>
+</html>

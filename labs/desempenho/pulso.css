@@ -1,0 +1,144 @@
+:root {
+  color-scheme: dark;
+  --accent: #ff8549;
+  --line: #293445;
+  --panel: #141d2a;
+  --muted: #a4b1c5;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font: 16px/1.45 "Segoe UI", system-ui, sans-serif;
+  background: #0b1018;
+  color: #f4f7fc;
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+body, p, h1, h2, dd, dl, fieldset, figure { margin: 0 }
+[hidden] { display:none !important }
+.sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow:hidden }
+.wrap { width: min(1240px, 90%); margin-inline: auto }
+header { border-bottom: 1px solid #202936 }
+nav, nav a, .brand, .heading, h2, #status, .actions, button, .overlay, .clock, .overlay > span, .clock > span,
+label, figcaption { display:flex; align-items: center }
+nav { height: 72px; gap: 28px }
+.brand { font-size: 20px; font-weight: 650; letter-spacing: -.7px; margin-right:auto }
+.brand img { margin-right: 10px }
+.brand span { font-weight: 400; margin-left: 4px; color: #cad4e3 }
+nav a { color: #c4cedf; gap: 8px; text-decoration: none; font-size: 14px }
+nav a:hover { color: var(--accent) }
+nav a:last-child { border-left: 1px solid var(--line); padding-left: 28px }
+svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin:round }
+.heading { gap: 22px; padding-block: 34px 27px }
+h1 { font-size: clamp(44px, 4vw, 58px); font-weight: 650; letter-spacing: -.06em; line-height:1 }
+h1 span, h2 svg, .overlay svg { color: var(--accent) }
+.heading p { color: var(--muted); font-size: 16px; padding-top: 8px }
+#status { color: #c4cedf; margin-left:auto; gap: 10px; font-size:14px }
+#status::before { content:""; width: 7px; height: 7px; background: #66e4bd; box-shadow:0 0 0 4px #66e4bd16; border-radius:100% }
+.running #status::before, .error #status::before { background: var(--accent); box-shadow:0 0 0 4px #ff854916 }
+.desk { display:grid; grid-template-columns: minmax(0, 1fr) clamp(345px, 31%, 390px); gap:20px }
+.panel, .monitor { border:1px solid var(--line); background:var(--panel); border-radius: 18px }
+.monitor { overflow:hidden; display:flex; flex-direction:column }
+.stage { background:#090f19; isolation:isolate; position:relative; flex:1; min-height:370px }
+#scene { position:absolute; width:100%; height:100%; z-index:-1 }
+.overlay, .clock { position:absolute; left:25px; right:25px; justify-content:space-between; font: 12px var(--mono); color:#bdc9db }
+.overlay { top:24px; text-transform:uppercase; letter-spacing:.1em }
+.overlay > span { gap:9px }
+.overlay svg { width:23px; height:23px }
+#preview { color: #b7c5d9; font-size:11px }
+.clock { bottom:21px; font-size:13px }
+.clock > span { gap: 8px }
+.clock b { color: #fff; font-weight:500 }
+#spectrum { position:absolute; inset:auto 24px 52px; height:25px; display:flex; align-items:flex-end; gap:1px; overflow:hidden }
+#spectrum div { flex:1; min-width:0; height:100%; display:flex; align-items:flex-end }
+#spectrum i { width:100%; background:#ff8149; display:block; height:100% }
+progress { appearance:none; position:absolute; bottom:0; width:100%; height:3px; background:#263244; border:none }
+progress::-webkit-progress-bar { background:#263244 }
+progress::-webkit-progress-value { background:var(--accent) }
+progress::-moz-progress-bar { background:var(--accent) }
+dl { display:grid; grid-template-columns:repeat(4,1fr); padding-block:24px }
+dl div { padding-left:clamp(14px, 1.8vw, 29px) }
+dl div + div { border-left:1px solid var(--line) }
+dt, dd { color:var(--muted); font-size:13px }
+dd { margin-top:7px; font-family:var(--mono) }
+dd b { color:#f4f7fc; font: 550 clamp(22px, 2vw, 32px)/1.2 "Segoe UI", system-ui, sans-serif; letter-spacing:-.04em }
+.panel { padding:25px 27px }
+h2 { font-size:19px; letter-spacing:-.03em; font-weight:600; gap:10px }
+h2 svg { width:22px; height:22px }
+fieldset { padding:0; min-width:0; border:0 }
+button, select { background:transparent; color:inherit; border:1px solid #39465a; border-radius:8px; cursor:pointer; padding:0 14px; height:38px; font:500 14px "Segoe UI", system-ui, sans-serif; justify-content:center; gap:7px }
+button:hover:enabled, select:hover:enabled { background:#243245; color:#fff }
+button:disabled, select:disabled, input:disabled { cursor:default; opacity:.6 }
+:focus-visible { outline:3px solid #90caff; outline-offset:3px }
+.presets { display:grid; grid-template-columns:repeat(3,1fr); padding:4px; gap:3px; margin:19px 0 24px; background:#0a111b; border-radius:11px }
+.presets button { border:1px solid transparent; color:#becadc; padding:0; gap:5px }
+.presets svg { width:16px; stroke-width:2.65 }
+.presets button[aria-pressed=true] { color:#ff9e6d; background:#39271f; border-color:#a8562f }
+label { justify-content: space-between; font-size:14px; color:#dde4f1; font-weight:500 }
+label span { color:#ffd0b6; font: 14px var(--mono) }
+input { display:block; appearance:none; width:100%; height:24px; margin:3px 0 12px; cursor:pointer; background: linear-gradient(to right,var(--accent) var(--fill), #35445b var(--fill)) center / 100% 4px no-repeat }
+input::-webkit-slider-thumb { appearance:none; width:14px; height:14px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px var(--panel) }
+input::-moz-range-thumb { width:14px; height:14px; border-radius:50%; background:var(--accent); border:3px solid var(--panel) }
+select { min-width:95px; background:#101825 }
+.notice { color:var(--muted); font-size:13px; margin:20px 0 15px }
+.action button { border:0; background:var(--accent); color:#200e05; height:50px; border-radius:10px; font-weight:700; font-size:16px; width:100% }
+.action button:hover:enabled { background:#ffa16e; color:#200e05 }
+.action svg { fill:currentColor; stroke-width:1.5 }
+.result, details { margin-top:20px }
+.actions { gap:10px }
+.actions h2 { margin-right:auto }
+#clear { border-color:transparent }
+.result p, details p { color:#b7c4d7; font-size:14px; margin-top:12px; line-height:1.6 }
+.error #message { color:#ffb28a }
+figure { margin-top:18px }
+figcaption { justify-content: space-between; color:var(--muted); font:12px var(--mono) }
+figure svg { margin-block:8px; width:100%; height:115px; background:repeating-linear-gradient(#27354a 0 1px,transparent 1px 25%) }
+#curve { stroke:var(--accent); stroke-width:2; vector-effect:non-scaling-stroke }
+details { margin-bottom:55px }
+summary { cursor:pointer; font-weight:600 }
+strong { color:white }
+@media (min-width:841px) and (max-height:799px) {
+  nav { height:60px }
+  .heading { padding-block:21px }
+  .panel { padding-block:20px }
+  .presets { margin-block:14px 18px }
+  input { margin-bottom:8px }
+  .notice { margin-block:13px }
+}
+@media (max-width: 1100px) {
+  .wrap { width:94% }
+  .desk { gap:14px }
+  .panel { padding:22px }
+  dl { grid-template-columns:repeat(2,1fr); row-gap:15px; padding-block:18px }
+  dl div:nth-child(3) { border:none }
+}
+@media (max-width: 840px) {
+  .wrap { width:min(92%, 680px) }
+  nav { height:62px; gap:15px }
+  nav a:last-child { padding-left:15px }
+  .heading { padding-block:23px; gap:8px; flex-wrap:wrap }
+  .heading p { width:100%; order:1; padding:0; font-size:14px }
+  .desk { grid-template-columns:100% }
+  .stage { min-height:clamp(250px,65vw,390px) }
+  .running .action { position:fixed; bottom:0; left:0; width:100%; z-index:1; background:#0a111bec; padding:12px 4% max(12px,env(safe-area-inset-bottom)) }
+  .running .action button { max-width:460px; margin-inline:auto }
+  .running main { padding-bottom:76px }
+  .running .settings { padding-bottom:58px }
+  .notice { margin-top:14px }
+}
+@media (max-width: 565px) {
+  nav a:first-of-type { display:none }
+  nav a:last-child { border:0; padding:0 }
+  .brand { font-size:18px }
+  .brand img { width:26px; margin-right:6px }
+  .panel { padding:18px }
+  .clock, .overlay { left:15px; right:15px; font-size:11px; letter-spacing:.04em }
+  .overlay { top:14px }
+  .overlay, .clock { text-shadow:0 1px 3px #090e18, 0 0 6px #090e18 }
+  .clock { bottom:14px }
+  .overlay svg { width:18px }
+  #spectrum { inset:auto 14px 36px; gap:0; height:15px }
+  #status { font-size:12px }
+  dl { row-gap:10px; padding-block:14px }
+  dd { margin-top:2px }
+  .actions { flex-wrap:wrap; gap:8px }
+  .actions button { font-size:13px; padding-inline:8px }
+  .actions h2 { width:100% }
+}
