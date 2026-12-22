@@ -1,17 +1,17 @@
 # VectraHorizon
 
-**Versão 1.7.1 · Windows 11 x64** &nbsp; [Página de download](https://cjoaovictor955.github.io/vectrahorizon-updates/) · [Notas da versão](#novidades) · [Licença MIT](LICENSE)
+**Versão 1.7.2 · Windows 11 x64** &nbsp; [Página de download](https://cjoaovictor955.github.io/vectrahorizon-updates/) · [Notas da versão](#novidades) · [Licença MIT](LICENSE)
 
 O VectraHorizon é um navegador para organizar pesquisas e retomar trabalhos. Você pode guardar as fontes de uma aula em um projeto, comparar duas páginas lado a lado e deixar os demais links em espera até precisar deles.
 
 ## Instalação
 
-[**Baixar o VectraHorizon 1.7.1 para Windows x64**](https://cjoaovictor955.github.io/vectrahorizon-updates/VectraHorizon-1.7.1-x64.msi)
+[**Baixar o VectraHorizon 1.7.2 para Windows x64**](https://cjoaovictor955.github.io/vectrahorizon-updates/VectraHorizon-1.7.2-x64.msi)
 
-O instalador tem 3,50 MB. A versão 1.7.1 também chega pelo canal automático para instalações compatíveis.
+O instalador tem 3,50 MB. A versão 1.7.2 também chega pelo canal automático para instalações compatíveis.
 
 1. Salve seu trabalho e feche todas as janelas do VectraHorizon, inclusive os sites abertos como aplicativos.
-2. Abra `VectraHorizon-1.7.1-x64.msi` e siga as instruções. Se você já usa uma versão anterior instalada pelo MSI, o mesmo pacote atualiza a instalação da sua conta.
+2. Abra `VectraHorizon-1.7.2-x64.msi` e siga as instruções. Se você já usa uma versão anterior instalada pelo MSI, o mesmo pacote atualiza a instalação da sua conta.
 3. Abra **VectraHorizon** pelo menu **Iniciar**. A nova aba mostra a versão em uso.
 
 > O instalador usa um certificado autoassinado. O Windows pode exibir um aviso ou bloquear a instalação. Em um computador da escola, peça à equipe de TI que valide o pacote antes de instalar.
@@ -22,18 +22,18 @@ O instalador tem 3,50 MB. A versão 1.7.1 também chega pelo canal automático p
 Se salvou na pasta Downloads, abra o PowerShell e execute
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath "$HOME\Downloads\VectraHorizon-1.7.1-x64.msi"
+Get-FileHash -Algorithm SHA256 -LiteralPath "$HOME\Downloads\VectraHorizon-1.7.2-x64.msi"
 ```
 
-O SHA-256 da versão 1.7.1 é `BBB473508D8680004A3C91382E4AF0EA00B548A47076370741D7A68F11075A52`. Se os valores não coincidirem, descarte o arquivo. Esse teste confere a cópia baixada. Para validar a identidade do editor, confirme o certificado por um canal independente.
+O SHA-256 da versão 1.7.2 é `E61E997C3EDE8DF9F086DAC43E8AA97FB5FAAB1BC8D3878E7127D466A13EDEEA`. Se os valores não coincidirem, descarte o arquivo. Esse teste confere a cópia baixada. Para validar a identidade do editor, confirme o certificado por um canal independente.
 
 </details>
 
 ## Novidades
 
-- O VectraSecurity sinaliza a mudança de origem em downloads de risco e reconhece extensões disfarçadas com caracteres invisíveis. A confirmação privada oculta IPs diretos.
-- O bloqueador reconhece novos espaços vazios de publicidade, inclusive se aparecem depois de a página carregar. As exceções de cada site continuam valendo.
-- No modo Economia, o VectraFlux acompanha picos no início da navegação por tempo limitado e pede ao WebView2 para reduzir o consumo quando a atividade cai.
+- O AdBlock reconhece mais scripts de leilão de anúncios, incluindo variantes do Prebid e scripts de terceiros da Amazon e da Index Exchange.
+- Espaços de anúncio marcados pelo site como não preenchidos podem ser ocultados mesmo quando surgem depois do carregamento. As exceções por site continuam valendo.
+- A leitura de classes HTML ficou mais rápida na mediana dos seis cenários locais testados. A medição cobre essa etapa do filtro, sem incluir o carregamento da página inteira.
 - O [Prisma](https://cjoaovictor955.github.io/vectrahorizon-updates/labs/seguranca/#comparar) compara filtros, permissões e tempos por etapa. O [Pulso](https://cjoaovictor955.github.io/vectrahorizon-updates/labs/desempenho/) mede a recuperação depois da carga.
 - Para consultar o canal manualmente, abra **Configurações → Procurar atualização**.
 
