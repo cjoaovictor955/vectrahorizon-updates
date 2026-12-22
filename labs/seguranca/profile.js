@@ -70,7 +70,7 @@ async function visuals(signal) {
   } finally { tray.remove(); }
 }
 
-export async function observe(signal) {
+export async function observe(signal, timed = (_,work)=>work) {
   const scope = new AbortController();
   const stop = ()=>scope.abort();
   signal?.addEventListener('abort',stop,{once:true});
@@ -88,8 +88,10 @@ export async function observe(signal) {
       } catch { return [name,'unknown']; }
     })).then(Object.fromEntries);
     const [access,view,control,...samples] = await Promise.all([
-      scope.signal.aborted ? {} : Promise.race([done,states]),visuals(scope.signal),
-      marker('reference.js',scope.signal),...Object.values(scripts).map(file=>marker(file,scope.signal))
+      timed('access',scope.signal.aborted ? Promise.resolve({}) : Promise.race([done,states])),
+      timed('visual',visuals(scope.signal)),
+      timed('reference',marker('reference.js',scope.signal)),
+      ...Object.entries(scripts).map(([id,file])=>timed(id,marker(file,scope.signal)))
     ]);
     if(control==='loaded') Object.keys(scripts).forEach((key,i)=>{ values[key]=samples[i]; });
     return {...values,...access,...view};

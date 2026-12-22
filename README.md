@@ -1,17 +1,17 @@
 # VectraHorizon
 
-**Versão 1.7.0 · Windows 11 x64** &nbsp; [Página de download](https://cjoaovictor955.github.io/vectrahorizon-updates/) · [Notas da versão](#novidades) · [Licença MIT](LICENSE)
+**Versão 1.7.1 · Windows 11 x64** &nbsp; [Página de download](https://cjoaovictor955.github.io/vectrahorizon-updates/) · [Notas da versão](#novidades) · [Licença MIT](LICENSE)
 
 O VectraHorizon é um navegador para organizar pesquisas e retomar trabalhos. Você pode guardar as fontes de uma aula em um projeto, comparar duas páginas lado a lado e deixar os demais links em espera até precisar deles.
 
 ## Instalação
 
-[**Baixar o VectraHorizon 1.7.0 para Windows x64**](https://cjoaovictor955.github.io/vectrahorizon-updates/VectraHorizon-1.7.0-x64.msi)
+[**Baixar o VectraHorizon 1.7.1 para Windows x64**](https://cjoaovictor955.github.io/vectrahorizon-updates/VectraHorizon-1.7.1-x64.msi)
 
-O instalador tem 3,49 MB. A versão 1.7.0 também chega pelo canal automático para instalações compatíveis.
+O instalador tem 3,50 MB. A versão 1.7.1 também chega pelo canal automático para instalações compatíveis.
 
 1. Salve seu trabalho e feche todas as janelas do VectraHorizon, inclusive os sites abertos como aplicativos.
-2. Abra `VectraHorizon-1.7.0-x64.msi` e siga as instruções. Se você já usa uma versão anterior instalada pelo MSI, o mesmo pacote atualiza a instalação da sua conta.
+2. Abra `VectraHorizon-1.7.1-x64.msi` e siga as instruções. Se você já usa uma versão anterior instalada pelo MSI, o mesmo pacote atualiza a instalação da sua conta.
 3. Abra **VectraHorizon** pelo menu **Iniciar**. A nova aba mostra a versão em uso.
 
 > O instalador usa um certificado autoassinado. O Windows pode exibir um aviso ou bloquear a instalação. Em um computador da escola, peça à equipe de TI que valide o pacote antes de instalar.
@@ -22,18 +22,19 @@ O instalador tem 3,49 MB. A versão 1.7.0 também chega pelo canal automático p
 Se salvou na pasta Downloads, abra o PowerShell e execute
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath "$HOME\Downloads\VectraHorizon-1.7.0-x64.msi"
+Get-FileHash -Algorithm SHA256 -LiteralPath "$HOME\Downloads\VectraHorizon-1.7.1-x64.msi"
 ```
 
-O SHA-256 da versão 1.7.0 é `591E5CC4A530450C51404631481EC32BE04A89C4E6BD0BDCBB4A40DA7CA8DE52`. Se os valores não coincidirem, descarte o arquivo. Esse teste confere a cópia baixada. Para validar a identidade do editor, confirme o certificado por um canal independente.
+O SHA-256 da versão 1.7.1 é `BBB473508D8680004A3C91382E4AF0EA00B548A47076370741D7A68F11075A52`. Se os valores não coincidirem, descarte o arquivo. Esse teste confere a cópia baixada. Para validar a identidade do editor, confirme o certificado por um canal independente.
 
 </details>
 
 ## Novidades
 
-- O MSI caiu de 5,08 MB na revisão visual da 1.6.2 para 3,49 MB na 1.7.0. Essas medidas representam o tamanho do download.
-- Uma aba bloqueada já não impede a recuperação das demais. O navegador preserva o arquivo caso a sessão inteira esteja ilegível.
-- Abrir um favorito na aba em leitura mostra o site escolhido. A pesquisa aceita operadores isolados como `site:example.org`.
+- O VectraSecurity sinaliza a mudança de origem em downloads de risco e reconhece extensões disfarçadas com caracteres invisíveis. A confirmação privada oculta IPs diretos.
+- O bloqueador reconhece novos espaços vazios de publicidade, inclusive se aparecem depois de a página carregar. As exceções de cada site continuam valendo.
+- No modo Economia, o VectraFlux acompanha picos no início da navegação por tempo limitado e pede ao WebView2 para reduzir o consumo quando a atividade cai.
+- O [Prisma](https://cjoaovictor955.github.io/vectrahorizon-updates/labs/seguranca/#comparar) compara filtros, permissões e tempos por etapa. O [Pulso](https://cjoaovictor955.github.io/vectrahorizon-updates/labs/desempenho/) mede a recuperação depois da carga.
 - Para consultar o canal manualmente, abra **Configurações → Procurar atualização**.
 
 ## Desempenho e tecnologia

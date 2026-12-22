@@ -8,10 +8,24 @@
 <div class="links"><a href="#prisma">Segurança</a><a href="#ondas">Carga e recuperação</a><a href="#abas">Consumo por aba</a><a href="./#labs">Executar testes ↗</a></div>
 <p class="eyebrow">22 dez 2026 · Windows 11</p>
 <h3 id="prisma">Prisma · filtros e permissões</h3>
-<p>Em três rodadas por navegador, 12 controles foram confirmados e três itens descreveram o contexto. As 14 observações adicionais mostram diferenças de configuração. Dois arquivos locais não carregaram no VectraHorizon de teste. Os demais executaram os quatro. Os espaços simulados permaneceram visíveis nos quatro navegadores.</p>
+<p>Em três rodadas por navegador, os quatro confirmaram 12 controles e informaram três itens de contexto. O VectraHorizon 1.7.1 levou 57,3 ms para concluir essas 15 verificações e 611,3 ms para a rodada completa, em mediana. O tempo total inclui uma espera de 600 ms para observar os filtros visuais. As etapas correm em paralelo.</p>
+<p>Sem a exceção local da EasyList, o VectraHorizon passou de três para quatro espaços simulados ocultos. Nos outros três navegadores, os quatro ficaram visíveis. Repetimos o ensaio do VectraHorizon com a exceção ativa e, nas duas compilações, todos permaneceram visíveis. Dois arquivos de amostra não carregaram no VectraHorizon. Os demais navegadores executaram os quatro.</p>
 <p>Os perfis temporários acessaram o mesmo servidor local no segundo monitor. O arquivo neutro e as quatro amostras continham o mesmo sinal inofensivo. O nome do arquivo variou. Filtros, domínio e extensões podem mudar o resultado. A série não mede a proteção contra malware nem o bloqueio de anúncios de terceiros.</p>
 <div class="links"><a href="labs/seguranca/#comparar">Ver os quatro navegadores ↗</a><a href="labs/seguranca/comparativo.json" download>Dados do Prisma ↓</a></div>
 <h3 id="ondas">Pulso · carga e recuperação</h3>
+<p>Na versão 1.7.1, comparamos duas compilações de teste antes e depois da mudança no VectraFlux. Entre 9 e 12 segundos após a carga, a média das medianas de RAM caiu de <strong>196,27 para 136,70 MB</strong>. Entre 21 e 24 segundos, a diferença era de 3,28 MB. A vantagem observada foi recuperar memória mais cedo.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Recuperação de memória por intervalo"><table>
+<caption>Ondas · RAM privada residente em MB, CPU durante a carga e FPS no segundo pico</caption>
+<thead><tr><th>VectraFlux</th><th>Inicial</th><th>Pico</th><th>0–3 s</th><th>9–12 s</th><th>21–24 s</th><th>CPU</th><th>FPS</th></tr></thead>
+<tbody>
+<tr><th scope="row">Antes · 1</th><td>119,43</td><td>766,19</td><td>196,94</td><td>196,55</td><td>140,54</td><td>26,63%</td><td>24,1</td></tr>
+<tr><th scope="row">Antes · 2</th><td>116,40</td><td>774,34</td><td>196,43</td><td>195,98</td><td>140,84</td><td>27,07%</td><td>23,8</td></tr>
+<tr><th scope="row">Depois · 1</th><td>116,02</td><td>753,26</td><td>137,29</td><td>136,71</td><td>137,41</td><td>27,09%</td><td>23,9</td></tr>
+<tr><th scope="row">Depois · 2</th><td>119,59</td><td>756,08</td><td>138,74</td><td>136,69</td><td>137,41</td><td>27,99%</td><td>23,6</td></tr>
+</tbody></table></div>
+<p>Modo Economia, uma aba selecionada, janela sem foco no segundo monitor e perfil novo a cada execução. O perfil Ondas variou a carga por 10 s, com até 512 MiB de buffers. O Windows mediu os processos do navegador por mais 24 s. As colunas após o pico mostram medianas por intervalo após o fim da carga. A CPU média subiu de 26,85% para 27,54% durante a carga. Duas rodadas por compilação não bastam para atribuir variações pequenas à mudança.</p>
+<div class="links"><a href="recuperacao.json" download>Dados de recuperação ↓</a></div>
+<h3>Série inicial · Ondas e Médio</h3>
 <p>VectraHorizon 1.7.1 de teste, Ryzen 5 5600, 16 GB DDR4, Radeon RX 7600. Cada execução durou 10 s em um perfil temporário. O Windows mediu a RAM privada residente dos processos do navegador. Antes e depois são medianas de cerca de 3 s. Pico é a maior amostra durante a carga. CPU é a média normalizada pela capacidade do processador.</p>
 <div class="overflow" tabindex="0" role="region" aria-label="Memória e CPU do navegador"><table>
 <caption>RAM em MB decimais e utilização da CPU</caption>

@@ -109,6 +109,23 @@ dd{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
 #observations summary::after{content:'+';margin-left:auto}
 #observations details[open] summary::after{content:'−'}
 .fine{font-size:.8rem;color:var(--sub);margin-top:10px}
+#latency{font-weight:760;color:var(--accent)}
+.durations{border:1px solid var(--line);padding:12px 16px;border-radius:14px;margin:16px 0 22px;background:#fafaff}
+.durations summary{padding:4px 0;color:var(--accent);font-weight:750}
+.durations .scroll{max-height:320px;background:white}
+.durations table{font-variant-numeric:tabular-nums;border-collapse:separate;border-spacing:0}
+.durations thead th{position:sticky;top:0;z-index:2}
+.durations tr>*:first-child{position:sticky;left:0;min-width:185px;max-width:220px;overflow-wrap:anywhere}
+.durations tbody th{background:white}
+.durations thead th:first-child{z-index:3}
+.durations tbody tr:nth-child(-n+2)>*{background:#efedff;font-weight:760;color:#433092}
+.durations td{white-space:nowrap}
+@media(max-width:740px){
+ .durations{padding:10px}
+ .durations th,.durations td{font-size:.78rem;padding:8px 6px}
+ .durations tr>*:first-child{min-width:100px;max-width:110px}
+ .durations thead th{min-width:95px}
+}
 @media(max-width:740px){
   #tiles,#breakdown{grid-template-columns:1fr}
   #tiles{gap:6px}

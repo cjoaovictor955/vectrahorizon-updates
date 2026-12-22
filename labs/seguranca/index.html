@@ -10,8 +10,8 @@
   <title>Prisma · Segurança do navegador | Vectra Labs</title>
   <meta name="description" content="Confira as proteções do seu navegador, compare resultados e verifique se o endereço público muda com uma VPN.">
   <link rel="icon" href="marca.svg">
-  <link rel="stylesheet" href="prisma.css?v=3">
-  <script type="module" src="app.js?v=3"></script>
+  <link rel="stylesheet" href="prisma.css?v=4">
+  <script type="module" src="app.js?v=4"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -59,6 +59,10 @@
       <section class="card panel" id="observations" hidden>
         <div class="row"><h2>Seu navegador na prática</h2><a class="link" href="#comparar" id="compareNow">Comparar resultados →</a></div>
         <div id="tiles"></div>
+        <p id="latency"></p>
+        <details class="durations"><summary>Tempos por verificação e rodada</summary>
+        <p>As etapas rodam juntas. O tempo vai do início da rodada até cada resposta. A parte visual aguarda 600 ms para que os filtros atuem. As pausas entre rodadas ficam de fora.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Tempos do seu teste"><table id="ownTimes"></table></div></details>
         <p id="advice"></p>
         <details><summary>Ver as 14 observações</summary><div id="breakdown"></div></details>
       </section>
@@ -83,7 +87,7 @@
               </dl>
             </div>
             <button id="save" disabled class="border"><svg><use href="#down"/></svg>Baixar relatório JSON</button>
-            <p class="fine">Inclui estados de permissões e filtros. Sem IP, histórico ou identificação do dispositivo.</p>
+            <p class="fine">Inclui tempos, estados de permissões e filtros. Sem IP, histórico ou identificação do dispositivo.</p>
           </section>
           <section id="signals" hidden class="card summary">
             <h2>Bloqueios do navegador</h2>
@@ -99,6 +103,10 @@
       <div class="row"><h2>Comparativo de navegadores</h2><button class="link" id="import">Importar relatório</button></div>
       <input id="file" type="file" accept=".json,application/json" hidden>
       <p id="method"></p>
+      <details class="durations" open><summary>Velocidade por etapa · mediana</summary>
+        <p>Tempo até cada resposta em milissegundos. As etapas rodam em paralelo e a observação visual espera 600 ms. Compare a mesma linha entre navegadores. Conteúdo bloqueado pode terminar antes. Os tempos refletem este teste, sem medir a velocidade geral da navegação.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Velocidade dos navegadores"><table id="times"></table></div>
+      </details>
       <div class="focusbar"><label><input id="different" type="checkbox"> Só diferenças</label><span id="diffCount" role="status"></span></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Resultados por navegador"><table id="matrix"></table></div>
       <p id="noDiff" hidden>Nenhuma diferença entre os itens medidos em comum. Desmarque o filtro para ver todas as linhas.</p>

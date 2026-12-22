@@ -1,6 +1,7 @@
-import {checks, runChecks} from './checks.js?v=3';
+import {checks} from './checks.js?v=3';
+import {benchmark,stages,median,validateTimes} from './benchmark.js';
 import {prepareTraining} from './training.js';
-import {observe, fields as observations, label, combine} from './profile.js';
+import {fields as observations, label, combine} from './profile.js?v=4';
 
 const $ = id => document.getElementById(id);
 const names = {pass:'Confirmado', warn:'Atenção', info:'Informativo', skip:'Inconclusivo'};
@@ -120,8 +121,37 @@ function draw() {
 }
 
 const profiles = [];
+const timings = [];
+const milliseconds = new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
+function timeTable(table,columns){
+  table.replaceChildren();
+  if(!columns.length)return;
+  const head=table.createTHead().insertRow();
+  for(const title of ['Etapa',...columns.map(c=>c.title)]){
+    const cell=make('th',title);
+    cell.scope='col';
+    head.append(cell);
+  }
+  const body=table.createTBody();
+  for(const [key,title] of Object.entries(stages)){
+    const row=body.insertRow();
+    const th=make('th',title);
+    th.scope='row';
+    row.append(th);
+    for(const column of columns){
+      const cell=row.insertCell();
+      cell.dataset.browser=column.title;
+      cell.textContent=column.times ? milliseconds.format(median(column.times,key))+' ms' : '—';
+    }
+  }
+}
 function showProfile() {
   const profile = combine(profiles);
+  $('latency').textContent=milliseconds.format(median(timings,'controls'))+' ms nas verificações · '+
+    milliseconds.format(median(timings,'total'))+' ms na rodada completa'+(repetitions>1?' (medianas)':'');
+  const rounds=timings.map((times,i)=>({title:'Rodada '+(i+1),times:[times]}));
+  if(timings.length>1) rounds.unshift({title:'Mediana',times:timings});
+  timeTable($('ownTimes'),rounds);
   const values = Object.values(profile);
   const tiles = $('tiles'), list = $('breakdown');
   tiles.replaceChildren();
@@ -151,7 +181,7 @@ function showProfile() {
   $('observations').hidden = false;
 }
 const report = () => ({
-  test:'Prisma', version:3, rounds:repetitions, profile:combine(profiles),
+  test:'Prisma', version:4, rounds:repetitions, profile:combine(profiles),times:timings,
   results:checks.map(({id}) => ({id, status:results.get(id).status}))
 });
 $('start').disabled = false;
@@ -166,6 +196,7 @@ $('start').onclick = async () => {
   }
   results.clear();
   profiles.length = 0;
+  timings.length = 0;
   $('observations').hidden = true;
   hits.clear();
   repetitions = $('intense').checked ? 5 : 1;
@@ -180,9 +211,10 @@ $('start').onclick = async () => {
   try {
     for (let round=1; round<=repetitions && !controller.signal.aborted; round++) {
       announce('Rodada '+round+' de '+repetitions+' · Verificações locais em andamento…');
-      const [profile] = await Promise.all([observe(controller.signal),runChecks(item => record(item, round),controller.signal)]);
+      const {profile,times} = await benchmark(item => record(item, round),controller.signal);
       if (controller.signal.aborted) break;
       profiles.push(profile);
+      timings.push(times);
       completedRounds = round;
       showSignals();
       draw();
@@ -231,7 +263,8 @@ $('save').onclick = () => {
 const imported = [];
 let lab = [], requested = false;
 function validate(data) {
-  if (data?.test !== 'Prisma' || ![1,2,3].includes(data.version) || !Array.isArray(data.results)) throw new Error('Formato');
+  if (data?.test !== 'Prisma' || ![1,2,3,4].includes(data.version) || !Array.isArray(data.results)) throw new Error('Formato');
+  if(data.version===4) validateTimes(data.times,data.rounds);
   if (data.version >= 2 && ![1,3,5].includes(data.rounds)) throw new Error('Rodadas');
   const required = data.version === 1 ? checks.filter(c => !['img-src','style-src','worker-src'].includes(c.id)) : checks;
   if (data.results.length !== required.length) throw new Error('Quantidade');
@@ -239,7 +272,7 @@ function validate(data) {
   for (const {id} of required) {
     if (!Object.hasOwn(names,items.get(id)) || typeof items.get(id) !== 'string') throw new Error('Valor');
   }
-  if(data.version === 3) {
+  if(data.version >= 3) {
     for (const field of observations) {
       const value = data.profile?.[field.id];
       if(typeof value !== 'string' || !(Object.hasOwn(field.labels,value) || ['mixed','unknown'].includes(value))) throw new Error('Perfil');
@@ -250,7 +283,8 @@ function validate(data) {
 }
 function matrix() {
   const columns = [...lab, ...imported];
-  if (!controller && results.size === checks.length) columns.unshift({title:'Este teste · '+repetitions+'×',data:validate(report())});
+  if (!controller && results.size === checks.length) columns.unshift({title:'Este teste · '+repetitions+'×',data:validate(report()),times:timings});
+  timeTable($('times'),columns);
   $('remove').hidden = !imported.length;
   const table = $('matrix');
   table.replaceChildren();
@@ -303,10 +337,10 @@ async function loadTable() {
   requested = true;
   $('method').textContent = 'Carregando o comparativo…';
   try {
-    const response = await fetch('comparativo.json?v=3',{credentials:'omit',signal:AbortSignal.timeout(8000)});
+    const response = await fetch('comparativo.json?v=4',{credentials:'omit',signal:AbortSignal.timeout(8000)});
     if (!response.ok) throw new Error();
     const study = await response.json();
-    lab = study.browsers.map(b => ({title:b.title,data:validate(b)}));
+    lab = study.browsers.map(b => ({title:b.title,data:validate(b),times:b.version===4?b.times:null}));
     $('method').textContent = study.method;
     matrix();
   } catch {
@@ -325,7 +359,7 @@ $('file').onchange = async event => {
     const parsed = JSON.parse(await file.text());
     const data = validate(parsed);
     const rounds = parsed.version >= 2 ? parsed.rounds : 1;
-    imported.push({title:'Importado '+(imported.length+1)+' · '+rounds+'×',data});
+    imported.push({title:'Importado '+(imported.length+1)+' · '+rounds+'×',data,times:parsed.version===4?parsed.times:null});
     matrix();
     announce('Relatório adicionado apenas nesta aba.');
   } catch { announce('Escolha um relatório JSON compatível, exportado pelo Prisma.'); }

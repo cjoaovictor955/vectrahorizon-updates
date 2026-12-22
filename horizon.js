@@ -268,6 +268,40 @@ compare().catch(()=>{
   byId('estado').textContent = 'Não foi possível abrir a tabela. Recarregue a página ou use o arquivo JSON abaixo.';
 });
 const menu = byId('menu');
+async function showPrisma(){
+  const response=await fetch('labs/seguranca/comparativo.json?v=4',{credentials:'omit'});
+  if (!response.ok) throw new Error('Medições indisponíveis');
+  const {browsers}=await response.json();
+  const selector=byId('prisma-select');
+  const buttons=[...selector.querySelectorAll('button')];
+  const metrics=[
+    ['Espaços simulados ocultos', b=>['banner','slot','unit','sponsored'].filter(id=>b.profile[id]==='hidden').length],
+    ['Arquivos de teste executados', b=>['adscript','auction','generic','stats'].filter(id=>b.profile[id]==='loaded').length],
+    ['15 verificações · mediana em ms', b=>b.times.map(t=>t.controls).sort((a,c)=>a-c)[Math.floor(b.rounds/2)]]
+  ];
+  function show(index){
+    const [title,read]=metrics[index];
+    const values=browsers.map(read);
+    const max=index===2 ? Math.max(1,...values) : 4;
+    byId('prisma-title').textContent=title;
+    byId('prisma-demo').replaceChildren(...browsers.map((b,i)=>{
+      const item=element('div');
+      item.className='lab-bar';
+      const name=b.title.split(' ')[0];
+      const meter=document.createElement('meter');
+      meter.max=max;
+      meter.value=values[i];
+      meter.setAttribute('aria-label',name+' · '+title);
+      item.append(element('span',name),meter,element('b',values[i].toLocaleString('pt-BR')+(index===2?' ms':' de 4')));
+      return item;
+    }));
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+  }
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>show(i)));
+  show(0);
+  selector.hidden=false;
+}
+showPrisma().catch(()=>{byId('prisma-demo').textContent='Abra o Prisma para consultar os dados.';});
 async function showWaves(){
   const response = await fetch('ondas.json',{credentials:'omit'});
   if (!response.ok) throw new Error('Medições indisponíveis');
