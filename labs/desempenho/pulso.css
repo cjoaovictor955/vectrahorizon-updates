@@ -67,7 +67,14 @@ button, select { background:transparent; color:inherit; border:1px solid #39465a
 button:hover:enabled, select:hover:enabled { background:#243245; color:#fff }
 button:disabled, select:disabled, input:disabled { cursor:default; opacity:.6 }
 :focus-visible { outline:3px solid #90caff; outline-offset:3px }
-.presets { display:grid; grid-template-columns:repeat(3,1fr); padding:4px; gap:3px; margin:19px 0 24px; background:#0a111b; border-radius:11px }
+.presets { display:grid; grid-template-columns:repeat(2,1fr); padding:4px; gap:3px; margin:19px 0 24px; background:#0a111b; border-radius:11px }
+#waveHint { font-size:13px; color:#ffd0b6; margin:-8px 0 14px }
+#phases { overflow-x:auto; margin-top:16px }
+#phases table { width:100%; white-space:nowrap; border-collapse:collapse; font:13px var(--mono); text-align:right }
+#phases caption { text-align:left; color:var(--accent); margin-bottom:8px }
+#phases th, #phases td { padding:9px; border-bottom:1px solid var(--line) }
+#phases th { color:var(--muted); font-weight:500 }
+#phases tr > :first-child { position:sticky; left:0; text-align:left; background:var(--panel) }
 .presets button { border:1px solid transparent; color:#becadc; padding:0; gap:5px }
 .presets svg { width:16px; stroke-width:2.65 }
 .presets button[aria-pressed=true] { color:#ff9e6d; background:#39271f; border-color:#a8562f }
@@ -124,7 +131,7 @@ strong { color:white }
   .notice { margin-top:14px }
 }
 @media (max-width: 565px) {
-  nav a:first-of-type { display:none }
+  nav a[href="#metodo"] { display:none }
   nav a:last-child { border:0; padding:0 }
   .brand { font-size:18px }
   .brand img { width:26px; margin-right:6px }

@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-22",
+  "seconds": 10,
+  "columns": [
+    "bufferMiB",
+    "fps",
+    "p95Ms"
+  ],
+  "stages": [
+    "Aquecimento",
+    "Pico 1",
+    "Pausa",
+    "Pico 2",
+    "Recuperação"
+  ],
+  "runs": [
+    {
+      "version": "1.7.1",
+      "summary": "Ondas|Concluído",
+      "wavesMiBFpsP95": [
+        [
+          128,
+          114.3,
+          13.9
+        ],
+        [
+          384,
+          33,
+          34.8
+        ],
+        [
+          0,
+          141,
+          7
+        ],
+        [
+          512,
+          23.7,
+          48.7
+        ],
+        [
+          0,
+          141.3,
+          7
+        ]
+      ],
+      "phases": {
+        "before": {
+          "samples": 10,
+          "medianMB": 116.11,
+          "peakMB": 126.71,
+          "cpuPct": 1.793,
+          "maxProcesses": 7
+        },
+        "running": {
+          "samples": 32,
+          "medianMB": 363.59,
+          "peakMB": 753.54,
+          "cpuPct": 27.45,
+          "maxProcesses": 7
+        },
+        "after": {
+          "samples": 11,
+          "medianMB": 184.6,
+          "peakMB": 187.08,
+          "cpuPct": 0,
+          "maxProcesses": 7
+        }
+      }
+    },
+    {
+      "version": "1.7.1",
+      "summary": "Ondas|Concluído",
+      "wavesMiBFpsP95": [
+        [
+          128,
+          116.1,
+          13.9
+        ],
+        [
+          384,
+          33.3,
+          34.8
+        ],
+        [
+          0,
+          142,
+          7.1
+        ],
+        [
+          512,
+          23.9,
+          48.7
+        ],
+        [
+          0,
+          142,
+          7
+        ]
+      ],
+      "phases": {
+        "before": {
+          "samples": 10,
+          "medianMB": 117.2,
+          "peakMB": 145.83,
+          "cpuPct": 1.511,
+          "maxProcesses": 7
+        },
+        "running": {
+          "samples": 32,
+          "medianMB": 368.55,
+          "peakMB": 770.71,
+          "cpuPct": 26.562,
+          "maxProcesses": 7
+        },
+        "after": {
+          "samples": 11,
+          "medianMB": 203.55,
+          "peakMB": 205.93,
+          "cpuPct": 0,
+          "maxProcesses": 7
+        }
+      }
+    },
+    {
+      "version": "1.7.1",
+      "summary": "Pulso|Concluído|128|61,3|20,9|17,8|0",
+      "wavesMiBFpsP95": null,
+      "phases": {
+        "before": {
+          "samples": 10,
+          "medianMB": 115.93,
+          "peakMB": 144.07,
+          "cpuPct": 1.605,
+          "maxProcesses": 7
+        },
+        "running": {
+          "samples": 32,
+          "medianMB": 306.94,
+          "peakMB": 345.54,
+          "cpuPct": 24.576,
+          "maxProcesses": 7
+        },
+        "after": {
+          "samples": 11,
+          "medianMB": 172.27,
+          "peakMB": 174.15,
+          "cpuPct": 0,
+          "maxProcesses": 7
+        }
+      }
+    }
+  ]
+}

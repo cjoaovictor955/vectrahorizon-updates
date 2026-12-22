@@ -1,41 +1,30 @@
 {
-  "method": "Empate nos nove controles. As três verificações restantes descrevem o contexto. Em 22/12/2026, cada navegador fez três rodadas em um perfil temporário no Windows, com os mesmos arquivos em um servidor local. O VectraHorizon usou a compilação de teste 1.7.1 com WebView2. Todos os navegadores desta amostra usam Chromium. Não houve consulta de IP.",
+  "method": "Em 22/12/2026, os quatro navegadores confirmaram os mesmos 12 controles. Dois dos quatro arquivos de teste não carregaram no VectraHorizon e executaram nos demais. Os resultados se repetiram em três rodadas por navegador, com perfis temporários no Windows e um servidor local. O VectraHorizon usou a compilação de teste com WebView2. O domínio e os filtros ativos podem mudar os resultados desta página.",
   "browsers": [
     {
       "title": "VectraHorizon 1.7.1",
       "test": "Prisma",
-      "version": 1,
+      "version": 3,
+      "rounds": 3,
+      "profile": {
+        "adscript": "absent",
+        "auction": "absent",
+        "generic": "loaded",
+        "stats": "loaded",
+        "banner": "visible",
+        "slot": "visible",
+        "unit": "visible",
+        "sponsored": "visible",
+        "notifications": "prompt",
+        "camera": "prompt",
+        "microphone": "prompt",
+        "geolocation": "prompt",
+        "clipboard-read": "prompt",
+        "privacy": "none"
+      },
       "results": [
         {
-          "id": "gpc",
-          "status": "info"
-        },
-        {
-          "id": "context",
-          "status": "info"
-        },
-        {
-          "id": "permissions",
-          "status": "info"
-        },
-        {
-          "id": "scripts",
-          "status": "pass"
-        },
-        {
           "id": "base-uri",
-          "status": "pass"
-        },
-        {
-          "id": "referrer",
-          "status": "pass"
-        },
-        {
-          "id": "policy",
-          "status": "pass"
-        },
-        {
-          "id": "script-src",
           "status": "pass"
         },
         {
@@ -43,7 +32,15 @@
           "status": "pass"
         },
         {
-          "id": "sri",
+          "id": "context",
+          "status": "info"
+        },
+        {
+          "id": "gpc",
+          "status": "info"
+        },
+        {
+          "id": "img-src",
           "status": "pass"
         },
         {
@@ -51,7 +48,39 @@
           "status": "pass"
         },
         {
+          "id": "permissions",
+          "status": "info"
+        },
+        {
+          "id": "policy",
+          "status": "pass"
+        },
+        {
+          "id": "referrer",
+          "status": "pass"
+        },
+        {
+          "id": "script-src",
+          "status": "pass"
+        },
+        {
+          "id": "scripts",
+          "status": "pass"
+        },
+        {
           "id": "session",
+          "status": "pass"
+        },
+        {
+          "id": "sri",
+          "status": "pass"
+        },
+        {
+          "id": "style-src",
+          "status": "pass"
+        },
+        {
+          "id": "worker-src",
           "status": "pass"
         }
       ]
@@ -59,34 +88,47 @@
     {
       "title": "Chrome 159.0.8154.113",
       "test": "Prisma",
-      "version": 1,
+      "version": 3,
+      "rounds": 3,
+      "profile": {
+        "adscript": "loaded",
+        "auction": "loaded",
+        "generic": "loaded",
+        "stats": "loaded",
+        "banner": "visible",
+        "slot": "visible",
+        "unit": "visible",
+        "sponsored": "visible",
+        "notifications": "prompt",
+        "camera": "prompt",
+        "microphone": "prompt",
+        "geolocation": "prompt",
+        "clipboard-read": "prompt",
+        "privacy": "none"
+      },
       "results": [
         {
-          "id": "gpc",
-          "status": "info"
+          "id": "base-uri",
+          "status": "pass"
+        },
+        {
+          "id": "connect-src",
+          "status": "pass"
         },
         {
           "id": "context",
           "status": "info"
         },
         {
-          "id": "scripts",
+          "id": "gpc",
+          "status": "info"
+        },
+        {
+          "id": "img-src",
           "status": "pass"
         },
         {
-          "id": "base-uri",
-          "status": "pass"
-        },
-        {
-          "id": "referrer",
-          "status": "pass"
-        },
-        {
-          "id": "script-src",
-          "status": "pass"
-        },
-        {
-          "id": "connect-src",
+          "id": "origin",
           "status": "pass"
         },
         {
@@ -98,15 +140,31 @@
           "status": "pass"
         },
         {
-          "id": "sri",
+          "id": "referrer",
           "status": "pass"
         },
         {
-          "id": "origin",
+          "id": "script-src",
+          "status": "pass"
+        },
+        {
+          "id": "scripts",
           "status": "pass"
         },
         {
           "id": "session",
+          "status": "pass"
+        },
+        {
+          "id": "sri",
+          "status": "pass"
+        },
+        {
+          "id": "style-src",
+          "status": "pass"
+        },
+        {
+          "id": "worker-src",
           "status": "pass"
         }
       ]
@@ -114,22 +172,59 @@
     {
       "title": "Edge 159.0.4402.72",
       "test": "Prisma",
-      "version": 1,
+      "version": 3,
+      "rounds": 3,
+      "profile": {
+        "adscript": "loaded",
+        "auction": "loaded",
+        "generic": "loaded",
+        "stats": "loaded",
+        "banner": "visible",
+        "slot": "visible",
+        "unit": "visible",
+        "sponsored": "visible",
+        "notifications": "prompt",
+        "camera": "prompt",
+        "microphone": "prompt",
+        "geolocation": "prompt",
+        "clipboard-read": "prompt",
+        "privacy": "none"
+      },
       "results": [
-        {
-          "id": "gpc",
-          "status": "info"
-        },
-        {
-          "id": "context",
-          "status": "info"
-        },
         {
           "id": "base-uri",
           "status": "pass"
         },
         {
           "id": "connect-src",
+          "status": "pass"
+        },
+        {
+          "id": "context",
+          "status": "info"
+        },
+        {
+          "id": "gpc",
+          "status": "info"
+        },
+        {
+          "id": "img-src",
+          "status": "pass"
+        },
+        {
+          "id": "origin",
+          "status": "pass"
+        },
+        {
+          "id": "permissions",
+          "status": "info"
+        },
+        {
+          "id": "policy",
+          "status": "pass"
+        },
+        {
+          "id": "referrer",
           "status": "pass"
         },
         {
@@ -141,7 +236,7 @@
           "status": "pass"
         },
         {
-          "id": "referrer",
+          "id": "session",
           "status": "pass"
         },
         {
@@ -149,19 +244,11 @@
           "status": "pass"
         },
         {
-          "id": "permissions",
-          "status": "info"
-        },
-        {
-          "id": "origin",
+          "id": "style-src",
           "status": "pass"
         },
         {
-          "id": "session",
-          "status": "pass"
-        },
-        {
-          "id": "policy",
+          "id": "worker-src",
           "status": "pass"
         }
       ]
@@ -169,38 +256,27 @@
     {
       "title": "Opera 142.0.6098.32",
       "test": "Prisma",
-      "version": 1,
+      "version": 3,
+      "rounds": 3,
+      "profile": {
+        "adscript": "loaded",
+        "auction": "loaded",
+        "generic": "loaded",
+        "stats": "loaded",
+        "banner": "visible",
+        "slot": "visible",
+        "unit": "visible",
+        "sponsored": "visible",
+        "notifications": "prompt",
+        "camera": "prompt",
+        "microphone": "prompt",
+        "geolocation": "prompt",
+        "clipboard-read": "prompt",
+        "privacy": "none"
+      },
       "results": [
         {
-          "id": "gpc",
-          "status": "info"
-        },
-        {
-          "id": "context",
-          "status": "info"
-        },
-        {
-          "id": "permissions",
-          "status": "info"
-        },
-        {
-          "id": "scripts",
-          "status": "pass"
-        },
-        {
           "id": "base-uri",
-          "status": "pass"
-        },
-        {
-          "id": "referrer",
-          "status": "pass"
-        },
-        {
-          "id": "policy",
-          "status": "pass"
-        },
-        {
-          "id": "script-src",
           "status": "pass"
         },
         {
@@ -208,7 +284,15 @@
           "status": "pass"
         },
         {
-          "id": "sri",
+          "id": "context",
+          "status": "info"
+        },
+        {
+          "id": "gpc",
+          "status": "info"
+        },
+        {
+          "id": "img-src",
           "status": "pass"
         },
         {
@@ -216,7 +300,39 @@
           "status": "pass"
         },
         {
+          "id": "permissions",
+          "status": "info"
+        },
+        {
+          "id": "policy",
+          "status": "pass"
+        },
+        {
+          "id": "referrer",
+          "status": "pass"
+        },
+        {
+          "id": "script-src",
+          "status": "pass"
+        },
+        {
+          "id": "scripts",
+          "status": "pass"
+        },
+        {
           "id": "session",
+          "status": "pass"
+        },
+        {
+          "id": "sri",
+          "status": "pass"
+        },
+        {
+          "id": "style-src",
+          "status": "pass"
+        },
+        {
+          "id": "worker-src",
           "status": "pass"
         }
       ]

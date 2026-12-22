@@ -4,7 +4,8 @@ const byId = id => document.getElementById(id);
 const profiles = {
   leve: { memory: 32, workers: 1, particles: 8000, nodes: 400 },
   medio: { memory: 128, workers: 2, particles: 20000, nodes: 1000 },
-  intenso: { memory: 384, workers: 4, particles: 40000, nodes: 2000 }
+  intenso: { memory: 384, workers: 4, particles: 40000, nodes: 2000 },
+  ondas: { memory: 512, workers: 4, particles: 48000, nodes: 2400 }
 };
 const sliders = Object.keys(profiles.leve);
 const presets = document.querySelectorAll("[data-profile]");
@@ -16,6 +17,7 @@ const maxWorkers = Math.min(4, Math.max(1, (navigator.hardwareConcurrency || 2) 
 byId("workers").max = maxWorkers;
 let active = null;
 let report = null;
+let waves = false;
 
 // A tilted torus with a travelling wave along its major and minor axes.
 // The preview is deterministic and painted once, without a running animation loop.
@@ -81,7 +83,7 @@ function resize() {
   const ratio = Math.min(devicePixelRatio || 1, 2);
   scene.width = Math.min(1800, Math.round(scene.clientWidth * ratio));
   scene.height = Math.min(1100, Math.round(scene.clientHeight * ratio));
-  if (!active && ctx) draw(0, report?.settings.particles ?? byId("particles").valueAsNumber);
+  if (!active && ctx) draw(0, report?.phases?.at(-1)?.particles ?? report?.settings.particles ?? byId("particles").valueAsNumber);
 }
 
 function readSettings() {
@@ -104,8 +106,11 @@ function configure() {
   }
   for (const button of presets) {
     const profile = profiles[button.dataset.profile];
-    button.setAttribute("aria-pressed", sliders.every(key => settings[key] === Math.min(profile[key], byId(key).max)));
+    const selected = waves ? button.dataset.profile === "ondas" :
+      button.dataset.profile !== "ondas" && sliders.every(key => settings[key] === Math.min(profile[key], byId(key).max));
+    button.setAttribute("aria-pressed", selected);
   }
+  byId("waveHint").hidden = !waves;
   if (!report) {
     byId("limit").textContent = clock(settings.duration);
     byId("count").textContent = format(settings.particles) + " partículas";
@@ -114,8 +119,10 @@ function configure() {
 }
 
 function selectProfile(name) {
+  waves = name === "ondas";
   for (const key of sliders) byId(key).value = profiles[name][key];
   configure();
+  resize();
 }
 
 // Each child is a thin segment of a real DOM bar. Both height and opacity change.
@@ -135,15 +142,15 @@ function makeSpectrum(nodes) {
   return cells;
 }
 
-function stats(run, elapsedMs) {
-  const sorted = [...run.intervals].sort((a, b) => a - b);
-  const steps = run.steps.reduce((a, b) => a + b, 0);
+function stats(run, elapsedMs, phase = null) {
+  const sorted = run.intervals.slice(phase?.frameStart ?? 0).sort((a, b) => a - b);
+  const steps = run.steps.reduce((a, b) => a + b, 0) - (phase?.stepStart ?? 0);
   return {
     elapsedMs,
-    averageFps: sorted.length ? sorted.length * 1000 / (run.last - run.first) : null,
+    averageFps: sorted.length ? sorted.length * 1000 / sorted.reduce((a, b) => a + b, 0) : null,
     p95Ms: sorted[Math.ceil(sorted.length * .95) - 1] ?? null,
-    peakBufferMiB: run.allocated,
-    millionIterationsPerSecond: steps && elapsedMs ? steps / (elapsedMs * 1000) : null
+    peakBufferMiB: phase ? run.allocated : run.peak,
+    millionIterationsPerSecond: phase?.workers === 0 ? 0 : steps && elapsedMs ? steps / (elapsedMs * 1000) : null
   };
 }
 
@@ -152,7 +159,7 @@ function display(data) {
   byId("progress").value = data.elapsedMs / 1000;
   byId("fps").textContent = data.averageFps == null ? "—" : format(data.averageFps);
   byId("p95").textContent = data.p95Ms == null ? "—" : format(data.p95Ms);
-  byId("allocated").textContent = data.peakBufferMiB;
+  byId("allocated").textContent = active?.allocated ?? data.peakBufferMiB;
   const rate = data.millionIterationsPerSecond;
   byId("rate").textContent = rate == null ? "—" : format(rate);
 }
@@ -162,9 +169,78 @@ function sample(run, elapsedMs) {
   const delta = run.last - run.sampleTime;
   if (delta > 0) {
     const fps = (frames - run.sampleFrames) * 1000 / delta;
-    run.samples.push({ elapsedMs, fps, bufferMiB: run.allocated, iterations: [...run.steps] });
+    run.samples.push({ elapsedMs, fps, bufferMiB: run.allocated, iterations: [...run.steps], phase: run.phase?.name });
     run.sampleFrames = frames;
     run.sampleTime = run.last;
+  }
+}
+
+function wavePlan(settings) {
+  const { workers, memory, particles, nodes, duration } = settings;
+  function phase(name, end, fraction, cpu) {
+    return {
+      name, endMs: duration * 1000 * end,
+      workers: cpu, memory: cpu ? memory * fraction : 0, peak: fraction >= .75,
+      particles: Math.max(4000, Math.round(particles * fraction / 200) * 200),
+      nodes: Math.max(200, Math.round(nodes * fraction / 200) * 200)
+    };
+  }
+  return [
+    phase("Aquecimento", .15, .25, 1),
+    phase("Pico 1", .45, .75, workers),
+    phase("Pausa", .55, .125, 0),
+    phase("Pico 2", .85, 1, workers),
+    phase("Recuperação", 1, .125, 0)
+  ];
+}
+
+function recordPhase(run, elapsed) {
+  const phase = run.phase;
+  if (!phase) return;
+  const { name, startMs, memory, workers, particles, nodes } = phase;
+  run.phases.push({
+    name, startMs, memory, workers, particles, nodes,
+    ...stats(run, elapsed - startMs, phase)
+  });
+}
+
+function beginLoad(run, elapsed) {
+  if (run.plan) {
+    sample(run, elapsed);
+    recordPhase(run, elapsed);
+    for (const worker of run.pool) worker.terminate();
+    run.pool = [];
+    run.allocated = 0;
+    const next = run.plan.find(item => item.endMs > elapsed);
+    run.phase = {
+      ...next, startMs: elapsed, frameStart: run.intervals.length,
+      stepStart: run.steps.reduce((a, b) => a + b, 0)
+    };
+    byId("preview").textContent = next.name;
+    byId("count").textContent = format(next.particles) + " partículas";
+    byId("allocated").textContent = 0;
+  }
+  const load = run.phase || run.settings;
+  run.cells = makeSpectrum(load.nodes);
+  for (let index = 0; index < load.workers; index++) {
+    const worker = new Worker("worker.js");
+    run.pool.push(worker);
+    const offset = run.steps[index];
+    worker.onmessage = ({ data }) => {
+      if (active !== run || run.pool[index] !== worker) return;
+      if (data.allocated != null) {
+        run.allocated = data.allocated;
+        run.peak = Math.max(run.peak, run.allocated);
+      }
+      if (data.iterations != null) run.steps[index] = offset + data.iterations;
+    };
+    worker.onerror = () => {
+      if (active === run && run.pool[index] === worker) finish("Falha no worker de carga", true);
+    };
+    worker.postMessage({
+      index, memory: load.memory, peak: load.peak, warmup: run.phase && !load.peak,
+      duration: run.phase ? (load.endMs - elapsed) / 1000 : load.duration
+    });
   }
 }
 
@@ -177,7 +253,8 @@ function frame(run, timestamp) {
     else if (timestamp > run.last) run.intervals.push(timestamp - run.last);
     run.last = timestamp;
     const t = elapsed / 1000;
-    draw(t, run.settings.particles);
+    if (run.phase && elapsed >= run.phase.endMs) beginLoad(run, elapsed);
+    draw(t, (run.phase || run.settings).particles);
     run.cells.forEach((cell, i) => {
       const phase = i / run.cells.length * 30;
       cell.style.height = 55 + 40 * Math.sin(phase + t * 4) * Math.cos(phase * .7 - t) + "%";
@@ -206,6 +283,23 @@ function showGraph(samples) {
   byId("chart").hidden = false;
 }
 
+function showPhases(phases) {
+  const body = byId("phases").querySelector("tbody");
+  body.replaceChildren();
+  byId("phases").hidden = !phases;
+  for (const item of phases ?? []) {
+    const row = body.insertRow();
+    const label = document.createElement("th");
+    label.scope = "row";
+    label.textContent = item.name;
+    row.append(label);
+    for (const value of [item.elapsedMs / 1000, item.averageFps, item.p95Ms, item.peakBufferMiB,
+      item.millionIterationsPerSecond, item.particles, item.nodes]) {
+      row.insertCell().textContent = value == null ? "—" : format(value);
+    }
+  }
+}
+
 function toggle(running) {
   document.body.classList.toggle("running", running);
   byId("controls").disabled = running;
@@ -224,11 +318,19 @@ function finish(reason, error = false) {
   for (const worker of run.pool) worker.terminate();
   byId("spectrum").replaceChildren();
   sample(run, elapsed);
+  recordPhase(run, elapsed);
+  if (reason === "Concluído" && run.plan &&
+      (run.phases.length !== run.plan.length || run.phases.some(item => item.averageFps == null))) {
+    reason = "Medição incompleta em uma ou mais fases";
+    error = true;
+  }
   const result = stats(run, elapsed);
   report = {
     test: "Pulso", version: 1, reason, startedAt: run.startedAt,
     settings: run.settings, result, samples: run.samples
   };
+  if (run.plan) report.phases = run.phases;
+  showPhases(report.phases);
   toggle(false);
   document.body.classList.toggle("error", error);
   byId("status").textContent = error ? "Erro no teste" : reason;
@@ -253,6 +355,7 @@ function reset() {
   byId("preview").textContent = "Prévia";
   byId("memoryLabel").textContent = "Alocado";
   byId("chart").hidden = true;
+  showPhases();
   byId("curve").removeAttribute("points");
   display({ elapsedMs: 0, peakBufferMiB: 0 });
   configure();
@@ -266,7 +369,8 @@ function start() {
   const run = {
     start: performance.now(), startedAt: new Date().toISOString(), settings,
     first: null, last: null, sampleTime: null, updated: 0, sampleFrames: 0,
-    intervals: [], pool: [], allocated: 0, steps: Array(settings.workers).fill(0), samples: []
+    intervals: [], pool: [], allocated: 0, peak: 0, steps: Array(settings.workers).fill(0), samples: [],
+    plan: waves ? wavePlan(settings) : null, phases: []
   };
   active = run;
   try {
@@ -275,23 +379,10 @@ function start() {
     byId("message").textContent = "Teste em andamento. Pressione Esc para encerrar e liberar a carga.";
     byId("preview").textContent = "Ao vivo";
     byId("stop").focus({ preventScroll: true });
-    run.cells = makeSpectrum(settings.nodes);
     run.timer = setTimeout(() => {
       if (active === run) finish("Concluído");
     }, settings.duration * 1000);
-    for (let index = 0; index < settings.workers; index++) {
-      const worker = new Worker("worker.js");
-      run.pool.push(worker);
-      worker.onmessage = ({ data }) => {
-        if (active !== run) return;
-        if (data.allocated != null) run.allocated = data.allocated;
-        if (data.iterations != null) run.steps[index] = data.iterations;
-      };
-      worker.onerror = () => {
-        if (active === run) finish("Falha no worker de carga", true);
-      };
-      worker.postMessage({ ...settings, index });
-    }
+    beginLoad(run, 0);
     run.animation = requestAnimationFrame(time => frame(run, time));
     if (matchMedia("(max-width: 840px)").matches) scene.scrollIntoView({ block: "start" });
   } catch {
@@ -311,7 +402,6 @@ function download() {
 
 for (const button of presets) button.onclick = () => {
   selectProfile(button.dataset.profile);
-  if (!report) draw(0, byId("particles").valueAsNumber);
 };
 byId("particles").onchange = () => {
   if (!report) draw(0, byId("particles").valueAsNumber);
@@ -332,7 +422,6 @@ window.addEventListener("keydown", event => {
 scene.addEventListener("contextlost", () => finish("Falha no Canvas", true));
 window.addEventListener("resize", resize);
 if (ctx && window.Worker) {
-  resize();
   selectProfile("medio");
   byId("controls").disabled = byId("start").disabled = false;
 } else {

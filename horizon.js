@@ -268,6 +268,39 @@ compare().catch(()=>{
   byId('estado').textContent = 'Não foi possível abrir a tabela. Recarregue a página ou use o arquivo JSON abaixo.';
 });
 const menu = byId('menu');
+async function showWaves(){
+  const response = await fetch('ondas.json',{credentials:'omit'});
+  if (!response.ok) throw new Error('Medições indisponíveis');
+  const {stages,runs} = await response.json();
+  const selector = byId('wave-select');
+  const chart = byId('wave-demo');
+  const buttons = [...selector.querySelectorAll('button')];
+  const number = new Intl.NumberFormat('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+  function show(index){
+    const samples = runs[index].wavesMiBFpsP95;
+    chart.replaceChildren(...samples.map(([,fps],i)=>{
+      const item = document.createElement('div');
+      const label = document.createElement('span');
+      label.textContent = stages[i];
+      const meter = document.createElement('meter');
+      meter.max = 150;
+      meter.value = fps;
+      meter.setAttribute('aria-label',stages[i]+' em FPS');
+      const value = document.createElement('b');
+      value.textContent = number.format(fps);
+      item.className = 'lab-bar';
+      item.append(label,meter,value);
+      return item;
+    }));
+    buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
+  }
+  buttons.forEach((btn,i)=>btn.addEventListener('click',()=>show(i)));
+  show(0);
+  selector.hidden = false;
+}
+showWaves().catch(()=>{
+  byId('wave-demo').textContent = 'Gráfico indisponível. Consulte a tabela no histórico.';
+});
 const nav = byId('nav');
 function toggleMenu(open){
   menu.setAttribute('aria-expanded',String(open));

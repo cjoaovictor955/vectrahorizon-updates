@@ -1,4 +1,6 @@
-import {checks, runChecks} from './checks.js';
+import {checks, runChecks} from './checks.js?v=3';
+import {prepareTraining} from './training.js';
+import {observe, fields as observations, label, combine} from './profile.js';
 
 const $ = id => document.getElementById(id);
 const names = {pass:'Confirmado', warn:'Atenção', info:'Informativo', skip:'Inconclusivo'};
@@ -58,9 +60,39 @@ $('expand').onclick = () => {
   const shouldOpen = groups.some(g => !g.folder.open);
   groups.forEach(g => { g.folder.open = shouldOpen; });
 };
-$('helpBtn').onclick = () => document.querySelector('dialog').showModal();
+$('helpBtn').onclick = () => $('guide').showModal();
+prepareTraining();
 
 let controller = null;
+let repetitions = 1;
+let completedRounds = 0;
+const directives = ['script-src','connect-src','base-uri','img-src','style-src','worker-src'];
+const hits = new Map();
+
+function showSignals() {
+  $('signals').hidden = !results.size;
+  $('signalList').replaceChildren();
+  let confirmed = 0;
+  for (const id of directives) {
+    const n = hits.get(id) || 0;
+    confirmed += n;
+    $('signalList').append(make('dt', id), make('dd', n+' / '+repetitions));
+  }
+  $('signalTotal').textContent = confirmed+' de '+directives.length*repetitions;
+}
+
+// Preserve the most serious observation, even if a later run succeeds.
+const priority = {pass:0, info:1, skip:2, warn:3};
+function record(item, round) {
+  if (directives.includes(item.id) && item.status === 'pass') {
+    hits.set(item.id, (hits.get(item.id) || 0) + 1);
+  }
+  const previous = results.get(item.id);
+  if (!previous || priority[item.status] > priority[previous.status]) {
+    results.set(item.id, {...item, detail: repetitions === 1 ? item.detail :
+      'Rodada '+round+' · '+item.detail});
+  }
+}
 function draw() {
   const counts = {pass:0,warn:0,info:0,skip:0};
   for (const [id,field] of fields) {
@@ -78,16 +110,48 @@ function draw() {
     else if (list.includes(undefined)) tag(badge, null, controller ? 'Em teste' : 'Pendente');
     else tag(badge, list.includes('pass') ? 'pass' : 'info', 'Concluído');
   }
-  $('done').textContent = results.size;
-  $('total').textContent = 'de ' + checks.length + ' testes';
-  $('progress').setAttribute('stroke-dasharray', (results.size/checks.length*100) + ' 100');
-  $('save').disabled = results.size !== checks.length;
+  const done = controller ? completedRounds * checks.length : results.size * repetitions;
+  $('done').textContent = done;
+  $('total').textContent = 'de ' + checks.length * repetitions + ' testes';
+  $('progress').setAttribute('stroke-dasharray', (done/(checks.length*repetitions)*100) + ' 100');
+  $('save').disabled = !!controller || results.size !== checks.length;
   $('start').querySelector('span').textContent = controller ? 'Cancelar' : results.size ? 'Testar de novo' : 'Iniciar teste';
   $('start').querySelector('use').setAttribute('href',controller ? '#chev' : '#scan');
 }
 
+const profiles = [];
+function showProfile() {
+  const profile = combine(profiles);
+  const values = Object.values(profile);
+  const tiles = $('tiles'), list = $('breakdown');
+  tiles.replaceChildren();
+  list.replaceChildren();
+  for (const [state,caption,group] of [
+    ['loaded','Arquivos executados','Arquivos de teste'],
+    ['hidden','Espaços ocultos','Espaços de anúncio'],
+    ['granted','Permissões concedidas','Permissões deste site']
+  ]) {
+    const tile = make('div');
+    const sample = observations.filter(f=>f.group===group).map(f=>profile[f.id]);
+    const known = sample.filter(x=>!['unknown','mixed'].includes(x));
+    tile.append(make('strong',known.length ? known.filter(x=>x===state).length+' de '+known.length : '—'),make('span',caption));
+    tiles.append(tile);
+  }
+  const granted = observations.filter(f=>profile[f.id]==='granted').map(f=>f.title.toLowerCase());
+  $('advice').textContent = [
+    granted.length ? 'Este site já tem permissão para '+granted.join(', ')+'. Revise os acessos nas configurações do navegador.' : 'A consulta não ativou sensores nem leu a área de transferência.',
+    values.includes('mixed') || values.includes('unknown') ? 'Os totais excluem itens sem medição estável.' : '',
+    'Os arquivos são inofensivos. Uma falha de carga isolada não prova bloqueio.'
+  ].filter(Boolean).join(' ');
+  for(const field of observations){
+    const row = make('div');
+    row.append(make('span',field.title),make('b',label(field,profile[field.id])));
+    list.append(row);
+  }
+  $('observations').hidden = false;
+}
 const report = () => ({
-  test:'Prisma', version:1,
+  test:'Prisma', version:3, rounds:repetitions, profile:combine(profiles),
   results:checks.map(({id}) => ({id, status:results.get(id).status}))
 });
 $('start').disabled = false;
@@ -101,17 +165,43 @@ $('start').onclick = async () => {
     view();
   }
   results.clear();
+  profiles.length = 0;
+  $('observations').hidden = true;
+  hits.clear();
+  repetitions = $('intense').checked ? 5 : 1;
+  completedRounds = 0;
+  $('intense').disabled = $('practice').disabled = true;
+  $('save').disabled = true;
+  if (!$('comparar').hidden) matrix();
+  showSignals();
   controller = new AbortController();
   announce('Executando as verificações neste navegador…');
   draw();
   try {
-    await runChecks(item => { results.set(item.id,item); draw(); },controller.signal);
+    for (let round=1; round<=repetitions && !controller.signal.aborted; round++) {
+      announce('Rodada '+round+' de '+repetitions+' · Verificações locais em andamento…');
+      const [profile] = await Promise.all([observe(controller.signal),runChecks(item => record(item, round),controller.signal)]);
+      if (controller.signal.aborted) break;
+      profiles.push(profile);
+      completedRounds = round;
+      showSignals();
+      draw();
+      if (round < repetitions && !controller.signal.aborted) {
+        await new Promise(resolve => setTimeout(resolve, 280));
+      }
+    }
     if (controller.signal.aborted) {
       results.clear();
+      hits.clear();
       announce('Teste cancelado. Os quadros temporários foram removidos.');
     } else {
-      const num = status => [...results.values()].filter(item => item.status === status).length;
-      announce('Teste concluído. '+num('pass')+' confirmados · '+num('warn')+' alertas · '+num('info')+' informativos · '+num('skip')+' inconclusivos.');
+      showProfile();
+      const summary = Object.entries(names).map(([status, label]) => {
+        const n = [...results.values()].filter(item => item.status === status).length;
+        const word = status === 'warn' ? 'alerta' : label.toLowerCase();
+        return n+' '+word+(n === 1 ? '' : 's');
+      });
+      announce((repetitions === 1 ? 'Teste concluído. ' : '5 rodadas concluídas. ')+summary.join(' · '));
       for (const {folder,items} of groups) {
         if (items.some(item => ['skip','warn'].includes(results.get(item.id)?.status))) folder.open = true;
       }
@@ -121,6 +211,8 @@ $('start').onclick = async () => {
     announce('Não foi possível concluir. Confira se os arquivos do teste estão acessíveis e tente novamente.');
   } finally {
     controller = null;
+    $('intense').disabled = $('practice').disabled = false;
+    showSignals();
     draw();
     if (!$('comparar').hidden) matrix();
   }
@@ -139,20 +231,31 @@ $('save').onclick = () => {
 const imported = [];
 let lab = [], requested = false;
 function validate(data) {
-  if (data?.test !== 'Prisma' || data.version !== 1 || !Array.isArray(data.results) ||
-      data.results.length !== checks.length) throw new Error('Formato');
+  if (data?.test !== 'Prisma' || ![1,2,3].includes(data.version) || !Array.isArray(data.results)) throw new Error('Formato');
+  if (data.version >= 2 && ![1,3,5].includes(data.rounds)) throw new Error('Rodadas');
+  const required = data.version === 1 ? checks.filter(c => !['img-src','style-src','worker-src'].includes(c.id)) : checks;
+  if (data.results.length !== required.length) throw new Error('Quantidade');
   const items = new Map(data.results.map(item => [item.id,item.status]));
-  for (const {id} of checks) {
+  for (const {id} of required) {
     if (!Object.hasOwn(names,items.get(id)) || typeof items.get(id) !== 'string') throw new Error('Valor');
+  }
+  if(data.version === 3) {
+    for (const field of observations) {
+      const value = data.profile?.[field.id];
+      if(typeof value !== 'string' || !(Object.hasOwn(field.labels,value) || ['mixed','unknown'].includes(value))) throw new Error('Perfil');
+      items.set('profile/'+field.id,value);
+    }
   }
   return items;
 }
 function matrix() {
   const columns = [...lab, ...imported];
-  if (results.size === checks.length) columns.unshift({title:'Este teste',data:validate(report())});
+  if (!controller && results.size === checks.length) columns.unshift({title:'Este teste · '+repetitions+'×',data:validate(report())});
   $('remove').hidden = !imported.length;
   const table = $('matrix');
   table.replaceChildren();
+  $('diffCount').textContent = '';
+  $('noDiff').hidden = true;
   if (!columns.length) return;
   const head = table.createTHead().insertRow();
   for (const label of ['Verificação',...columns.map(c => c.title)]) {
@@ -161,25 +264,46 @@ function matrix() {
     head.append(th);
   }
   const body = table.createTBody();
-  for (const check of checks) {
+  let count = 0, group;
+  const rows = [...observations.map(field=>({...field,id:'profile/'+field.id})),
+    ...checks.map(check=>({...check,group:'Controles e contexto'}))];
+  for (const check of rows) {
+    const measured = columns.map(c=>c.data.get(check.id)).filter(v=>v && v !== 'unknown');
+    const different = new Set(measured).size > 1;
+    if (different) count++;
+    if ($('different').checked && !different) continue;
+    if (group !== check.group) {
+      group = check.group;
+      const heading = make('th',group,'group');
+      heading.colSpan = columns.length+1;
+      body.insertRow().append(heading);
+    }
     const row = body.insertRow();
+    if (different) row.className = 'distinct';
     const th = make('th',check.title);
     th.scope = 'row';
     row.append(th);
     for (const col of columns) {
       const badge = make('span');
-      tag(badge, col.data.get(check.id));
-      row.insertCell().append(badge);
+      if (check.labels) badge.textContent = label(check,col.data.get(check.id));
+      else if (col.data.has(check.id)) tag(badge, col.data.get(check.id));
+      else tag(badge, null, 'Sem medição');
+      const cell = row.insertCell();
+      cell.dataset.browser = col.title;
+      cell.append(badge);
     }
   }
+  $('diffCount').textContent = count+' '+(count===1?'diferença observada':'diferenças observadas');
+  $('noDiff').hidden = !$('different').checked || count > 0;
 }
+$('different').onchange = matrix;
 async function loadTable() {
   matrix();
   if (requested) return;
   requested = true;
   $('method').textContent = 'Carregando o comparativo…';
   try {
-    const response = await fetch('comparativo.json',{credentials:'omit',signal:AbortSignal.timeout(8000)});
+    const response = await fetch('comparativo.json?v=3',{credentials:'omit',signal:AbortSignal.timeout(8000)});
     if (!response.ok) throw new Error();
     const study = await response.json();
     lab = study.browsers.map(b => ({title:b.title,data:validate(b)}));
@@ -198,8 +322,10 @@ $('file').onchange = async event => {
   if (imported.length >= 4) return announce('Limite de quatro importações. Remova os relatórios anteriores para continuar.');
   try {
     if (file.size > 16384) throw new Error();
-    const data = validate(JSON.parse(await file.text()));
-    imported.push({title:'Importado '+(imported.length+1),data});
+    const parsed = JSON.parse(await file.text());
+    const data = validate(parsed);
+    const rounds = parsed.version >= 2 ? parsed.rounds : 1;
+    imported.push({title:'Importado '+(imported.length+1)+' · '+rounds+'×',data});
     matrix();
     announce('Relatório adicionado apenas nesta aba.');
   } catch { announce('Escolha um relatório JSON compatível, exportado pelo Prisma.'); }
@@ -217,12 +343,16 @@ function view() {
   if (id === 'comparar') loadTable();
   announce('');
 }
-for (const link of document.querySelectorAll('.views a,.vpn-card')) {
+for (const link of document.querySelectorAll('.views a,.vpn-card,#compareNow')) {
   link.onclick = event => {
     if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
     event.preventDefault();
     if (link.hash !== location.hash) history.pushState(null,'',link.hash);
     view();
+    if (link.id === 'compareNow') {
+      document.querySelector('.views a[href="#comparar"]').focus();
+      document.querySelector('.views').scrollIntoView();
+    }
     if (link.classList.contains('vpn-card')) document.querySelector('.views a[href="#vpn"]').focus();
   };
 }
@@ -293,3 +423,7 @@ $('read2').onclick = () => read('last');
 $('clear').onclick = reset;
 $('reveal').onclick = () => { show = !show; display(); };
 window.addEventListener('pagehide', () => {reset();controller?.abort();});
+document.addEventListener('visibilitychange', () => { if (document.hidden) controller?.abort(); });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !$('guide').open) controller?.abort();
+});

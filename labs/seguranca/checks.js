@@ -1,6 +1,9 @@
 // Os testes ativos usam somente recursos estáticos desta pasta.
 const fixtures = new URL('./fixtures/', import.meta.url);
 const sample = new URL('sample.js', fixtures).href;
+const picture = new URL('pixel.svg', fixtures).href;
+const sheet = new URL('control.css', fixtures).href;
+const workerFile = new URL('worker.js', fixtures).href;
 // SHA-384 dos bytes exatos de sample.js (sem quebra de linha final).
 const integrity = 'sha384-omFriXa9NQ6OcEXCvnqzv1JZ6++2K8dqcpi5Y144SMvubyttzL7zkoyDnDOSV7JL';
 const timeout = 5000;
@@ -11,6 +14,9 @@ const info = detail => ({ status: 'info', detail });
 const skip = detail => ({ status: 'skip', detail });
 
 export const checks = [
+  { id: 'worker-src', group: 'Isolamento', title: 'Processamento em segundo plano', description: 'Um worker de teste envia uma única confirmação e termina. O quadro restrito deve impedir sua criação.' },
+  { id: 'style-src', group: 'Conteúdo', title: 'Alteração de estilos', description: 'Confere se uma folha de estilos local só consegue definir uma propriedade no quadro permitido.' },
+  { id: 'img-src', group: 'Conexão', title: 'Imagem de rastreamento simulada', description: 'Uma imagem local de 3 × 2 pixels, sem identificador, testa o bloqueio de imagens. Nenhum rastreador participa.' },
   { id: 'origin', group: 'Isolamento', title: 'Origem do quadro', description: 'Compara o acesso ao documento comum e ao mesmo documento em sandbox.' },
   { id: 'scripts', group: 'Isolamento', title: 'Scripts em sandbox', description: 'Confere se um quadro sem permissão para scripts exibe a alternativa sem JavaScript.' },
   { id: 'session', group: 'Isolamento', title: 'Dados da sessão', description: 'Grava e remove um marcador temporário no controle e verifica se a origem isolada recusa o armazenamento.' },
@@ -33,7 +39,7 @@ function loadFrame(signal, { file = 'control', sandbox, denyLocation = false, re
     frame.referrerPolicy = referrer;
     if (sandbox) frame.setAttribute('sandbox', sandbox);
     if (denyLocation) frame.allow = "geolocation 'none'";
-    frame.src = new URL(file + '.html', fixtures).href;
+    frame.src = new URL(file + '.html?v=3', fixtures).href;
 
     signal.addEventListener('abort', () => frame.remove(), { once: true });
     if (sandbox === 'allow-scripts') {
@@ -141,7 +147,43 @@ async function readSample(doc, signal) {
   }
 }
 
-async function checkCsp({ control, restricted, signal }, directive, attempt, success) {
+function tryWorker(doc, signal) {
+  return new Promise(resolve => {
+    let worker;
+    try {
+      worker = new doc.defaultView.Worker(workerFile);
+    } catch (err) {
+      resolve(err.name === 'SecurityError' ? 'error' : 'unknown');
+      return;
+    }
+    const finish = outcome => { worker.terminate(); resolve(outcome); };
+    worker.onmessage = e => finish(e.data === 'prisma-worker' ? 'ran' : 'unknown');
+    worker.onerror = () => finish('error');
+    signal.addEventListener('abort', () => finish('unknown'), {once:true});
+  });
+}
+
+function loadResource(doc, signal, image) {
+  return new Promise(resolve => {
+    const node = doc.createElement(image ? 'img' : 'link');
+    node.addEventListener('error', () => resolve('error'), {once:true, signal});
+    node.addEventListener('load', () => {
+      const loaded = image ? node.naturalWidth === 3 && node.naturalHeight === 2 :
+        doc.defaultView.getComputedStyle(doc.documentElement).getPropertyValue('--prisma-control').trim() === 'loaded';
+      resolve(loaded ? 'ran' : 'unknown');
+    }, {once:true, signal});
+    if (image) {
+      node.src = picture;
+      doc.body.append(node);
+    } else {
+      node.rel = 'stylesheet';
+      node.href = sheet;
+      doc.head.append(node);
+    }
+  });
+}
+
+async function checkCsp({ control, restricted, signal }, directive, attempt, success, resource = sample) {
   const [{ doc: allowed }, { doc: denied }] = await Promise.all([control, restricted]);
   if (await attempt(allowed, signal) !== 'ran') return skip('A tentativa permitida falhou. O bloqueio não pôde ser avaliado.');
   // Um erro de rede isolado não prova que a CSP entrou em ação.
@@ -149,8 +191,8 @@ async function checkCsp({ control, restricted, signal }, directive, attempt, suc
     denied.addEventListener('securitypolicyviolation', event => {
       if (!event.isTrusted || event.disposition !== 'enforce') return;
       const name = event.effectiveDirective;
-      if (name !== directive && !(directive === 'script-src' && name === 'script-src-elem')) return;
-      if (directive !== 'base-uri' && event.blockedURI !== sample) return;
+      if (name !== directive && name !== directive + '-elem') return;
+      if (directive !== 'base-uri' && event.blockedURI !== resource) return;
       resolve(pass(success));
     }, { signal });
   });
@@ -168,6 +210,12 @@ function connectionContext() {
 }
 
 const tests = {
+  'worker-src': ctx => checkCsp(ctx, 'worker-src', tryWorker,
+    'O worker respondeu no controle. O navegador confirmou o bloqueio por worker-src no outro quadro.', workerFile),
+  'style-src': ctx => checkCsp(ctx, 'style-src', (doc, signal) => loadResource(doc, signal, false),
+    'A folha de estilos só alterou o controle. O navegador registrou a recusa por style-src.', sheet),
+  'img-src': ctx => checkCsp(ctx, 'img-src', (doc, signal) => loadResource(doc, signal, true),
+    'Só o controle carregou a imagem. O navegador confirmou a recusa por img-src.', picture),
   async origin({ control, opaque }) {
     const [regular, isolated] = await Promise.all([control, opaque]);
     if (!regular.doc) return skip('O documento de controle não está acessível.');

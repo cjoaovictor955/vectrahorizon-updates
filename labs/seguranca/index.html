@@ -10,8 +10,8 @@
   <title>Prisma · Segurança do navegador | Vectra Labs</title>
   <meta name="description" content="Confira as proteções do seu navegador, compare resultados e verifique se o endereço público muda com uma VPN.">
   <link rel="icon" href="marca.svg">
-  <link rel="stylesheet" href="prisma.css">
-  <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="prisma.css?v=3">
+  <script type="module" src="app.js?v=3"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -32,7 +32,7 @@
   </svg>
   <a href="#principal" class="skip">Ir ao teste</a>
   <header><nav class="wrap">
-    <a class="brand" href="./"><img alt="" width="33" height="33" src="marca.svg">Vectra <span>Labs</span></a>
+    <a class="brand" href="../../#labs"><img alt="" width="33" height="33" src="marca.svg">Vectra <span>Labs</span></a>
     <a class="current" href="./" aria-current="page"><svg><use href="#shield"/></svg>Segurança</a>
     <a href="../desempenho/"><svg><use href="#pulse"/></svg>Desempenho<svg class="tiny"><use href="#out"/></svg></a>
     <button id="helpBtn"><svg><use href="#help"/></svg>Como funciona</button>
@@ -41,10 +41,11 @@
     <section class="hero">
       <div class="hero-copy">
         <div class="eyebrow"><svg><use href="#shield"/></svg> Prisma <span></span> Teste de segurança</div>
-        <h1>Seu navegador é seguro?</h1>
-        <p id="intro">Confira como seu navegador isola páginas, bloqueia conteúdo indevido e protege sua privacidade.</p>
+        <h1>O que seu navegador deixa passar?</h1>
+        <p id="intro">Veja quais arquivos de teste executam, o que fica oculto e quais permissões este site já tem.</p>
         <div class="buttons"><button class="primary" id="start" disabled><svg><use href="#scan"/></svg><span>Iniciar teste</span></button>
-        <small><svg><use href="#lock"/></svg>Verificações locais</small></div>
+        <button class="training" id="practice"><svg><use href="#shield"/></svg>Simular alertas</button></div>
+        <label class="intense"><input type="checkbox" id="intense"> Modo intensivo <span>5 rodadas locais</span></label>
       </div>
     </section>
     <noscript>Ative o JavaScript para executar as verificações.</noscript>
@@ -55,6 +56,12 @@
     </nav>
     <div class="notice" role="status" id="notice">Preparando os testes… Se a mensagem persistir, recarregue a página.</div>
     <section id="testes">
+      <section class="card panel" id="observations" hidden>
+        <div class="row"><h2>Seu navegador na prática</h2><a class="link" href="#comparar" id="compareNow">Comparar resultados →</a></div>
+        <div id="tiles"></div>
+        <p id="advice"></p>
+        <details><summary>Ver as 14 observações</summary><div id="breakdown"></div></details>
+      </section>
       <div class="grid">
         <div class="card suite">
           <div class="row"><h2>Testes de segurança</h2><button id="expand" class="link">Expandir tudo</button></div>
@@ -76,6 +83,13 @@
               </dl>
             </div>
             <button id="save" disabled class="border"><svg><use href="#down"/></svg>Baixar relatório JSON</button>
+            <p class="fine">Inclui estados de permissões e filtros. Sem IP, histórico ou identificação do dispositivo.</p>
+          </section>
+          <section id="signals" hidden class="card summary">
+            <h2>Bloqueios do navegador</h2>
+            <strong id="signalTotal"></strong>
+            <p>Eventos de política de conteúdo (CSP) confirmados nos quadros de teste. O navegador pode registrá-los apenas no console.</p>
+            <dl id="signalList"></dl>
           </section>
           <a class="vpn-card card" href="#vpn"><svg><use href="#globe"/></svg><b>Verificar minha VPN</b><svg><use href="#arrow"/></svg></a>
         </aside>
@@ -85,8 +99,12 @@
       <div class="row"><h2>Comparativo de navegadores</h2><button class="link" id="import">Importar relatório</button></div>
       <input id="file" type="file" accept=".json,application/json" hidden>
       <p id="method"></p>
+      <div class="focusbar"><label><input id="different" type="checkbox"> Só diferenças</label><span id="diffCount" role="status"></span></div>
       <div class="scroll" tabindex="0" role="region" aria-label="Resultados por navegador"><table id="matrix"></table></div>
-      <p class="sub">Cada coluna mostra o comportamento observado naquela execução. Um controle confirmado indica que a regra testada funcionou. Recursos informativos ficam fora da contagem. As mesmas regras podem funcionar em navegadores com proteções diferentes contra phishing e malware.</p>
+      <p id="noDiff" hidden>Nenhuma diferença entre os itens medidos em comum. Desmarque o filtro para ver todas as linhas.</p>
+      <p class="sub">Os quatro arquivos têm o mesmo conteúdo de um arquivo neutro e só sinalizam que executaram. “Não carregou” pode indicar filtro ou erro de rede. Os espaços são elementos vazios com classes de publicidade. “Visível” significa que manteriam espaço na página. Os testes usam o próprio domínio e não medem anúncios reais de terceiros.</p>
+      <p class="sub">“Sob consulta” indica que a página não ganhou acesso antecipado. “Variou” marca respostas diferentes entre rodadas. “Sem medição” não conta como diferença. Compare os controles de segurança separadamente das preferências. Nenhuma dessas medidas determina proteção geral contra golpes.</p>
+      <a href="comparativo.json" download class="link">Baixar dados do laboratório ↓</a>
       <button id="remove" hidden class="link">Remover relatórios importados</button>
     </section>
     <section id="vpn" class="card panel" hidden>
@@ -102,8 +120,23 @@
     </section>
     <footer>Prisma · Vectra Labs <a href="../desempenho/">Testar desempenho <svg class="tiny"><use href="#out"/></svg></a></footer>
   </main>
-  <dialog aria-labelledby="how"><form method="dialog"><button aria-label="Fechar">×</button></form>
+  <dialog id="drill" aria-labelledby="drillLabel" aria-describedby="drillExplain">
+    <header><strong id="drillLabel">PRISMA · SIMULAÇÃO</strong><form method="dialog"><button aria-label="Sair da simulação">×</button></form></header>
+    <div class="scenario">
+      <p id="drillExplain">Treino local. Todos os avisos e endereços abaixo são fictícios. Nenhuma escolha executa a ação descrita.</p>
+      <div class="incident">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 7q4-7 8 0l17 30q3 6-4 6H7q-7 0-4-6Z"/><path stroke-width="4" d="M24 17v10m0 7v.2"/></svg>
+        <div><small id="counter"></small><h2 id="threat" tabindex="-1"></h2></div>
+        <code id="clue" dir="ltr"></code><p id="story"></p>
+      </div>
+      <div id="decide"><h3>Qual seria sua decisão?</h3><div id="answers"></div></div>
+      <div id="feedback" hidden><h3 id="grade" tabindex="-1"></h3><p id="why"></p><button id="next" class="action">Próximo cenário</button></div>
+    </div>
+  </dialog>
+  <dialog id="guide" aria-labelledby="how"><form method="dialog"><button aria-label="Fechar">×</button></form>
     <h2 id="how">Como funciona</h2>
+    <p>Cada rodada tem 15 verificações de segurança e 14 observações de filtros, permissões e privacidade. O modo intensivo repete tudo cinco vezes. Um alerta permanece no resultado. Sem alerta, uma falha de medição torna o controle inconclusivo. Você pode cancelar com Esc ou trocando de aba.</p>
+    <p>O treino de alertas é uma simulação educativa separada. Os bloqueios reais são verificados pelo teste local. O site não aciona avisos do Windows nem tenta disparar o antivírus.</p>
     <p>O Prisma abre documentos de teste do próprio site em quadros temporários. Eles verificam se o navegador aplica restrições de scripts, origem, integridade e rede. Alguns erros de bloqueio no console são esperados.</p>
     <p>O círculo mostra o progresso da execução. Abra cada grupo para ler a evidência. “Atenção” indica um comportamento que merece revisão. “Inconclusivo” significa que faltou evidência. Nenhum resultado certifica a segurança do navegador.</p>
     <p>O site não solicita acesso à câmera ou ao microfone. As verificações usam arquivos do próprio site e não enviam o relatório. O servidor do GitHub Pages recebe os acessos à página. Só a ferramenta de VPN consulta outra empresa, após o clique.</p>
