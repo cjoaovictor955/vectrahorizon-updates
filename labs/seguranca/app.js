@@ -337,12 +337,22 @@ async function loadTable() {
   requested = true;
   $('method').textContent = 'Carregando o comparativo…';
   try {
-    const response = await fetch('comparativo.json?v=4',{credentials:'omit',signal:AbortSignal.timeout(8000)});
+    const response = await fetch('comparativo.json?v=172',{credentials:'omit',signal:AbortSignal.timeout(8000)});
     if (!response.ok) throw new Error();
     const study = await response.json();
-    lab = study.browsers.map(b => ({title:b.title,data:validate(b),times:b.version===4?b.times:null}));
+    const columns = rows => rows.map(b => ({title:b.title,data:validate(b),times:b.version===4?b.times:null}));
+    const normal = columns(study.browsers);
+    const alternate = columns(study.controlsByOrigin.withException);
+    const changeOrigin = () => {
+      const enabled = $('exception').checked;
+      lab = enabled ? alternate : normal;
+      $('sourceHost').textContent = 'Laboratório · ' + (enabled ? '127.0.0.1' : '127.0.0.2');
+      matrix();
+    };
+    $('exception').onchange = changeOrigin;
+    $('originChoice').hidden = false;
     $('method').textContent = study.method;
-    matrix();
+    changeOrigin();
   } catch {
     requested = false;
     $('method').textContent = 'Não foi possível carregar a tabela do laboratório. Você ainda pode comparar relatórios locais.';

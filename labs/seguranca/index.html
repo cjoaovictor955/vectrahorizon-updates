@@ -11,7 +11,7 @@
   <meta name="description" content="Confira as proteções do seu navegador, compare resultados e verifique se o endereço público muda com uma VPN.">
   <link rel="icon" href="marca.svg">
   <link rel="stylesheet" href="prisma.css?v=4">
-  <script type="module" src="app.js?v=4"></script>
+  <script type="module" src="app.js?v=5"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -103,6 +103,10 @@
       <div class="row"><h2>Comparativo de navegadores</h2><button class="link" id="import">Importar relatório</button></div>
       <input id="file" type="file" accept=".json,application/json" hidden>
       <p id="method"></p>
+      <div class="focusbar" id="originChoice" hidden>
+        <label><input type="checkbox" id="exception"> Usar origem com exceção visual da EasyList</label>
+        <span id="sourceHost" role="status"></span>
+      </div>
       <details class="durations" open><summary>Velocidade por etapa · mediana</summary>
         <p>Tempo até cada resposta em milissegundos. As etapas rodam em paralelo e a observação visual espera 600 ms. Compare a mesma linha entre navegadores. Conteúdo bloqueado pode terminar antes. Os tempos refletem este teste, sem medir a velocidade geral da navegação.</p>
         <div class="scroll" tabindex="0" role="region" aria-label="Velocidade dos navegadores"><table id="times"></table></div>
@@ -112,7 +116,7 @@
       <p id="noDiff" hidden>Nenhuma diferença entre os itens medidos em comum. Desmarque o filtro para ver todas as linhas.</p>
       <p class="sub">Os quatro arquivos têm o mesmo conteúdo de um arquivo neutro e só sinalizam que executaram. “Não carregou” pode indicar filtro ou erro de rede. Os espaços são elementos vazios com classes de publicidade. “Visível” significa que manteriam espaço na página. Os testes usam o próprio domínio e não medem anúncios reais de terceiros.</p>
       <p class="sub">“Sob consulta” indica que a página não ganhou acesso antecipado. “Variou” marca respostas diferentes entre rodadas. “Sem medição” não conta como diferença. Compare os controles de segurança separadamente das preferências. Nenhuma dessas medidas determina proteção geral contra golpes.</p>
-      <a href="comparativo.json" download class="link">Baixar dados do laboratório ↓</a>
+      <a href="comparativo.json?v=172" download class="link">Baixar dados das duas origens ↓</a>
       <button id="remove" hidden class="link">Remover relatórios importados</button>
     </section>
     <section id="vpn" class="card panel" hidden>
