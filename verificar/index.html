@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Conferir instalador · VectraHorizon</title>
+<link rel="icon" href="../assets/vectra.ico">
+<link rel="stylesheet" href="verificar.css">
+<script src="verificar.js" defer></script>
+</head>
+<body>
+<header><a href="../"><img src="../assets/vectra.ico" width="34" height="34" alt="">VectraHorizon</a><a href="https://github.com/cjoaovictor955/vectrahorizon">Código no GitHub ↗</a></header>
+<main>
+<p class="tag">Windows x64 &nbsp; / &nbsp; Versão 1.7.2</p>
+<h1>Confira o instalador</h1>
+<p>Escolha o MSI que você baixou. A comparação acontece aqui no seu dispositivo. O arquivo não é enviado nem executado.</p>
+<section aria-label="Verificação do arquivo">
+<label for="msi">Selecionar instalador <span>.msi</span></label>
+<input type="file" id="msi" accept=".msi" aria-describedby="nota">
+<p id="nota">Usamos o manifesto assinado do canal oficial. O resultado vale apenas para a versão indicada acima.</p>
+<div role="status" aria-live="polite" aria-atomic="true"><strong id="status">Aguardando arquivo</strong><p id="message"></p></div>
+<p class="hash">SHA-256 esperado</p>
+<code>E61E997C3EDE8DF9F086DAC43E8AA97FB5FAAB1BC8D3878E7127D466A13EDEEA</code>
+<div id="actual" hidden><p class="hash">SHA-256 calculado</p><code id="digest"></code></div>
+</section>
+<noscript>Ative o JavaScript ou use o verificador em PowerShell indicado abaixo.</noscript>
+<h2>O que o resultado confirma?</h2>
+<p>Se o arquivo corresponder, seus bytes coincidem com o pacote indicado pelo manifesto assinado com a chave do projeto. Esta página verifica a assinatura do manifesto, o tamanho e o SHA-256 do MSI. Ela não analisa o comportamento do programa.</p>
+<p>O certificado do instalador é autoassinado. Mantenha o SmartScreen ativo. Se desconfiar da origem do site, use uma cópia já conhecida da chave pública e do verificador independente.</p>
+<nav><a href="https://github.com/cjoaovictor955/vectrahorizon/blob/main/SECURITY.md">Conferir pelo PowerShell ↗</a><a href="https://github.com/cjoaovictor955/vectrahorizon-updates/tree/main/verificar">Inspecionar esta página ↗</a><a href="../#instalar">Voltar ao download</a></nav>
+</main>
+</body>
+</html>

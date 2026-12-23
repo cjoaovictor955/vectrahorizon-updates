@@ -1,22 +1,26 @@
 # VectraHorizon
 
-**Versão 1.7.2 · Windows 11 x64** &nbsp; [Página de download](https://cjoaovictor955.github.io/vectrahorizon-updates/) · [Notas da versão](#novidades) · [Licença MIT](LICENSE)
+[**↓ Baixar para Windows x64 · 1.7.2 · 3,50 MB**](https://github.com/cjoaovictor955/vectrahorizon-updates/releases/download/v1.7.2/VectraHorizon-1.7.2-x64.msi) · [Verificar o MSI](https://cjoaovictor955.github.io/vectrahorizon-updates/verificar/) · [Código-fonte](https://github.com/cjoaovictor955/vectrahorizon)
 
-O VectraHorizon é um navegador para organizar pesquisas e retomar trabalhos. Você pode guardar as fontes de uma aula em um projeto, comparar duas páginas lado a lado e deixar os demais links em espera até precisar deles.
+O VectraHorizon é um navegador minimalista para Windows. A interface é nativa e as abas em espera só carregam quando você precisa delas. O projeto usa Rust, C++ e WebView2 para exibir sites completos.
+
+[Site oficial](https://cjoaovictor955.github.io/vectrahorizon-updates/) · [Novidades](#novidades) · [Versões anteriores](versoes/) · [Licença MIT](LICENSE)
 
 ## Instalação
 
-[**Baixar o VectraHorizon 1.7.2 para Windows x64**](https://cjoaovictor955.github.io/vectrahorizon-updates/VectraHorizon-1.7.2-x64.msi)
-
-[Versões anteriores](versoes/) · [Notas de lançamento](https://github.com/cjoaovictor955/vectrahorizon-updates/releases) · [Histórico de testes](https://cjoaovictor955.github.io/vectrahorizon-updates/testes.html)
-
-O instalador tem 3,50 MB. A versão 1.7.2 também chega pelo canal automático para instalações compatíveis.
+A versão 1.7.2 está disponível no GitHub e no canal de atualização do navegador. A instalação é feita na sua conta do Windows.
 
 1. Salve seu trabalho e feche todas as janelas do VectraHorizon, inclusive os sites abertos como aplicativos.
 2. Abra `VectraHorizon-1.7.2-x64.msi` e siga as instruções. Se você já usa uma versão anterior instalada pelo MSI, o mesmo pacote atualiza a instalação da sua conta.
 3. Abra **VectraHorizon** pelo menu **Iniciar**. A nova aba mostra a versão em uso.
 
-> O instalador usa um certificado autoassinado. O Windows pode exibir um aviso ou bloquear a instalação. Em um computador da escola, peça à equipe de TI que valide o pacote antes de instalar.
+> O certificado é autoassinado. O Windows pode avisar que o fornecedor é desconhecido. Mantenha o SmartScreen ativo. Se houver divergência ou dúvida sobre a origem, não execute o arquivo.
+
+## Como conferir o download
+
+[Verifique o instalador no navegador](https://cjoaovictor955.github.io/vectrahorizon-updates/verificar/). A página confere a assinatura do manifesto e compara o tamanho e o SHA-256 do arquivo no seu dispositivo. O MSI fica no seu computador.
+
+Para uma segunda verificação, use o [script para Windows](https://github.com/cjoaovictor955/vectrahorizon/blob/main/tools/conferir_release.ps1). Ele também confere o certificado do MSI. Veja [os testes, as conexões externas e os limites das verificações](https://github.com/cjoaovictor955/vectrahorizon/blob/main/SECURITY.md).
 
 <details>
 <summary>Conferir a integridade do instalador</summary>
@@ -43,13 +47,13 @@ O SHA-256 da versão 1.7.2 é `E61E997C3EDE8DF9F086DAC43E8AA97FB5FAAB1BC8D3878E7
 
 [Compare sete navegadores](https://cjoaovictor955.github.io/vectrahorizon-updates/#comparativo) com uma e dez abas em sites leves, vitrines da Apple Brasil e artigos da Wikipédia. A rodada usou a 1.6.2. A tabela distingue a Leitura Rust dos sites completos e inclui os três modos do VectraFlux. Consulte os [dados da rodada](dados/resultados.json) e o [histórico de testes](https://cjoaovictor955.github.io/vectrahorizon-updates/testes.html).
 
-## Experimente com duas fontes de pesquisa
+## Organizar e retomar abas
 
 | Para fazer isso | Use este recurso |
 | --- | --- |
 | Comparar dois textos | Abra os sites em duas abas comuns. Clique com o botão direito na segunda aba e escolha **Dividir tela**. |
-| Guardar as fontes | Em **… → Trabalho → Novo projeto**, escolha a janela ou o grupo de abas e dê um nome ao projeto. O navegador guarda os links. Alterações em formulários ficam de fora. |
-| Retomar a pesquisa | No painel **Trabalho**, escolha o projeto e clique em **Abrir em espera**. Cada página que faltava na janela só carrega quando você seleciona a aba. |
+| Salvar um grupo de abas | Em **… → Trabalho → Novo projeto**, escolha a janela ou o grupo de abas e dê um nome ao projeto. O navegador guarda os links. Alterações em formulários ficam de fora. |
+| Reabrir um projeto | No painel **Trabalho**, escolha o projeto e clique em **Abrir em espera**. Cada página que faltava na janela só carrega quando você seleciona a aba. |
 | Ler um artigo | Em páginas compatíveis, clique no livro ao lado do endereço para abrir o texto. Clique novamente para voltar ao site completo. |
 
 ## Modo Jogo
@@ -72,10 +76,11 @@ Os sites completos usam o Microsoft Edge WebView2, que pode enviar dados de diag
 
 ## Sobre este repositório
 
-Este é o canal de distribuição do VectraHorizon. Ele reúne os instaladores e o arquivo assinado [`latest.vhu`](https://cjoaovictor955.github.io/vectrahorizon-updates/latest.vhu), que o navegador usa para identificar a versão disponível. O código-fonte fica fora deste repositório.
+Este é o canal de distribuição do VectraHorizon. Ele reúne os instaladores e o arquivo assinado [`latest.vhu`](https://cjoaovictor955.github.io/vectrahorizon-updates/latest.vhu), que o navegador usa para identificar a versão disponível. O [repositório do navegador](https://github.com/cjoaovictor955/vectrahorizon) contém o código em Rust e C++, o instalador, os testes e as instruções para compilar.
 
 | Pasta | Conteúdo |
 |---|---|
+| [verificar/](verificar/) | Verificador local do instalador |
 | [versoes/](versoes/) | Instaladores anteriores com tamanho e SHA-256 |
 | [labs/](labs/) | [Prisma](labs/seguranca/) e [Pulso](labs/desempenho/) |
 | [dados/](dados/) | Séries de testes em JSON e medições em ZIP |
@@ -85,4 +90,4 @@ O instalador atual e o manifesto assinado ficam na raiz para manter o endereço 
 
 ## Licença
 
-O trabalho original do VectraHorizon está disponível sob a [licença MIT](LICENSE). As dependências e os componentes de terceiros mantêm [suas próprias licenças](THIRD-PARTY-NOTICES.txt). O site usa [Manrope sob a SIL OFL](assets/manrope-LICENSE.txt).
+O [código original do navegador](https://github.com/cjoaovictor955/vectrahorizon) e os arquivos originais deste repositório usam a [licença MIT](LICENSE). Você pode copiar, modificar e redistribuir o software, inclusive comercialmente, mantendo o aviso de direitos autorais e o texto da permissão nas cópias ou partes substanciais. As dependências e os componentes de terceiros mantêm [suas próprias licenças](THIRD-PARTY-NOTICES.txt). O site usa [Manrope sob a SIL OFL](assets/manrope-LICENSE.txt).
