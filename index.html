@@ -9,8 +9,8 @@
 <title>VectraHorizon — Navegador para Windows</title>
 <link rel="icon" href="assets/vectra.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/horizon.css?v=labs4">
-<script src="assets/horizon.js?v=labs4" defer></script>
+<link rel="stylesheet" href="assets/horizon.css?v=labs172">
+<script src="assets/horizon.js?v=labs172" defer></script>
 </head>
 <body id="topo">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -30,49 +30,50 @@
 <header class="wrap">
 <a class="brand" href="#topo"><img alt="" src="assets/vectra.ico" width="40" height="40">Vectra<span>Horizon</span></a>
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-<nav id="nav" aria-label="Principal"><a href="#labs">Vectra Labs</a><a href="#recursos">Recursos</a><a href="#tecnologia">Tecnologia</a><a href="#comparativo">Desempenho</a><a href="#duvidas">Dúvidas</a></nav>
+<nav id="nav" aria-label="Principal"><a href="#labs">Vectra Labs</a><a href="#recursos">Recursos</a><a href="#tecnologia">Tecnologia</a><a href="#comparativo">Consumo por aba</a><a href="#duvidas">Dúvidas</a></nav>
 <a class="topcta" href="#instalar"><svg><use href="#baixar"/></svg> Baixar</a>
 </header>
 <div class="hero wrap" id="conteudo">
 <a class="edition" href="#instalar"><i></i> VectraHorizon 1.7.2 <span>·</span> Versão compacta <svg><use href="#next"/></svg></a>
 <h1>Mais abas. <em>Menos peso.</em></h1>
 <p>Um navegador para Windows que dá prioridade à aba que você usa e poupa memória nas que ficam em espera.</p>
-<div class="buttons"><a class="cta" download href="VectraHorizon-1.7.2-x64.msi"><svg><use href="#win"/></svg>Baixar para Windows</a><a class="secondary" href="#comparativo"><svg><use href="#chart"/></svg>Ver comparativo</a></div>
+<div class="buttons"><a class="cta" download href="VectraHorizon-1.7.2-x64.msi"><svg><use href="#win"/></svg>Baixar para Windows</a><a class="secondary" href="#labs"><svg><use href="#chart"/></svg>Comparar navegadores</a></div>
 <a class="spec" href="#instalar">Gratuito <b>·</b> Windows 11 x64 <b>·</b> MSI de <span id="file-size" data-bytes="3502080">3,50 MB</span></a>
 </div>
 <a class="scroll" href="#labs" aria-label="Explorar o Vectra Labs"><svg><path d="m6 9 6 6 6-6"/></svg></a>
 </div>
 <main>
 <section id="labs" class="wrap section">
-<p class="eyebrow">Vectra Labs &nbsp; / &nbsp; 22 dez 2026</p>
-<h2>Teste o navegador <em>que você usa.</em></h2>
-<p class="lead">Compare o que cada navegador permite e veja como a sua máquina reage a uma página pesada. Os testes funcionam aqui mesmo, sem instalar o VectraHorizon.</p>
+<p class="eyebrow">Vectra Labs &nbsp; / &nbsp; Segurança e desempenho</p>
+<h2>Cinco navegadores, <em>dois testes.</em></h2>
+<p class="lead">Veja como os filtros reagiram e quanto de memória ficou em uso depois de uma página pesada. Você também pode rodar os dois testes no seu navegador.</p>
+<div class="lab-meta"><p>23 dez 2026 · VectraHorizon 1.7.2 · Windows 11</p>
+<label hidden>Memória <select class="unit"><option>MB</option><option>MiB</option><option>GB</option><option>GiB</option></select></label></div>
 <div class="labs-grid">
 <article class="prism">
 <div class="lab-title"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 3 35 9v10q0 11-15 18Q5 30 5 19V9Z"/><path d="M12 19l6 6 10-11"/></svg><h3>Prisma</h3></div>
-<p>Quais arquivos executam? Quanto demora cada verificação? Compare 14 observações e 15 controles de segurança com os tempos por rodada.</p>
+<p>Os cinco confirmaram os mesmos 12 controles. As diferenças apareceram nos filtros e nas preferências de privacidade.</p>
 <div class="lab-preview">
 <strong id="prisma-title">Espaços simulados ocultos</strong>
 <div id="prisma-demo" aria-live="polite">Consulte a comparação completa no Prisma.</div>
 <div id="prisma-select" hidden><button aria-pressed="true">Espaços</button><button aria-pressed="false">Arquivos</button><button aria-pressed="false">Tempo</button></div>
 </div>
-<p class="note">Na origem local sem exceção de filtros, o VectraHorizon ocultou os quatro espaços simulados. A origem com exceção preservou os quatro. Os exemplos não medem a eficácia geral contra anúncios ou golpes.</p>
+<p class="note">Três rodadas por origem. O Vectra ocultou 4 de 4 espaços sem a exceção da EasyList e 0 de 4 com ela. Alterne a origem no comparativo do Prisma.</p>
 <div class="lab-actions"><a href="labs/seguranca/">Testar segurança ↗</a><a href="labs/seguranca/#comparar">Ver diferenças</a></div>
 </article>
 <article class="pulse">
 <div class="lab-title"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M2 21h8l5-15 9 28 5-17 3 4h6"/></svg><h3>Pulso</h3></div>
-<p>Como a fluidez volta depois de um pico de carga? Experimente o perfil Ondas e acompanhe cada fase.</p>
+<p>A mesma página criou dois picos de carga em 10 segundos. Compare a RAM privada antes, durante e depois do teste.</p>
 <div class="lab-preview">
-<strong>Fluidez por fase · FPS</strong>
-<div id="wave-demo" aria-live="polite"></div>
-<div id="wave-select" hidden><button aria-pressed="true">Rodada 1</button><button aria-pressed="false">Rodada 2</button></div>
-<noscript>Na primeira rodada a animação passou de 23,7 FPS no segundo pico para 141,3 FPS na recuperação.</noscript>
+<strong id="wave-title">RAM privada após a carga</strong>
+<div id="wave-demo" aria-live="polite">Veja os resultados por navegador no histórico.</div>
+<div id="wave-select" hidden><button aria-pressed="false">Início</button><button aria-pressed="false">Pico</button><button aria-pressed="true">Após 21–24 s</button></div>
 </div>
-<p class="note">Série inicial da 1.7.1 · 10 s por rodada. A animação fica mais leve na recuperação. Veja também a nova medição de RAM até 24 s depois da carga.</p>
-<div class="lab-actions"><a href="labs/desempenho/">Testar desempenho ↗</a><a href="testes.html#ondas">Ver RAM e CPU</a></div>
+<p class="note">Mediana de duas rodadas por navegador, com a janela visível e sem foco. O pico é a maior amostra da rodada. A escala é a mesma nas três etapas.</p>
+<div class="lab-actions"><a href="labs/desempenho/">Testar desempenho ↗</a><a href="testes.html#pulso-172">Ver RAM, CPU e FPS</a></div>
 </article>
 </div>
-<a class="textlink" href="testes.html">Consultar histórico e método dos testes <svg><use href="#next"/></svg></a>
+<a class="textlink" href="testes.html">Consultar rodadas, versões e método <svg><use href="#next"/></svg></a>
 </section>
 <section class="wrap section" id="recursos">
 <p class="eyebrow">Por dentro do navegador</p>
@@ -108,8 +109,8 @@
 <details><summary>Modo Jogo, memória de vídeo e áudio</summary><p><strong>Jogar nesta aba</strong> mantém o jogo ativo e acelera a suspensão das outras páginas elegíveis. O contador mede callbacks de animação da página. O menu de som permite ouvir só uma aba, silenciá-la ou ajustar o volume.</p><p><strong>Jogar fora do navegador</strong> minimiza a janela. Em Economia, o VectraFlux pede uma meta menor de memória nos primeiros segundos e a restaura antes de solicitar a suspensão.</p><p>A opção experimental <strong>Economizar memória de vídeo</strong> usa BufferQueue no WebView2 159.0.4402.x. Vale também fora do jogo no perfil comum. Para desfazer, desmarque e reinicie o navegador e os aplicativos de site.</p></details>
 </div></section></div>
 <section class="wrap section" id="comparativo">
-<p class="eyebrow">Comparativo de abas &nbsp; / &nbsp; VectraHorizon 1.6.2 · 21 dez 2026</p>
-<h2>Quanto cada navegador <em>consome?</em></h2>
+<p class="eyebrow">Histórico de abas &nbsp; / &nbsp; VectraHorizon 1.6.2 · 21 dez 2026</p>
+<h2>Quanto consomem <em>1 e 10 abas?</em></h2>
 <p class="lead">Sete navegadores, seis cenários e uma rodada por combinação no mesmo PC, com a janela sem foco. As colunas mostram o uso com uma e dez abas. Selecione uma medição para comparar os navegadores e os três modos do VectraHorizon.</p>
 <p class="note">A janela ficou em segundo plano. As medições de RAM representam a memória privada de todos os processos incluídos no teste de cada navegador.</p>
 <div id="controles" hidden>

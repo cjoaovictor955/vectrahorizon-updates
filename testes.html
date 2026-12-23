@@ -5,13 +5,51 @@
 <title>Histórico de testes · VectraHorizon</title><link rel="icon" href="assets/vectra.ico"><link rel="stylesheet" href="assets/horizon.css"></head>
 <body class="archive"><header class="wrap"><a href="./" class="brand"><img src="assets/vectra.ico" width="36" height="36" alt="">Vectra<span>Horizon</span></a><a href="./#comparativo">Voltar</a></header>
 <main class="wrap"><p class="eyebrow">Laboratório</p><h1>Histórico de <em>testes.</em></h1>
-<div class="links"><a href="#prisma">Segurança</a><a href="#ondas">Carga e recuperação</a><a href="#abas">Consumo por aba</a><a href="./#labs">Executar testes ↗</a></div>
+<div class="links"><a href="#prisma">Segurança</a><a href="#pulso-172">Carga e recuperação</a><a href="#abas">Consumo por aba</a><a href="./#labs">Executar testes ↗</a></div>
+<p class="eyebrow">23 dez 2026 · Windows 11 · VectraHorizon 1.7.2</p>
+<h3 id="prisma">Prisma · cinco navegadores em duas origens</h3>
+<p>Em 30 rodadas, os cinco navegadores confirmaram 12 controles e registraram três itens informativos. A tabela mostra quantos espaços foram ocultados, quantos scripts executaram e o tempo mediano das 15 verificações, em três rodadas por origem.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Prisma · filtros e tempo dos controles"><table><caption>Prisma · filtros e tempo dos controles</caption><thead><tr><th scope="col">Navegador</th><th scope="col">Ocultos sem exceção</th><th scope="col">Ocultos com exceção</th><th scope="col">Scripts nas duas origens</th><th scope="col">Sem exceção (ms)</th><th scope="col">Com exceção (ms)</th></tr></thead><tbody>
+<tr><th scope="row">VectraHorizon 1.7.2</th><td>4/4</td><td>0/4</td><td>2/4</td><td>47,3</td><td>120,0</td></tr>
+<tr><th scope="row">Brave 1.101.68</th><td>0/4</td><td>0/4</td><td>4/4</td><td>58,8</td><td>48,5</td></tr>
+<tr><th scope="row">Chrome 159.0.8154.113</th><td>0/4</td><td>0/4</td><td>4/4</td><td>50,4</td><td>62,0</td></tr>
+<tr><th scope="row">Edge 159.0.4402.78</th><td>0/4</td><td>0/4</td><td>4/4</td><td>57,5</td><td>45,4</td></tr>
+<tr><th scope="row">Opera 142.0.6098.32</th><td>0/4</td><td>0/4</td><td>4/4</td><td>65,7</td><td>247,3</td></tr>
+</tbody></table></div>
+<p>Em 127.0.0.1, uma exceção da EasyList impede a ocultação genérica no VectraHorizon. Em 127.0.0.2, essa exceção não se aplica. Os perfis novos usaram os padrões de cada navegador. As amostras locais não representam anúncios reais de terceiros. Os tempos dos controles excluem a espera visual de 600 ms.</p>
+<div class="links"><a href="labs/seguranca/#comparar">Comparar por origem ↗</a><a href="labs/seguranca/comparativo.json?v=172" download>Prisma · dados JSON ↓</a></div>
+<h3 id="pulso-172">Pulso · quanto de RAM ficou em uso?</h3>
+<p>Dois picos de carga em 10 segundos, seguidos por 24 segundos de observação. Os buffers do teste subiram para 384 e 512 MiB. A tabela mede a RAM privada residente da árvore de processos em MB. Cada valor resume duas rodadas pela mediana.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="RAM em MB, CPU durante a carga e fluidez no segundo pico"><table><caption>RAM em MB, CPU durante a carga e fluidez no segundo pico</caption><thead><tr><th scope="col">Navegador</th><th scope="col">Início</th><th scope="col">Pico</th><th scope="col">0–3 s</th><th scope="col">9–12 s</th><th scope="col">21–24 s</th><th scope="col">CPU (%)</th><th scope="col">FPS</th><th scope="col">p95 (ms)</th></tr></thead><tbody>
+<tr><th scope="row">VectraHorizon</th><td>119,55</td><td>759,25</td><td>136,94</td><td>136,76</td><td>137,49</td><td>27,43</td><td>23,3</td><td>48,8</td></tr>
+<tr><th scope="row">Brave</th><td>134,27</td><td>831,85</td><td>266,53</td><td>264,14</td><td>206,28</td><td>25,46</td><td>21,9</td><td>52,2</td></tr>
+<tr><th scope="row">Chrome</th><td>226,80</td><td>882,01</td><td>311,83</td><td>296,50</td><td>189,92</td><td>27,33</td><td>21,1</td><td>55,6</td></tr>
+<tr><th scope="row">Edge</th><td>247,99</td><td>901,32</td><td>336,69</td><td>284,49</td><td>181,11</td><td>27,40</td><td>22,5</td><td>48,8</td></tr>
+<tr><th scope="row">Opera</th><td>382,32</td><td>1089,21</td><td>509,86</td><td>509,34</td><td>374,89</td><td>28,43</td><td>16,1</td><td>69,5</td></tr>
+</tbody></table></div>
+<p>O pico é a maior amostra de RAM durante a carga de cada rodada. Início e recuperação usam medianas por intervalo. A CPU é normalizada pelos processadores lógicos. O p95 mede o tempo abaixo do qual ficaram 95% dos intervalos entre quadros. Valores menores indicam intervalos mais curtos.</p>
+<details><summary>Ver as dez rodadas e o método</summary>
+<p>Ryzen 5 5600, 16 GB DDR4 e Radeon RX 7600. Cada rodada usou um perfil temporário no segundo monitor, em janela de 1200 × 820 sem foco. Testamos VectraHorizon, Brave, Chrome, Edge e Opera e depois invertemos a ordem. O Vectra usou a compilação de teste em Economia. O tamanho interno das páginas pode variar com as barras do navegador. A amostragem a cada 300 ms pode perder picos breves.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Resultados individuais · mesmas unidades"><table><caption>Resultados individuais · mesmas unidades</caption><thead><tr><th scope="col">Navegador</th><th scope="col">Início</th><th scope="col">Pico</th><th scope="col">0–3 s</th><th scope="col">9–12 s</th><th scope="col">21–24 s</th><th scope="col">CPU (%)</th><th scope="col">FPS</th><th scope="col">p95 (ms)</th></tr></thead><tbody>
+<tr><th scope="row">VectraHorizon · 1</th><td>116,86</td><td>754,93</td><td>134,08</td><td>133,88</td><td>134,72</td><td>27,78</td><td>22,7</td><td>48,8</td></tr>
+<tr><th scope="row">VectraHorizon · 2</th><td>122,24</td><td>763,56</td><td>139,79</td><td>139,63</td><td>140,25</td><td>27,07</td><td>23,8</td><td>48,7</td></tr>
+<tr><th scope="row">Brave · 1</th><td>138,51</td><td>833,64</td><td>267,63</td><td>265,10</td><td>210,82</td><td>24,10</td><td>21,0</td><td>55,7</td></tr>
+<tr><th scope="row">Brave · 2</th><td>130,02</td><td>830,06</td><td>265,42</td><td>263,17</td><td>201,73</td><td>26,82</td><td>22,8</td><td>48,7</td></tr>
+<tr><th scope="row">Chrome · 1</th><td>227,06</td><td>882,63</td><td>309,34</td><td>294,86</td><td>187,64</td><td>28,20</td><td>22,0</td><td>55,6</td></tr>
+<tr><th scope="row">Chrome · 2</th><td>226,53</td><td>881,38</td><td>314,32</td><td>298,13</td><td>192,20</td><td>26,46</td><td>20,2</td><td>55,6</td></tr>
+<tr><th scope="row">Edge · 1</th><td>253,98</td><td>903,63</td><td>339,82</td><td>282,38</td><td>181,01</td><td>27,32</td><td>22,5</td><td>48,8</td></tr>
+<tr><th scope="row">Edge · 2</th><td>241,99</td><td>899,01</td><td>333,56</td><td>286,59</td><td>181,20</td><td>27,47</td><td>22,4</td><td>48,8</td></tr>
+<tr><th scope="row">Opera · 1</th><td>401,89</td><td>1098,64</td><td>518,51</td><td>517,47</td><td>381,99</td><td>28,10</td><td>16,0</td><td>69,5</td></tr>
+<tr><th scope="row">Opera · 2</th><td>362,75</td><td>1079,78</td><td>501,20</td><td>501,21</td><td>367,79</td><td>28,77</td><td>16,1</td><td>69,5</td></tr>
+</tbody></table></div>
+<p>Dois ensaios por navegador não estabelecem uma classificação geral. A carga diminui na recuperação. Os FPS são da animação do Pulso, não de um jogo.</p></details>
+<div class="links"><a href="labs/desempenho/">Executar Pulso ↗</a><a href="dados/pulso-1.7.2.json" download>Pulso · dados JSON ↓</a></div>
 <p class="eyebrow">22 dez 2026 · Windows 11</p>
-<h3 id="prisma">Prisma · filtros e permissões</h3>
+<h3 id="prisma-171">Prisma · filtros e permissões</h3>
 <p>Em três rodadas por navegador, os quatro confirmaram 12 controles e informaram três itens de contexto. O VectraHorizon 1.7.1 levou 57,3 ms para concluir essas 15 verificações e 611,3 ms para a rodada completa, em mediana. O tempo total inclui uma espera de 600 ms para observar os filtros visuais. As etapas correm em paralelo.</p>
 <p>Sem a exceção local da EasyList, o VectraHorizon passou de três para quatro espaços simulados ocultos. Nos outros três navegadores, os quatro ficaram visíveis. Repetimos o ensaio do VectraHorizon com a exceção ativa e, nas duas compilações, todos permaneceram visíveis. Dois arquivos de amostra não carregaram no VectraHorizon. Os demais navegadores executaram os quatro.</p>
 <p>Os perfis temporários acessaram o mesmo servidor local no segundo monitor. O arquivo neutro e as quatro amostras continham o mesmo sinal inofensivo. O nome do arquivo variou. Filtros, domínio e extensões podem mudar o resultado. A série não mede a proteção contra malware nem o bloqueio de anúncios de terceiros.</p>
-<div class="links"><a href="labs/seguranca/#comparar">Ver os quatro navegadores ↗</a><a href="labs/seguranca/comparativo.json" download>Dados do Prisma ↓</a></div>
+<div class="links"><a href="dados/prisma-1.7.1.json" download>Prisma 1.7.1 · dados JSON ↓</a></div>
 <h3 id="ondas">Pulso · carga e recuperação</h3>
 <p>Na versão 1.7.1, comparamos duas compilações de teste antes e depois da mudança no VectraFlux. Entre 9 e 12 segundos após a carga, a média das medianas de RAM caiu de <strong>196,27 para 136,70 MB</strong>. Entre 21 e 24 segundos, a diferença era de 3,28 MB. A vantagem observada foi recuperar memória mais cedo.</p>
 <div class="overflow" tabindex="0" role="region" aria-label="Recuperação de memória por intervalo"><table>
