@@ -29,7 +29,7 @@ const modes = { economia:'Economia', adaptativo:'Adaptativo', desempenho:'Desemp
 const sizes = {MB:1e6, MiB:2**20, GB:1e9, GiB:2**30};
 const units = document.querySelectorAll('.unit');
 let unit = 'MB';
-let study, races;
+let study, races, redrawWaves;
 const formatters = new Map();
 function fmt(number,digits=2) {
   if (!formatters.has(digits)) formatters.set(digits,new Intl.NumberFormat('pt-BR',{
@@ -220,6 +220,7 @@ function setUnit(next) {
   byId('file-size').textContent=fmt(Number(byId('file-size').dataset.bytes) / sizes[unit],precision())+' '+unit;
   if(study) render(study);
   if(races) renderGames(races);
+  redrawWaves?.();
 }
 for(const input of units){
   input.parentElement.hidden=false;
@@ -268,69 +269,63 @@ compare().catch(()=>{
   byId('estado').textContent = 'Não foi possível abrir a tabela. Recarregue a página ou use o arquivo JSON abaixo.';
 });
 const menu = byId('menu');
-async function showPrisma(){
-  const response=await fetch('labs/seguranca/comparativo.json?v=4',{credentials:'omit'});
-  if (!response.ok) throw new Error('Medições indisponíveis');
-  const {browsers}=await response.json();
-  const selector=byId('prisma-select');
-  const buttons=[...selector.querySelectorAll('button')];
-  const metrics=[
-    ['Espaços simulados ocultos', b=>['banner','slot','unit','sponsored'].filter(id=>b.profile[id]==='hidden').length],
-    ['Arquivos de teste executados', b=>['adscript','auction','generic','stats'].filter(id=>b.profile[id]==='loaded').length],
-    ['15 verificações · mediana em ms', b=>b.times.map(t=>t.controls).sort((a,c)=>a-c)[Math.floor(b.rounds/2)]]
-  ];
-  function show(index){
-    const [title,read]=metrics[index];
-    const values=browsers.map(read);
-    const max=index===2 ? Math.max(1,...values) : 4;
-    byId('prisma-title').textContent=title;
-    byId('prisma-demo').replaceChildren(...browsers.map((b,i)=>{
-      const item=element('div');
-      item.className='lab-bar';
-      const name=b.title.split(' ')[0];
-      const meter=document.createElement('meter');
-      meter.max=max;
-      meter.value=values[i];
-      meter.setAttribute('aria-label',name+' · '+title);
-      item.append(element('span',name),meter,element('b',values[i].toLocaleString('pt-BR')+(index===2?' ms':' de 4')));
+function labChart(id, rows, metrics, initial = 0) {
+  const selector = byId(id+'-select');
+  const buttons = [...selector.querySelectorAll('button')];
+  const chart = byId(id+'-demo');
+  let active = initial;
+  function draw() {
+    const {title, read, format, scale} = metrics[active];
+    const values = rows.map(read);
+    if (!values.length || !values.every(n => Number.isFinite(n) && n >= 0)) throw Error('Medição incompleta');
+    const max = scale ?? Math.max(1, ...values);
+    byId(id+'-title').textContent = title();
+    chart.replaceChildren(...rows.map(({title:version}, i) => {
+      const name = version.split(' ')[0];
+      const item = element('div','',{className:'lab-bar',title:version});
+      const meter = document.createElement('meter');
+      meter.max = max;
+      meter.value = values[i];
+      meter.setAttribute('aria-hidden','true');
+      item.append(element('span',name),meter,element('b',format(values[i])));
       return item;
     }));
-    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===active)));
   }
-  buttons.forEach((button,i)=>button.addEventListener('click',()=>show(i)));
-  show(0);
+  draw();
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>{active=i;draw();}));
   selector.hidden=false;
+  return draw;
+}
+async function showPrisma(){
+  const response=await fetch('labs/seguranca/comparativo.json?v=172',{credentials:'omit'});
+  if (!response.ok) throw Error('Medições indisponíveis');
+  const {browsers}=await response.json();
+  const count=(title,keys,state)=>({
+    title:()=>title,read:b=>keys.filter(id=>b.profile[id]===state).length,
+    format:n=>n+' de 4',scale:4
+  });
+  labChart('prisma',browsers,[
+    count('Espaços simulados ocultos',['banner','slot','unit','sponsored'],'hidden'),
+    count('Arquivos de teste executados',['adscript','auction','generic','stats'],'loaded'),
+    {title:()=>'Tempo mediano das 15 verificações',read:b=>median(b.times,t=>t.controls),format:n=>fmt(n,1)+' ms'}
+  ]);
 }
 showPrisma().catch(()=>{byId('prisma-demo').textContent='Abra o Prisma para consultar os dados.';});
 async function showWaves(){
-  const response = await fetch('dados/ondas.json',{credentials:'omit'});
-  if (!response.ok) throw new Error('Medições indisponíveis');
-  const {stages,runs} = await response.json();
-  const selector = byId('wave-select');
-  const chart = byId('wave-demo');
-  const buttons = [...selector.querySelectorAll('button')];
-  const number = new Intl.NumberFormat('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
-  function show(index){
-    const samples = runs[index].wavesMiBFpsP95;
-    chart.replaceChildren(...samples.map(([,fps],i)=>{
-      const item = document.createElement('div');
-      const label = document.createElement('span');
-      label.textContent = stages[i];
-      const meter = document.createElement('meter');
-      meter.max = 150;
-      meter.value = fps;
-      meter.setAttribute('aria-label',stages[i]+' em FPS');
-      const value = document.createElement('b');
-      value.textContent = number.format(fps);
-      item.className = 'lab-bar';
-      item.append(label,meter,value);
-      return item;
-    }));
-    buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
-  }
-  buttons.forEach((btn,i)=>btn.addEventListener('click',()=>show(i)));
-  show(0);
-  selector.hidden = false;
+  const response=await fetch('dados/pulso-1.7.2.json',{credentials:'omit'});
+  if(!response.ok) throw Error('Medições indisponíveis');
+  const {browsers}=await response.json();
+  const stages = [['Início','before','medianMB'],['Pico','running','peakMB'],['Após 21–24 s','after24','medianMB']];
+  const rows = browsers.map(({title,runs})=>({
+    // Cada rodada registra centésimos de MB. Calcule a mediana antes de converter a unidade.
+    title, values:stages.map(([,phase,key])=>median(runs,r=>Math.round(r.phases[phase][key]*100))/100)
+  }));
+  const scale = Math.max(...rows.flatMap(row=>row.values));
+  redrawWaves=labChart('wave',rows,stages.map(([label],i)=>({
+    title:()=>label+' · RAM privada ('+unit+')',
+    read:row=>row.values[i],format:mb=>fmt(mb*(sizes.MB/sizes[unit]),precision()),scale
+  })),2);
 }
 showWaves().catch(()=>{
   byId('wave-demo').textContent = 'Gráfico indisponível. Consulte a tabela no histórico.';

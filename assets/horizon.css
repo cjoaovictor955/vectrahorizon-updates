@@ -53,7 +53,11 @@ em{font-style:normal;color:#bcceff;background:linear-gradient(110deg,#94e5ff,#9b
 .section{padding-block:clamp(68px,7vw,116px)}
 #recursos{padding-top:64px}
 #labs{padding-block:56px;border-bottom:1px solid var(--line)}
-.labs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
+.lab-meta,.lab-meta label{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lab-meta{justify-content:space-between;margin-top:24px;color:var(--soft);font-size:.9rem}
+.lab-meta p,.lab-meta select{margin:0}
+.lab-meta select{padding:5px 12px;min-height:40px}
+.labs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:16px}
 .labs-grid article{display:flex;flex-direction:column;gap:16px;min-width:0;--tone:#c0abff;border-radius:24px;border:1px solid #363760;padding:clamp(20px,2.5vw,36px);background:radial-gradient(ellipse at 95% 0%,#302756,transparent 60%),#10162b}
 .labs-grid .pulse{--tone:#71e1d6;background:radial-gradient(ellipse at 95% 0%,#103947,transparent 60%),#0c1829;border-color:#244655}
 .lab-title,.lab-actions{display:flex;gap:16px;align-items:center}
@@ -71,13 +75,15 @@ em{font-style:normal;color:#bcceff;background:linear-gradient(110deg,#94e5ff,#9b
 .lab-actions a{color:var(--tone);padding-block:10px}
 .lab-actions a:first-child{background:var(--tone);padding:11px 17px;color:#0b1230;text-decoration:none;border-radius:12px}
 .lab-actions a:hover{filter:brightness(1.14)}
-#wave-select,#prisma-select{margin-top:14px}
+#wave-select,#prisma-select{margin-top:14px;display:flex;gap:3px;flex-wrap:wrap}
+.lab-preview button:hover{color:white;background:#25324a}
+.lab-preview button:focus-visible{outline-offset:0}
 .lab-preview button{border-radius:8px;font-size:.8rem;padding:8px 10px;color:var(--soft)}
-.lab-preview button[aria-pressed=true]{background:#244453;color:#affff6}
+.lab-preview button[aria-pressed=true]{background:var(--tone);color:var(--bg);font-weight:750}
 .prism button[aria-pressed=true]{background:#39336c;color:#ede6ff}
-#prisma-demo .lab-bar{grid-template-columns:7.7em 1fr 5.3em}
+.lab-preview .lab-bar{grid-template-columns:7.7em minmax(0,1fr) 5.5em;min-height:32px}
 @media(max-width:940px){.labs-grid{grid-template-columns:1fr}.lab-preview{flex:auto}}
-@media(max-width:540px){.lab-preview{padding:14px}.lab-bar{grid-template-columns:7.8em 1fr 3.2em;font-size:.76rem;gap:5px}.lab-actions{gap:8px 16px}.labs-grid article{border-radius:18px;padding:16px}.lab-actions a:first-child{text-align:center;width:100%}}
+@media(max-width:540px){.lab-preview{padding:12px}.lab-preview button{font-size:.75rem;padding:9px 6px}.lab-bar{grid-template-columns:7.8em 1fr 3.2em;font-size:.76rem;gap:5px}.lab-actions{gap:8px 16px}.labs-grid article{border-radius:18px;padding:16px}.lab-actions a:first-child{text-align:center;width:100%}}
 .eyebrow,small{display:block;font-weight:760;font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;color:#97c4ff}
 h2{font-size:clamp(2.25rem,4vw,3.85rem);font-weight:730;line-height:1.15;margin:12px 0 25px}
 h3{font-size:clamp(1.55rem,2.35vw,2.15rem);margin:16px 0;line-height:1.22}
