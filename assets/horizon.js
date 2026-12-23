@@ -10,7 +10,7 @@ choices.forEach(button => button.addEventListener('click', () => {
   const key = button.dataset.screen;
   choices.forEach(entry => entry.setAttribute('aria-pressed', String(button === entry)));
   img.classList.toggle('panel', key !== 'inicio');
-  img.src = key + '.png';
+  img.src = 'assets/' + key + '.png';
   img.alt = gallery[key][0];
   byId('legenda').textContent = gallery[key][1];
 }));
@@ -227,7 +227,7 @@ for(const input of units){
 }
 setUnit('MB');
 async function games(){
-  const response=await fetch('corridas.json');
+  const response=await fetch('dados/corridas.json');
   if(!response.ok) throw Error('Sem corridas');
   const data=await response.json();
   renderGames(data);
@@ -237,7 +237,7 @@ games().catch(()=>{
   byId('corridas').textContent='Tabela indisponível. Consulte as corridas no JSON ou o relatório original abaixo.';
 });
 async function compare(){
-  const response = await fetch('resultados.json');
+  const response = await fetch('dados/resultados.json');
   if (!response.ok) throw Error('Dados indisponíveis');
   const data = await response.json();
   if (!data.resultados?.length) throw Error('Sem medições');
@@ -303,7 +303,7 @@ async function showPrisma(){
 }
 showPrisma().catch(()=>{byId('prisma-demo').textContent='Abra o Prisma para consultar os dados.';});
 async function showWaves(){
-  const response = await fetch('ondas.json',{credentials:'omit'});
+  const response = await fetch('dados/ondas.json',{credentials:'omit'});
   if (!response.ok) throw new Error('Medições indisponíveis');
   const {stages,runs} = await response.json();
   const selector = byId('wave-select');

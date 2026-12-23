@@ -8,6 +8,8 @@ O VectraHorizon é um navegador para organizar pesquisas e retomar trabalhos. Vo
 
 [**Baixar o VectraHorizon 1.7.2 para Windows x64**](https://cjoaovictor955.github.io/vectrahorizon-updates/VectraHorizon-1.7.2-x64.msi)
 
+[Versões anteriores](versoes/) · [Notas de lançamento](https://github.com/cjoaovictor955/vectrahorizon-updates/releases) · [Histórico de testes](https://cjoaovictor955.github.io/vectrahorizon-updates/testes.html)
+
 O instalador tem 3,50 MB. A versão 1.7.2 também chega pelo canal automático para instalações compatíveis.
 
 1. Salve seu trabalho e feche todas as janelas do VectraHorizon, inclusive os sites abertos como aplicativos.
@@ -39,7 +41,7 @@ O SHA-256 da versão 1.7.2 é `E61E997C3EDE8DF9F086DAC43E8AA97FB5FAAB1BC8D3878E7
 
 ## Desempenho e tecnologia
 
-[Compare sete navegadores](https://cjoaovictor955.github.io/vectrahorizon-updates/#comparativo) com uma e dez abas em sites leves, vitrines da Apple Brasil e artigos da Wikipédia. A rodada usou a 1.6.2. A tabela distingue a Leitura Rust dos sites completos e inclui os três modos do VectraFlux. Consulte os [dados da rodada](resultados.json) e o [histórico de testes](https://cjoaovictor955.github.io/vectrahorizon-updates/testes.html).
+[Compare sete navegadores](https://cjoaovictor955.github.io/vectrahorizon-updates/#comparativo) com uma e dez abas em sites leves, vitrines da Apple Brasil e artigos da Wikipédia. A rodada usou a 1.6.2. A tabela distingue a Leitura Rust dos sites completos e inclui os três modos do VectraFlux. Consulte os [dados da rodada](dados/resultados.json) e o [histórico de testes](https://cjoaovictor955.github.io/vectrahorizon-updates/testes.html).
 
 ## Experimente com duas fontes de pesquisa
 
@@ -72,6 +74,15 @@ Os sites completos usam o Microsoft Edge WebView2, que pode enviar dados de diag
 
 Este é o canal de distribuição do VectraHorizon. Ele reúne os instaladores e o arquivo assinado [`latest.vhu`](https://cjoaovictor955.github.io/vectrahorizon-updates/latest.vhu), que o navegador usa para identificar a versão disponível. O código-fonte fica fora deste repositório.
 
+| Pasta | Conteúdo |
+|---|---|
+| [versoes/](versoes/) | Instaladores anteriores com tamanho e SHA-256 |
+| [labs/](labs/) | [Prisma](labs/seguranca/) e [Pulso](labs/desempenho/) |
+| [dados/](dados/) | Séries de testes em JSON e medições em ZIP |
+| [assets/](assets/) | Imagens, fontes, estilos e scripts do portal |
+
+O instalador atual e o manifesto assinado ficam na raiz para manter o endereço usado pelo atualizador.
+
 ## Licença
 
-O trabalho original do VectraHorizon está disponível sob a [licença MIT](LICENSE). As dependências e os componentes de terceiros mantêm [suas próprias licenças](THIRD-PARTY-NOTICES.txt). O site usa [Manrope sob a SIL OFL](manrope-LICENSE.txt).
+O trabalho original do VectraHorizon está disponível sob a [licença MIT](LICENSE). As dependências e os componentes de terceiros mantêm [suas próprias licenças](THIRD-PARTY-NOTICES.txt). O site usa [Manrope sob a SIL OFL](assets/manrope-LICENSE.txt).

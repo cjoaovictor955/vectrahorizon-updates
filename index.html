@@ -7,10 +7,10 @@
 <meta name="description" content="Conheça o VectraHorizon para Windows. Organize projetos, leia em Rust e compare o consumo de memória em seis cenários reais.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>VectraHorizon — Navegador para Windows</title>
-<link rel="icon" href="vectra.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
-<link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="horizon.css?v=labs4">
-<script src="horizon.js?v=labs4" defer></script>
+<link rel="icon" href="assets/vectra.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/horizon.css?v=labs4">
+<script src="assets/horizon.js?v=labs4" defer></script>
 </head>
 <body id="topo">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -26,9 +26,9 @@
 </svg>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="sky">
-<img fetchpriority="high" class="vista" src="horizonte.webp" alt="" width="1942" height="809">
+<img fetchpriority="high" class="vista" src="assets/horizonte.webp" alt="" width="1942" height="809">
 <header class="wrap">
-<a class="brand" href="#topo"><img alt="" src="vectra.ico" width="40" height="40">Vectra<span>Horizon</span></a>
+<a class="brand" href="#topo"><img alt="" src="assets/vectra.ico" width="40" height="40">Vectra<span>Horizon</span></a>
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <nav id="nav" aria-label="Principal"><a href="#labs">Vectra Labs</a><a href="#recursos">Recursos</a><a href="#tecnologia">Tecnologia</a><a href="#comparativo">Desempenho</a><a href="#duvidas">Dúvidas</a></nav>
 <a class="topcta" href="#instalar"><svg><use href="#baixar"/></svg> Baixar</a>
@@ -84,7 +84,7 @@
 <button aria-pressed="false" data-screen="cores"><svg><use href="#palette"/></svg>Personalização<span>Experimente temas, atalhos, fundos e tamanhos de aba. Veja a prévia antes de aplicar.</span></button>
 <a class="textlink" href="#jogos"><svg><use href="#game"/></svg>Veja os testes do Modo Jogo <svg><use href="#next"/></svg></a>
 </div>
-<figure><button id="ampliar" aria-label="Ampliar imagem do navegador"><img id="tela" src="inicio.png" alt="Nova aba com busca, atalhos e a paisagem do lago" width="1100" height="650" loading="lazy"></button><figcaption id="legenda" aria-live="polite">Nova aba · Prévia da 1.6.0</figcaption></figure>
+<figure><button id="ampliar" aria-label="Ampliar imagem do navegador"><img id="tela" src="assets/inicio.png" alt="Nova aba com busca, atalhos e a paisagem do lago" width="1100" height="650" loading="lazy"></button><figcaption id="legenda" aria-live="polite">Nova aba · Prévia da 1.6.0</figcaption></figure>
 </div>
 <dialog aria-label="Prévia do navegador"><form method="dialog"><button>Fechar ×</button></form><img alt=""></dialog>
 </section>
@@ -128,7 +128,7 @@
 <details><summary>Quais sites foram abertos?</summary><p>Com uma aba, usamos o primeiro endereço de cada lista. O grupo de exemplos começa em example.com e o da Wikipédia, em Portugal. Para o terceiro grupo, escolhemos dez páginas com fotos e vídeos do mesmo domínio, apple.com. Elas podem compartilhar recursos. Não representam dez sites independentes nem os sites mais pesados da internet. Nesta rodada, dez artigos completos da Wikipédia usaram mais RAM que as dez páginas da Apple em todos os navegadores.</p><div id="urls"></div></details>
 <details><summary>Como medimos e o que pode afetar o resultado?</summary><p id="metodo"></p><p>O Chromium usado foi uma compilação de desenvolvimento. O teste não soma memória compartilhada nem VRAM à RAM privada. O processador, a memória total, a placa de vídeo e o sistema foram consultados na máquina. A configuração dos canais da RAM e o tipo de SSD foram informados pelo proprietário. O Vectra foi medido na compilação de teste 1.6.2 anterior à revisão visual. Extensões, rede, anúncios, vídeo e uso em primeiro plano podem mudar os resultados. Essas medições não avaliam velocidade de carregamento.</p><div id="versoes"></div><div id="falhas"></div></details>
 </div>
-<div class="links"><a href="resultados.json" download>Dados originais em JSON (MiB) <svg><use href="#baixar"/></svg></a><a href="testes.html">Histórico nas unidades originais <svg><use href="#next"/></svg></a></div>
+<div class="links"><a href="dados/resultados.json" download>Dados originais em JSON (MiB) <svg><use href="#baixar"/></svg></a><a href="testes.html">Histórico nas unidades originais <svg><use href="#next"/></svg></a></div>
 <article id="jogos">
 <p class="eyebrow">SuperTuxKart 1.5 &nbsp; / &nbsp; 10 abas</p>
 <div class="race-title"><h3>O Modo Jogo aumentou o FPS?</h3><label class="units" hidden>Unidade de memória<select class="unit"><option>MB</option><option>MiB</option><option>GB</option><option>GiB</option></select></label></div>
@@ -151,7 +151,7 @@
 <details><summary>Como medimos o desempenho?</summary><p>O SuperTuxKart 1.5 rodou no segundo monitor, sem foco, na pista Black Forest, com oito karts, OpenGL, 1280 × 720, sem som e sem sincronização vertical. Usamos a mesma sequência inicial e cerca de 16 segundos por corrida. Alternamos a ordem entre os pares. O navegador de teste começou com seis documentos estáticos e quatro páginas com rascunhos.</p>
 <p>O FPS conta ciclos internos do jogo por segundo e pode superar a frequência do monitor. O p95 indica o tempo máximo em que 95% desses ciclos terminaram. Quanto menor, melhor. A RAM privada e a CPU são do navegador e seus processos. A VRAM é do processo gráfico do navegador. Os valores resumem as corridas pela mediana.</p></details>
 </div>
-<div class="links"><a href="corridas.json" download>Corridas em JSON (MiB) <svg><use href="#baixar"/></svg></a><a href="testes.html#v1_6_2">Relatório original <svg><use href="#next"/></svg></a></div>
+<div class="links"><a href="dados/corridas.json" download>Corridas em JSON (MiB) <svg><use href="#baixar"/></svg></a><a href="testes.html#v1_6_2">Relatório original <svg><use href="#next"/></svg></a></div>
 </article>
 </section>
 <div class="tint"><section class="wrap section faq" id="duvidas">
@@ -176,5 +176,5 @@
 <details><summary>Como verificar o instalador?</summary><p>Confira a origem e compare o SHA-256 da versão 1.7.2. Se houver divergência ou você não reconhecer o editor, não execute. Em máquinas gerenciadas, consulte o responsável de TI.</p><code>E61E997C3EDE8DF9F086DAC43E8AA97FB5FAAB1BC8D3878E7127D466A13EDEEA</code></details>
 </div></section>
 </main>
-<footer class="wrap"><a class="brand" href="#topo"><img src="vectra.ico" alt="" width="34" height="34">Vectra<span>Horizon</span></a><div class="links"><a href="https://github.com/cjoaovictor955/vectrahorizon-updates">GitHub ↗</a><a href="https://github.com/cjoaovictor955/vectrahorizon-updates/blob/main/LICENSE">Licença MIT</a><a href="THIRD-PARTY-NOTICES.txt">Terceiros</a><a href="manrope-LICENSE.txt">Manrope</a></div></footer>
+<footer class="wrap"><a class="brand" href="#topo"><img src="assets/vectra.ico" alt="" width="34" height="34">Vectra<span>Horizon</span></a><div class="links"><a href="https://github.com/cjoaovictor955/vectrahorizon-updates">GitHub ↗</a><a href="https://github.com/cjoaovictor955/vectrahorizon-updates/tree/main/versoes">Versões anteriores</a><a href="https://github.com/cjoaovictor955/vectrahorizon-updates/blob/main/LICENSE">Licença MIT</a><a href="THIRD-PARTY-NOTICES.txt">Terceiros</a><a href="assets/manrope-LICENSE.txt">Manrope</a></div></footer>
 </body></html>
