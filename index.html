@@ -9,8 +9,8 @@
 <title>VectraHorizon — Navegador para Windows</title>
 <link rel="icon" href="assets/vectra.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/horizon.css?v=labs172">
-<script src="assets/horizon.js?v=labs172" defer></script>
+<link rel="stylesheet" href="assets/horizon.css?v=memoria180">
+<script src="assets/horizon.js?v=memoria180" defer></script>
 </head>
 <body id="topo">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -75,6 +75,67 @@
 </div>
 <a class="textlink" href="testes.html">Consultar rodadas, versões e método <svg><use href="#next"/></svg></a>
 </section>
+<div class="tint"><section class="wrap section" id="memoria-180">
+<div>
+<p class="eyebrow">VectraHorizon 1.8.0 · Experimental</p>
+<h2>Quanta RAM fica em uso <em>até você voltar?</em></h2>
+<p class="lead">Comparamos duas compilações da 1.8.0, antes e depois dos ajustes no VectraFlux 3.0. A versão disponível para <a href="#instalar">download é a 1.7.2</a>.</p>
+<p class="note">Em cada rodada, três abas fizeram cálculos e uma quarta ficou visível, com a janela sem foco. A carga intensa faz oito vezes mais operações por lote que a leve. Todas as páginas são locais.</p>
+<p class="note">No modo Economia, o VectraFlux espera o WebView2 confirmar a suspensão das três primeiras abas. Só então antecipa o pedido de redução de memória da quarta, que continua acordada.</p>
+<p class="note">Para contar como retomada, cada aba precisava preservar o documento e o rascunho, obter resposta do mesmo worker e executar duas chamadas de animação. O tempo inclui a comunicação com o teste local.</p>
+<p class="note">A RAM é a memória privada residente de todos os processos. A parcela do WebView2 já faz parte do total. A CPU é uma fração da capacidade do computador.</p>
+<p class="note">No controle com visitas mais espaçadas, a suspensão antecipada não entrou em ação. Em dois pares, a CPU subiu de 0,49% para 1,30% e o retorno de 16,21 para 18,76 ms. Na primeira ativação dos filtros, o pico de RAM aumentou 4,3%. Os ganhos ficaram nas reaberturas com o cache pronto.</p>
+<p class="note" id="metodo-180">25/12/2026 · Medianas por compilação. Seis rodadas por carga aos 4 s e seis de filtros. A carga intensa teve quatro rodadas de RAM entre 12 e 16 s. Duas terminaram aos 16 s, duas aos 64 s. A RAM média considera toda a espera, ponderada pelo tempo entre amostras. A memória oscilou e terminou mais alta. As retomadas aos 16 e 64 s ficaram mais lentas.</p>
+<details>
+<summary>Memória comprometida pelo Windows</summary>
+<p class="note">É a memória privada que o sistema se compromete a fornecer ao navegador. Parte dela pode estar fora da RAM física. Por isso, é possível ver a RAM cair e o compromisso subir. Não some essas medidas.</p>
+<div class="overflow" tabindex="0" role="region" aria-label="Memória privada comprometida">
+<table aria-label="Memória comprometida de todos os processos do navegador">
+<thead><tr><th scope="col">Carga</th><th scope="col">Antes</th><th scope="col">Depois</th></tr></thead>
+<tbody>
+<tr><th scope="row">Leve · 4&nbsp;s</th><td data-amostra="antes.leve_comprometida_bytes" data-bytes="308931461">308,93 MB</td><td data-amostra="depois.leve_comprometida_bytes" data-bytes="313429852">313,43 MB</td></tr>
+<tr><th scope="row">Intensa · 4&nbsp;s</th><td data-amostra="antes.comprometida_bytes" data-bytes="312942264">312,94 MB</td><td data-amostra="depois.comprometida_bytes" data-bytes="309691679">309,69 MB</td></tr>
+<tr><th scope="row">Intensa · 12&#8288;–&#8288;16&nbsp;s</th><td data-amostra="antes.estavel_comprometida_bytes" data-bytes="272496640">272,50 MB</td><td data-amostra="depois.estavel_comprometida_bytes" data-bytes="271306752">271,31 MB</td></tr>
+<tr><th scope="row">Intensa · 60&#8288;–&#8288;64&nbsp;s</th><td data-amostra="antes.longo_comprometida_bytes" data-bytes="274518016">274,52 MB</td><td data-amostra="depois.longo_comprometida_bytes" data-bytes="270458880">270,46 MB</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+</div>
+<div>
+<div class="lab-meta">
+<p><strong>Antes e depois dos ajustes</strong></p>
+<label hidden>Memória <select class="unit"><option>MB</option><option>MiB</option><option>GB</option><option>GiB</option></select></label>
+</div>
+<div class="overflow" tabindex="0" role="region" aria-label="Resultados experimentais da 1.8.0">
+<table aria-label="Consumo e tempo de retorno por cenário">
+<thead><tr><th scope="col">Medição</th><th scope="col">Antes</th><th scope="col">Depois</th></tr></thead>
+<tbody>
+<tr><th scope="row">CPU leve · 4&nbsp;s</th><td data-amostra="antes.leve_cpu_pct">1,71%</td><td data-amostra="depois.leve_cpu_pct">1,23%</td></tr>
+<tr><th scope="row">RAM leve · 4&nbsp;s</th><td data-amostra="antes.leve_ram_bytes" data-bytes="153259869">153,26 MB</td><td data-amostra="depois.leve_ram_bytes" data-bytes="146585682">146,59 MB</td></tr>
+<tr><th scope="row">Retomada leve · 4&nbsp;s</th><td data-amostra="antes.leve_retorno_ms">19,89 ms</td><td data-amostra="depois.leve_retorno_ms">20,09 ms</td></tr>
+<tr><th scope="row">CPU intensa · 4&nbsp;s</th><td data-amostra="antes.cpu_pct">2,91%</td><td data-amostra="depois.cpu_pct">1,74%</td></tr>
+<tr><th scope="row">RAM intensa · 4&nbsp;s</th><td data-amostra="antes.ram_bytes" data-bytes="156929884">156,93 MB</td><td data-amostra="depois.ram_bytes" data-bytes="145794007">145,79 MB</td></tr>
+<tr><th scope="row">Retomada intensa · 4&nbsp;s</th><td data-amostra="antes.retorno_ms">46,53 ms</td><td data-amostra="depois.retorno_ms">35,45 ms</td></tr>
+<tr><th scope="row">RAM total · 12&#8288;–&#8288;16&nbsp;s</th><td data-amostra="antes.estavel_bytes" data-bytes="145080320">145,08 MB</td><td data-amostra="depois.estavel_bytes" data-bytes="143644672">143,64 MB</td></tr>
+<tr><th scope="row">Só WebView2 · 12&#8288;–&#8288;16&nbsp;s</th><td data-amostra="antes.webview_bytes" data-bytes="129863680">129,86 MB</td><td data-amostra="depois.webview_bytes" data-bytes="128444416">128,44 MB</td></tr>
+<tr><th scope="row">Retomada aos 16&nbsp;s</th><td data-amostra="antes.estavel_retorno_ms">40,87 ms</td><td data-amostra="depois.estavel_retorno_ms">45,52 ms</td></tr>
+<tr><th scope="row">Até metade da RAM</th><td data-amostra="antes.metade_ms">38,11 s</td><td data-amostra="depois.metade_ms">30,81 s</td></tr>
+<tr><th scope="row">RAM média · 0&#8288;–&#8288;64&nbsp;s</th><td data-amostra="antes.media_bytes" data-bytes="90641813">90,64 MB</td><td data-amostra="depois.media_bytes" data-bytes="81052438">81,05 MB</td></tr>
+<tr><th scope="row">Média WebView2 · 0&#8288;–&#8288;64&nbsp;s</th><td data-amostra="antes.media_webview_bytes" data-bytes="75337301">75,34 MB</td><td data-amostra="depois.media_webview_bytes" data-bytes="65808258">65,81 MB</td></tr>
+<tr><th scope="row">RAM total · 60&#8288;–&#8288;64&nbsp;s</th><td data-amostra="antes.longo_bytes" data-bytes="41699328">41,70 MB</td><td data-amostra="depois.longo_bytes" data-bytes="45142016">45,14 MB</td></tr>
+<tr><th scope="row">Só WebView2 · 60&#8288;–&#8288;64&nbsp;s</th><td data-amostra="antes.longo_webview_bytes" data-bytes="26603520">26,60 MB</td><td data-amostra="depois.longo_webview_bytes" data-bytes="30459904">30,46 MB</td></tr>
+<tr><th scope="row">Retomada aos 64&nbsp;s</th><td data-amostra="antes.longo_retorno_ms">43,23 ms</td><td data-amostra="depois.longo_retorno_ms">49,60 ms</td></tr>
+<tr><th scope="row">Pico dos filtros · 0,5&nbsp;s</th><td data-amostra="antes.cache_bytes" data-bytes="22359835">22,36 MB</td><td data-amostra="depois.cache_bytes" data-bytes="16277570">16,28 MB</td></tr>
+<tr><th scope="row">Pico dos filtros · 2&nbsp;s</th><td data-amostra="antes.expirado_pico_bytes" data-bytes="20744503">20,74 MB</td><td data-amostra="depois.expirado_pico_bytes" data-bytes="13308003">13,31 MB</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">O tempo até a metade começa na quarta aba e exige seis amostras consecutivas abaixo de 50% da mediana dos primeiros 4 s. Os picos dos filtros vêm de outro teste, sem WebView2, ao reabrir 24 listas após cada intervalo.</p>
+<p class="note">O arquivo inclui as rodadas da tentativa intermediária. Nela, a CPU subiu na carga leve e o retorno demorou mais aos 16 e 64 s. A tabela usa apenas a comparação final.</p>
+<div class="links"><a href="dados/memoria-180.json" download>Baixar dados do ensaio (JSON) <svg aria-hidden="true"><use href="#baixar"/></svg></a></div>
+</div>
+</section></div>
 <section class="wrap section" id="recursos">
 <p class="eyebrow">Por dentro do navegador</p>
 <h2>Do seu jeito, <em>aba por aba.</em></h2>

@@ -6,6 +6,7 @@ img{display:block;max-width:100%}
 svg{width:21px;height:21px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;fill:none;flex:none;vertical-align:middle}
 .defs{position:absolute;width:0;height:0}
 .skip{position:fixed;top:-10rem;left:12px;z-index:5;padding:12px;background:var(--bg)}
+.skip:not(:focus){clip-path:inset(50%)}
 .skip:focus{top:10px}
 .wrap{width:min(1160px,89%);margin:auto}
 button,select{cursor:pointer;color:inherit;background:none;font:inherit;border:0}
@@ -53,6 +54,16 @@ em{font-style:normal;color:#bcceff;background:linear-gradient(110deg,#94e5ff,#9b
 .section{padding-block:clamp(68px,7vw,116px)}
 #recursos{padding-top:64px}
 #labs{padding-block:56px;border-bottom:1px solid var(--line)}
+#memoria-180{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,5vw,76px)}
+#memoria-180>div{min-width:0}
+#memoria-180 .lab-meta{margin:0}
+#memoria-180 th{min-width:0;white-space:normal;text-wrap:balance;line-height:1.4}
+#memoria-180 td{white-space:nowrap;line-height:1.4}
+#memoria-180 details{margin-top:16px}
+#memoria-180 td:last-child{color:#a4e4ff;font-weight:750}
+#memoria-180 .links{margin-top:12px}
+@media(max-width:980px){#memoria-180{grid-template-columns:1fr}}
+@media(max-width:540px){#memoria-180 th,#memoria-180 td{font-size:.8rem;padding:10px 6px}}
 .lab-meta,.lab-meta label{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .lab-meta{justify-content:space-between;margin-top:24px;color:var(--soft);font-size:.9rem}
 .lab-meta p,.lab-meta select{margin:0}

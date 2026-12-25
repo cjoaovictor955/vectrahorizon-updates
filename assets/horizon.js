@@ -217,7 +217,11 @@ function setUnit(next) {
   if (!Object.hasOwn(sizes,next)) return;
   unit=next;
   for(const input of units) input.value=unit;
-  byId('file-size').textContent=fmt(Number(byId('file-size').dataset.bytes) / sizes[unit],precision())+' '+unit;
+  for(const cell of document.querySelectorAll('[data-bytes]')){
+    const bytes=Number(cell.dataset.bytes);
+    if(cell.dataset.bytes.trim() && Number.isFinite(bytes) && bytes>=0)
+      cell.textContent=fmt(bytes / sizes[unit],precision())+' '+unit;
+  }
   if(study) render(study);
   if(races) renderGames(races);
   redrawWaves?.();
