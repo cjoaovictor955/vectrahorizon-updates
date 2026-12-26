@@ -37,13 +37,17 @@ O SHA-256 da versão 1.8.1 é `47D683EFD39850398455276ADC6DD31D0613BA1EF3130A1F6
 
 ## Novidades
 
+### 1.8.1 · Segurança
+
 - A 1.8.1 amplia o reconhecimento de downloads disfarçados e evita reabrir links com parâmetros de autenticação conhecidos.
+
+### 1.8.0 · Abas e desempenho
 
 - O VectraFlux 3.0 ajusta a suspensão das abas após visitas rápidas. O AdBlock evita duplicar as regras ao salvar o cache.
 - Use Ctrl+Shift+A para procurar uma aba ou Ctrl+F em Trabalho para localizar links.
 - Nos [testes de desenvolvimento](https://cjoaovictor955.github.io/vectrahorizon-updates/#memoria-180), a mediana de RAM caiu com uma e dez páginas e subiu na carga intensa de quatro segundos.
 
-### Mudanças da 1.7.2
+### 1.7.2 · Filtros de anúncios
 
 - O AdBlock reconhece mais scripts de leilão de anúncios, incluindo variantes do Prebid e scripts de terceiros da Amazon e da Index Exchange.
 - Espaços de anúncio marcados pelo site como não preenchidos podem ser ocultados mesmo quando surgem depois do carregamento. As exceções por site continuam valendo.
@@ -53,7 +57,11 @@ O SHA-256 da versão 1.8.1 é `47D683EFD39850398455276ADC6DD31D0613BA1EF3130A1F6
 
 ## Desempenho e tecnologia
 
-[Compare sete navegadores](https://cjoaovictor955.github.io/vectrahorizon-updates/#comparativo) com uma e dez abas em sites leves, vitrines da Apple Brasil e artigos da Wikipédia. A rodada usou a 1.6.2. A tabela distingue a Leitura Rust dos sites completos e inclui os três modos do VectraFlux. Consulte os [dados da rodada](dados/resultados.json) e o [histórico de testes](https://cjoaovictor955.github.io/vectrahorizon-updates/testes.html).
+**1.8.1 · Segurança e funcionamento.** Consulte os [resultados das suítes de teste e da verificação do instalador](https://github.com/cjoaovictor955/vectrahorizon/blob/main/SECURITY.md#testes-da-181). As medições de desempenho abaixo pertencem a versões anteriores.
+
+**1.8.0 · RAM e retomada de abas.** [Veja as medições com uma, quatro e dez abas](https://cjoaovictor955.github.io/vectrahorizon-updates/#memoria-180). A comparação foi entre duas compilações de desenvolvimento da mesma versão.
+
+**1.6.2 · Comparação entre navegadores.** [Compare sete navegadores](https://cjoaovictor955.github.io/vectrahorizon-updates/#comparativo) com uma e dez abas em sites leves, vitrines da Apple Brasil e artigos da Wikipédia. A tabela distingue a Leitura Rust dos sites completos e inclui os três modos do VectraFlux. Consulte os [dados da rodada](dados/resultados.json) e o [histórico de testes](https://cjoaovictor955.github.io/vectrahorizon-updates/testes.html).
 
 ## Organizar e retomar abas
 
@@ -83,6 +91,8 @@ O VectraHorizon não tem telemetria própria. No modo comum, o perfil local pode
 Os sites completos usam o Microsoft Edge WebView2, que pode enviar dados de diagnóstico à Microsoft. O Microsoft Defender SmartScreen pode receber informações para avaliar sites e arquivos. A leitura de artigos fora do WebView2 não conta com essa verificação. As consultas de atualização revelam ao servidor o endereço IP e os arquivos solicitados.
 
 ## Sobre este repositório
+
+O GitHub mostra principalmente HTML, JavaScript e CSS aqui porque essas linguagens compõem o portal e os laboratórios. O navegador usa principalmente Rust e C++. [Consulte as linguagens do navegador](https://github.com/cjoaovictor955/vectrahorizon#linguagens-do-navegador).
 
 Este é o canal de distribuição do VectraHorizon. Ele reúne os instaladores e o arquivo assinado [`latest.vhu`](https://cjoaovictor955.github.io/vectrahorizon-updates/latest.vhu), que o navegador usa para identificar a versão disponível. O [repositório do navegador](https://github.com/cjoaovictor955/vectrahorizon) contém o código em Rust e C++, o instalador, os testes e as instruções para compilar.
 
