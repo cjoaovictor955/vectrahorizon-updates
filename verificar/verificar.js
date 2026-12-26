@@ -2,7 +2,7 @@
 // Exported from src/update-key.blob as SubjectPublicKeyInfo. Public key only.
 const spki = 'MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAo88TO1psNo3rXyaXK4JVoDS9o46+mc0AYlharG54UveywbBL5ZbTV+cNE8xxE9T1gTnMdLE8zRhDFfcewljlsAnU4TjGivxacSz86Dc+aSbQFixjdhT+BcqybMjSdycrDqYuCMY/HcD8bMj+V90e8HFh7zEgzJnfEC1qEGFomXU0VWZpIeriALIsPNY3E6iqXAMqPocgUMbTxmgoDZelCfADTINDnhMkpMmwRKbzzhPjwjd16bv5A7HOC4KiKyPQCyqs58eD+jFe5GZ5WgJk0N/T51+d3i0REhPSeaAjjtppDc/4VNree7y/hBUOEqaw6iakXJsFTcBUsFP1QXfCX1ss1k8LgpxjzUCN9tokoxF2wfTTOCnOP+kCdBqmHYZU5YdvetQDgOmVTXmEIL6kq9JE38yQL9i0/h01337l/Cx2+NtGJKijhZe/eroJQQQFV52YNOldMPK3m/KPFYyZzp95299pCxunOfu0ReqqFr69uGIGiddU3TD/Wfu3buNlAgMBAAE=';
 const expected = document.querySelector('section > code').textContent.trim();
-const bytes = 3502080;
+const bytes = 3514368;
 const input = document.getElementById('msi');
 const statusText = document.getElementById('status');
 const actual = document.getElementById('actual');
@@ -42,7 +42,7 @@ async function signedManifest() {
     const message = buffer.subarray(384, length);
     const valid = await crypto.subtle.verify({name:'RSA-PSS', saltLength:32}, key,
       buffer.subarray(0,384), message);
-    const reference = new TextEncoder().encode('VectraHorizon/win-x64/v1|1.7.2|' + bytes + '|' + expected);
+    const reference = new TextEncoder().encode('VectraHorizon/win-x64/v1|1.8.0|' + bytes + '|' + expected);
     return valid && message.length === reference.length && message.every((b,i) => b === reference[i]);
   } finally {
     clearTimeout(timer);
@@ -55,7 +55,7 @@ input.addEventListener('change', async () => {
   const file = input.files[0];
   if (!file) return result('idle', 'Aguardando arquivo');
   if (!/\.msi$/i.test(file.name) || file.size !== bytes) {
-    return result('error','Arquivo diferente do esperado','A versão 1.7.2 deve ser um MSI de 3.502.080 bytes. Não execute esta cópia.');
+    return result('error','Arquivo diferente do esperado','A versão 1.8.0 deve ser um MSI de 3.514.368 bytes. Não execute esta cópia.');
   }
   result('busy','Conferindo assinatura e arquivo…');
   try {
