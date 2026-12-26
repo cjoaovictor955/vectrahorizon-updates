@@ -231,10 +231,36 @@ for(const input of units){
   input.addEventListener('change',()=>setUnit(input.value));
 }
 setUnit('MB');
+async function boundedJSON(response, limit) {
+  if (!response.ok || !response.body) throw Error('Resposta indisponível');
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder('utf-8', {fatal:true});
+  let text = '';
+  try {
+    while (true) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      limit -= value.byteLength;
+      if (limit < 0) throw Error('Resposta acima do limite');
+      text += decoder.decode(value, {stream:true});
+    }
+  } catch (error) {
+    await reader.cancel();
+    throw error;
+  } finally {
+    reader.releaseLock();
+  }
+  return JSON.parse(text + decoder.decode());
+}
+async function report(path) {
+  const response = await fetch(path, {
+    mode:'same-origin', redirect:'error', credentials:'omit',
+    referrerPolicy:'no-referrer', signal:AbortSignal.timeout(8000)
+  });
+  return boundedJSON(response, 256 * 1024);
+}
 async function games(){
-  const response=await fetch('dados/corridas.json');
-  if(!response.ok) throw Error('Sem corridas');
-  const data=await response.json();
+  const data = await report('dados/corridas.json');
   renderGames(data);
   races=data;
 }
@@ -242,9 +268,7 @@ games().catch(()=>{
   byId('corridas').textContent='Tabela indisponível. Consulte as corridas no JSON ou o relatório original abaixo.';
 });
 async function compare(){
-  const response = await fetch('dados/resultados.json');
-  if (!response.ok) throw Error('Dados indisponíveis');
-  const data = await response.json();
+  const data = await report('dados/resultados.json');
   if (!data.resultados?.length) throw Error('Sem medições');
   for (const [key,name] of Object.entries(titles)) {
     const block = document.createElement('div');
@@ -302,9 +326,7 @@ function labChart(id, rows, metrics, initial = 0) {
   return draw;
 }
 async function showPrisma(){
-  const response=await fetch('labs/seguranca/comparativo.json?v=172',{credentials:'omit'});
-  if (!response.ok) throw Error('Medições indisponíveis');
-  const {browsers}=await response.json();
+  const {browsers} = await report('labs/seguranca/comparativo.json?v=172');
   const count=(title,keys,state)=>({
     title:()=>title,read:b=>keys.filter(id=>b.profile[id]===state).length,
     format:n=>n+' de 4',scale:4
@@ -317,9 +339,7 @@ async function showPrisma(){
 }
 showPrisma().catch(()=>{byId('prisma-demo').textContent='Abra o Prisma para consultar os dados.';});
 async function showWaves(){
-  const response=await fetch('dados/pulso-1.7.2.json',{credentials:'omit'});
-  if(!response.ok) throw Error('Medições indisponíveis');
-  const {browsers}=await response.json();
+  const {browsers} = await report('dados/pulso-1.7.2.json');
   const stages = [['Início','before','medianMB'],['Pico','running','peakMB'],['Após 21–24 s','after24','medianMB']];
   const rows = browsers.map(({title,runs})=>({
     // Cada rodada registra centésimos de MB. Calcule a mediana antes de converter a unidade.

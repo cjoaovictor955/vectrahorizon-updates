@@ -428,3 +428,13 @@ if (ctx && window.Worker) {
   byId("status").textContent = "Indisponível";
   byId("message").textContent = "O teste exige Canvas 2D e Web Workers habilitados.";
 }
+
+
+// Refuse interactions inside a frame, including keyboard activation.
+if (window.self !== window.top) {
+  document.body.inert = true;
+  const notice = document.createElement('p');
+  notice.textContent = 'Para sua segurança, abra esta página diretamente em uma nova aba.';
+  document.body.prepend(notice);
+  for (const child of document.body.children) if (child !== notice) child.hidden = true;
+}

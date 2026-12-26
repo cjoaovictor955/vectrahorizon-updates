@@ -1,6 +1,6 @@
 # VectraHorizon
 
-[**↓ Baixar para Windows x64 · 1.8.0 · 3,51 MB**](https://github.com/cjoaovictor955/vectrahorizon-updates/releases/download/v1.8.0/VectraHorizon-1.8.0-x64.msi) · [Verificar o MSI](https://cjoaovictor955.github.io/vectrahorizon-updates/verificar/) · [Código-fonte](https://github.com/cjoaovictor955/vectrahorizon)
+[**↓ Baixar para Windows x64 · 1.8.1 · 3,51 MB**](https://github.com/cjoaovictor955/vectrahorizon-updates/releases/download/v1.8.1/VectraHorizon-1.8.1-x64.msi) · [Verificar o MSI](https://cjoaovictor955.github.io/vectrahorizon-updates/verificar/) · [Código-fonte](https://github.com/cjoaovictor955/vectrahorizon)
 
 O VectraHorizon é um navegador minimalista para Windows. A interface é nativa e as abas em espera só carregam quando você precisa delas. O projeto usa Rust, C++ e WebView2 para exibir sites completos.
 
@@ -8,10 +8,10 @@ O VectraHorizon é um navegador minimalista para Windows. A interface é nativa 
 
 ## Instalação
 
-A versão 1.8.0 está disponível no GitHub e no canal de atualização do navegador. A instalação é feita na sua conta do Windows.
+A versão 1.8.1 está disponível no GitHub e no canal de atualização do navegador. A instalação é feita na sua conta do Windows.
 
 1. Salve seu trabalho e feche todas as janelas do VectraHorizon, inclusive os sites abertos como aplicativos.
-2. Abra `VectraHorizon-1.8.0-x64.msi` e siga as instruções. Se você já usa uma versão anterior instalada pelo MSI, o mesmo pacote atualiza a instalação da sua conta.
+2. Abra `VectraHorizon-1.8.1-x64.msi` e siga as instruções. Se você já usa uma versão anterior instalada pelo MSI, o mesmo pacote atualiza a instalação da sua conta.
 3. Abra **VectraHorizon** pelo menu **Iniciar**. A nova aba mostra a versão em uso.
 
 > O certificado é autoassinado. O Windows pode avisar que o fornecedor é desconhecido. Mantenha o SmartScreen ativo. Se houver divergência ou dúvida sobre a origem, não execute o arquivo.
@@ -28,14 +28,16 @@ Para uma segunda verificação, use o [script para Windows](https://github.com/c
 Se salvou na pasta Downloads, abra o PowerShell e execute
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath "$HOME\Downloads\VectraHorizon-1.8.0-x64.msi"
+Get-FileHash -Algorithm SHA256 -LiteralPath "$HOME\Downloads\VectraHorizon-1.8.1-x64.msi"
 ```
 
-O SHA-256 da versão 1.8.0 é `DACD8B59BE4C896BB04FF351849DE6E8180A7A7064AD1EB0FDD42AA62A1EC926`. Se os valores não coincidirem, descarte o arquivo. Esse teste confere a cópia baixada. Para validar a identidade do editor, confirme o certificado por um canal independente.
+O SHA-256 da versão 1.8.1 é `47D683EFD39850398455276ADC6DD31D0613BA1EF3130A1F60C82ED29C49D1F1`. Se os valores não coincidirem, descarte o arquivo. Esse teste confere a cópia baixada. Para validar a identidade do editor, confirme o certificado por um canal independente.
 
 </details>
 
 ## Novidades
+
+- A 1.8.1 amplia o reconhecimento de downloads disfarçados e evita reabrir links com parâmetros de autenticação conhecidos.
 
 - O VectraFlux 3.0 ajusta a suspensão das abas após visitas rápidas. O AdBlock evita duplicar as regras ao salvar o cache.
 - Use Ctrl+Shift+A para procurar uma aba ou Ctrl+F em Trabalho para localizar links.

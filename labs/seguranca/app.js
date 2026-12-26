@@ -337,9 +337,9 @@ async function loadTable() {
   requested = true;
   $('method').textContent = 'Carregando o comparativo…';
   try {
-    const response = await fetch('comparativo.json?v=172',{credentials:'omit',signal:AbortSignal.timeout(8000)});
+    const response = await fetch('comparativo.json?v=172',{mode:'same-origin',redirect:'error',credentials:'omit',signal:AbortSignal.timeout(8000)});
     if (!response.ok) throw new Error();
-    const study = await response.json();
+    const study = await boundedJSON(response, 256 * 1024);
     const columns = rows => rows.map(b => ({title:b.title,data:validate(b),times:b.version===4?b.times:null}));
     const normal = columns(study.browsers);
     const alternate = columns(study.controlsByOrigin.withException);
@@ -406,13 +406,34 @@ draw();
 
 // One voluntary request per address family. Never send the baseline to the second endpoint.
 let readings = {}, pending, show = false;
+async function boundedJSON(response, limit) {
+  if (!response.ok || !response.body) throw Error('Resposta indisponível');
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder('utf-8', {fatal:true});
+  let text = '';
+  try {
+    while (true) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      limit -= value.byteLength;
+      if (limit < 0) throw Error('Resposta acima do limite');
+      text += decoder.decode(value, {stream:true});
+    }
+  } catch (error) {
+    await reader.cancel();
+    throw error;
+  } finally {
+    reader.releaseLock();
+  }
+  return JSON.parse(text + decoder.decode());
+}
 async function ip(family,signal) {
   const host = family === 4 ? 'api.ipify.org' : 'api6.ipify.org';
   const res = await fetch('https://'+host+'?format=json',{
     signal, credentials:'omit', cache:'no-store', referrerPolicy:'no-referrer',redirect:'error'
   });
   if (!res.ok) throw new Error();
-  const {ip} = await res.json();
+  const {ip} = await boundedJSON(res, 1024);
   if (typeof ip !== 'string' || ip.length > 45) throw new Error();
   if (family === 4 && /^(\d{1,3}\.){3}\d{1,3}$/.test(ip) && ip.split('.').every(o => +o<=255)) return ip;
   if (family === 6 && /^[0-9a-f:]+$/i.test(ip) && ip.includes(':')) return new URL('https://['+ip+']/').hostname.slice(1,-1);
@@ -471,3 +492,13 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) contr
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !$('guide').open) controller?.abort();
 });
+
+
+// Refuse interactions inside a frame, including keyboard activation.
+if (window.self !== window.top) {
+  document.body.inert = true;
+  const notice = document.createElement('p');
+  notice.textContent = 'Para sua segurança, abra esta página diretamente em uma nova aba.';
+  document.body.prepend(notice);
+  for (const child of document.body.children) if (child !== notice) child.hidden = true;
+}
