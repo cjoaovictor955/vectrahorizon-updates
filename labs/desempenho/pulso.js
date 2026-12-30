@@ -142,6 +142,17 @@ function makeSpectrum(nodes) {
   return cells;
 }
 
+// Reuse the P95 order. No extra samples or work on the animation path.
+function firstOver50(sorted) {
+  let low = 0, high = sorted.length;
+  while (low < high) {
+    const middle = (low + high) >>> 1;
+    if (sorted[middle] <= 50) low = middle + 1;
+    else high = middle;
+  }
+  return low;
+}
+
 function stats(run, elapsedMs, phase = null) {
   const sorted = run.intervals.slice(phase?.frameStart ?? 0).sort((a, b) => a - b);
   const steps = run.steps.reduce((a, b) => a + b, 0) - (phase?.stepStart ?? 0);
@@ -149,6 +160,8 @@ function stats(run, elapsedMs, phase = null) {
     elapsedMs,
     averageFps: sorted.length ? sorted.length * 1000 / sorted.reduce((a, b) => a + b, 0) : null,
     p95Ms: sorted[Math.ceil(sorted.length * .95) - 1] ?? null,
+    maxFrameMs: sorted.at(-1) ?? null,
+    over50Ms: sorted.length ? sorted.length - firstOver50(sorted) : null,
     peakBufferMiB: phase ? run.allocated : run.peak,
     millionIterationsPerSecond: phase?.workers === 0 ? 0 : steps && elapsedMs ? steps / (elapsedMs * 1000) : null
   };
@@ -204,12 +217,20 @@ function recordPhase(run, elapsed) {
   });
 }
 
+function releaseLoad(run) {
+  for (const worker of run.pool) {
+    worker.onmessage = worker.onerror = null;
+    worker.terminate();
+  }
+  run.pool.length = 0;
+  run.cells = null;
+}
+
 function beginLoad(run, elapsed) {
   if (run.plan) {
     sample(run, elapsed);
     recordPhase(run, elapsed);
-    for (const worker of run.pool) worker.terminate();
-    run.pool = [];
+    releaseLoad(run);
     run.allocated = 0;
     const next = run.plan.find(item => item.endMs > elapsed);
     run.phase = {
@@ -293,7 +314,8 @@ function showPhases(phases) {
     label.scope = "row";
     label.textContent = item.name;
     row.append(label);
-    for (const value of [item.elapsedMs / 1000, item.averageFps, item.p95Ms, item.peakBufferMiB,
+    for (const value of [item.elapsedMs / 1000, item.averageFps, item.p95Ms, item.maxFrameMs,
+      item.over50Ms, item.peakBufferMiB,
       item.millionIterationsPerSecond, item.particles, item.nodes]) {
       row.insertCell().textContent = value == null ? "—" : format(value);
     }
@@ -315,7 +337,7 @@ function finish(reason, error = false) {
   const elapsed = performance.now() - run.start;
   clearTimeout(run.timer);
   cancelAnimationFrame(run.animation);
-  for (const worker of run.pool) worker.terminate();
+  releaseLoad(run);
   byId("spectrum").replaceChildren();
   sample(run, elapsed);
   recordPhase(run, elapsed);
@@ -330,6 +352,12 @@ function finish(reason, error = false) {
     settings: run.settings, result, samples: run.samples
   };
   if (run.plan) report.phases = run.phases;
+  const stalls = byId("stalls");
+  stalls.hidden = result.maxFrameMs == null;
+  if (!stalls.hidden) {
+    stalls.textContent = "Maior intervalo de " + format(result.maxFrameMs)
+      + " ms · Intervalos acima de 50 ms (" + format(result.over50Ms) + ")";
+  }
   showPhases(report.phases);
   toggle(false);
   document.body.classList.toggle("error", error);
@@ -355,6 +383,8 @@ function reset() {
   byId("preview").textContent = "Prévia";
   byId("memoryLabel").textContent = "Alocado";
   byId("chart").hidden = true;
+  byId("stalls").hidden = true;
+  byId("stalls").textContent = "";
   showPhases();
   byId("curve").removeAttribute("points");
   display({ elapsedMs: 0, peakBufferMiB: 0 });

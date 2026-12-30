@@ -6,6 +6,7 @@ Estes pacotes preservam as publicações anteriores para consulta e reprodução
 
 | Versão | Download | Tamanho | Integridade |
 |:--|:--|--:|:--|
+| 1.8.1 | [MSI x64](https://cjoaovictor955.github.io/vectrahorizon-updates/versoes/VectraHorizon-1.8.1-x64.msi) | 3,51 MB | <details><summary>Ver SHA-256</summary><code>47D683EFD39850398455276ADC6DD31D0613BA1EF3130A1F60C82ED29C49D1F1</code></details> |
 | 1.8.0 | [MSI x64](https://cjoaovictor955.github.io/vectrahorizon-updates/versoes/VectraHorizon-1.8.0-x64.msi) | 3,51 MB | <details><summary>Ver SHA-256</summary><code>DACD8B59BE4C896BB04FF351849DE6E8180A7A7064AD1EB0FDD42AA62A1EC926</code></details> |
 | 1.7.2 | [MSI x64](https://cjoaovictor955.github.io/vectrahorizon-updates/versoes/VectraHorizon-1.7.2-x64.msi) | 3,50 MB | <details><summary>Ver SHA-256</summary><code>E61E997C3EDE8DF9F086DAC43E8AA97FB5FAAB1BC8D3878E7127D466A13EDEEA</code></details> |
 | 1.7.1 | [MSI x64](https://cjoaovictor955.github.io/vectrahorizon-updates/versoes/VectraHorizon-1.7.1-x64.msi) | 3,50 MB | <details><summary>Ver SHA-256</summary><code>BBB473508D8680004A3C91382E4AF0EA00B548A47076370741D7A68F11075A52</code></details> |

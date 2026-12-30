@@ -90,10 +90,11 @@
         <button id="export" disabled><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg>Exportar JSON</button>
       </div>
       <p id="message">Após o teste, confira a evolução dos FPS e baixe os dados desta execução.</p>
+      <p id="stalls" hidden></p>
       <div id="phases" hidden>
         <table>
           <caption>Ondas · resultados por fase</caption>
-          <thead><tr><th>Fase</th><th>Tempo (s)</th><th>FPS</th><th>P95 (ms)</th><th>Pico (MiB)</th><th>Mit/s</th><th>Partículas</th><th>DOM</th></tr></thead>
+          <thead><tr><th>Fase</th><th>Tempo (s)</th><th>FPS</th><th>P95 (ms)</th><th>Maior intervalo (ms)</th><th>Acima de 50 ms</th><th>Pico (MiB)</th><th>Mit/s</th><th>Partículas</th><th>DOM</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -108,7 +109,7 @@
       <p><strong>Carga local.</strong> A cada quadro, o navegador desenha partículas no Canvas e atualiza as barras do DOM. Em paralelo, Web Workers executam cálculos em pequenos lotes com pausas. Mit/s indica milhões de iterações concluídas e comunicadas por segundo de teste. O número de workers é limitado a quatro e, se possível, reserva um processador lógico.</p>
       <p><strong>Ondas.</strong> Após o aquecimento, o primeiro pico usa cerca de 75% das metas de memória, partículas e DOM. O segundo tenta atingir 100%. Nos dois picos os workers entram em carga máxima desde o início. Na pausa e na recuperação, o teste encerra os workers e mantém uma animação leve. Compare a fluidez nessas fases. O relatório mostra os picos de buffers realmente escritos, que podem ficar abaixo das metas.</p>
       <p><strong>Memória.</strong> O teste escreve em blocos de 4 MiB até a meta e volta a percorrer os blocos. O painel contabiliza só esses buffers. Por exemplo, 128 MiB equivalem a 134,22 MB. A página, o motor gráfico e os outros componentes consomem memória adicional. Observe o Gerenciador de Tarefas antes, durante e depois para medir o navegador inteiro. Encerrar os workers libera os buffers para descarte. O navegador decide quando devolver a memória ao sistema.</p>
-      <p><strong>Fluidez.</strong> FPS é a frequência média das chamadas de animação. P95 é o intervalo que 95% dos quadros não ultrapassaram. Menor é melhor. A tela, a economia de energia e outras abas influenciam os valores.</p>
+      <p><strong>Fluidez.</strong> FPS é a frequência média das chamadas de animação. P95 é o intervalo que 95% dos quadros não ultrapassaram. O maior intervalo e a contagem acima de 50 ms revelam pausas que podem passar despercebidas na média. Esses intervalos são medidos entre chamadas de animação. A tela, a economia de energia e outras abas influenciam os valores.</p>
       <p><strong>Para comparar.</strong> Use a mesma tela, tamanho de janela, duração e parâmetros. Comece pelo perfil leve em aparelhos com pouca memória. A pressão de memória pode fechar a aba. Pare com Esc ou pelo botão. Se a aba ficar oculta ou ocorrer uma falha, a carga é encerrada. O resultado fica nesta página até limpar, recarregar ou iniciar outro teste.</p>
     </details>
   </main>
