@@ -1,0 +1,4 @@
+# Preserve os bytes usados por SRI e pelo canal de atualização.
+*.js text eol=lf
+*.msi binary
+*.vhu binary

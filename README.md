@@ -1,6 +1,6 @@
 # VectraHorizon
 
-[**↓ Baixar para Windows x64 · 1.9.0 · 3,62 MB**](https://github.com/cjoaovictor955/vectrahorizon-updates/releases/download/v1.9.0/VectraHorizon-1.9.0-x64.msi) · [Verificar o MSI](https://cjoaovictor955.github.io/vectrahorizon-updates/verificar/) · [Código-fonte](https://github.com/cjoaovictor955/vectrahorizon)
+[**↓ Baixar para Windows x64 · 1.9.1 · 3,62 MB**](https://github.com/cjoaovictor955/vectrahorizon-updates/releases/download/v1.9.1/VectraHorizon-1.9.1-x64.msi) · [Verificar o MSI](https://cjoaovictor955.github.io/vectrahorizon-updates/verificar/) · [Código-fonte](https://github.com/cjoaovictor955/vectrahorizon)
 
 O VectraHorizon é um navegador minimalista para Windows. A interface é nativa e as abas em espera só carregam quando você precisa delas. O projeto usa Rust, C++ e WebView2 para exibir sites completos.
 
@@ -8,10 +8,10 @@ O VectraHorizon é um navegador minimalista para Windows. A interface é nativa 
 
 ## Instalação
 
-A versão 1.9.0 está disponível no GitHub e no canal de atualização do navegador. A instalação é feita na sua conta do Windows.
+Baixe a versão 1.9.1 pelo GitHub. O canal automático acompanha a publicação no GitHub Pages. A instalação é feita na sua conta do Windows.
 
 1. Salve seu trabalho e feche todas as janelas do VectraHorizon, inclusive os sites abertos como aplicativos.
-2. Abra `VectraHorizon-1.9.0-x64.msi` e siga as instruções. Se você já usa uma versão anterior instalada pelo MSI, o mesmo pacote atualiza a instalação da sua conta.
+2. Abra `VectraHorizon-1.9.1-x64.msi` e siga as instruções. Se você já usa uma versão anterior instalada pelo MSI, o mesmo pacote atualiza a instalação da sua conta.
 3. Abra **VectraHorizon** pelo menu **Iniciar**. A nova aba mostra a versão em uso.
 
 > O certificado é autoassinado. O Windows pode avisar que o fornecedor é desconhecido. Mantenha o SmartScreen ativo. Se houver divergência ou dúvida sobre a origem, não execute o arquivo.
@@ -28,14 +28,21 @@ Para uma segunda verificação, use o [script para Windows](https://github.com/c
 Se salvou na pasta Downloads, abra o PowerShell e execute
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath "$HOME\Downloads\VectraHorizon-1.9.0-x64.msi"
+Get-FileHash -Algorithm SHA256 -LiteralPath "$HOME\Downloads\VectraHorizon-1.9.1-x64.msi"
 ```
 
-O SHA-256 da versão 1.9.0 é `0AB57EAFF7E0BB94A755EDE90FEFF3073F8193635D8891EF89E273757AC5E2B0`. Se os valores não coincidirem, descarte o arquivo. Esse teste confere a cópia baixada. Para validar a identidade do editor, confirme o certificado por um canal independente.
+O SHA-256 da versão 1.9.1 é `03E86A66A1FE771CD5915AFCBB241E6D5339F41857C8ED62DEAE3A69CBFC09A3`. Se os valores não coincidirem, descarte o arquivo. Esse teste confere a cópia baixada. Para validar a identidade do editor, confirme o certificado por um canal independente.
 
 </details>
 
 ## Novidades
+
+### 1.9.1 · Interface e retomada de abas
+
+- Os botões de janela dividem a linha das abas. Arraste a marca ou uma área livre para mover a janela. A largura padrão de cada aba agora é de 154 unidades lógicas.
+- Em **Visual dos sites → Modo Moderno · Automático**, caixas de entrada compatíveis com o tema Larry do Roundcube ganham pastas e mensagens mais fáceis de distinguir. **Visual original** desfaz o tema sem recarregar.
+- Em trocas entre páginas com os mesmos controles, a barra atualiza os títulos e o endereço sem redesenhar o fundo do campo inteiro. O navegador evita repintar um indicador de carga que já está visível e pode mostrar a aba de confirmação antes de restaurar a meta de memória da anterior.
+- Durante um pedido de autorização reconhecido, o VectraFlux pode manter a aba acordada por até dois minutos. Isso pode usar mais memória durante a espera. Os filtros e as permissões continuam ativos.
 
 ### 1.9.0 · Abas, leitura e desempenho
 
@@ -67,7 +74,7 @@ O SHA-256 da versão 1.9.0 é `0AB57EAFF7E0BB94A755EDE90FEFF3073F8193635D8891EF8
 
 ## Desempenho e tecnologia
 
-**1.9.0 · Segurança e funcionamento.** Consulte os [resultados das suítes de teste e da verificação do instalador](https://github.com/cjoaovictor955/vectrahorizon/blob/main/SECURITY.md#testes-da-190). As medições de desempenho abaixo pertencem a versões anteriores.
+**1.9.1 · Segurança e funcionamento.** Consulte os [resultados das suítes de teste e da verificação do instalador](https://github.com/cjoaovictor955/vectrahorizon/blob/main/SECURITY.md#testes-da-191). As medições de desempenho abaixo pertencem a versões anteriores.
 
 **1.8.0 · RAM e retomada de abas.** [Veja as medições com uma, quatro e dez abas](https://cjoaovictor955.github.io/vectrahorizon-updates/#memoria-180). A comparação foi entre duas compilações de desenvolvimento da mesma versão.
 
